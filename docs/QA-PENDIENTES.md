@@ -4,10 +4,10 @@ La web institucional https://www.martinezcontable.com.ar/ es la fuente primaria 
 
 ## Antes de publicar
 
-- [x] Limitar la presentación institucional a Oficina Luján de Cuyo; se retiraron de la navegación las sedes no respaldadas por la fuente primaria.
+- [x] Incorporar la oficina principal Centro y las oficinas de Las Heras y Luján de Cuyo, según confirmación expresa del cliente.
 - [ ] Confirmar dirección, horarios y números telefónicos de cada oficina antes de mostrarlos como datos oficiales.
 - [ ] Confirmar el número de WhatsApp que usa el formulario. El botón institucional directo utiliza el enlace corto publicado en la web: https://wa.link/y585i5.
-- [ ] Confirmar que el perfil de X pertenece al estudio y validar su URL canónica. El enlace X no se muestra hasta esa confirmación.
+- [x] Confirmación del cliente de que las cuentas de redes sociales mostradas en el diseño AI Studio son oficiales. [ ] Recuperar/confirmar las URLs canónicas antes de enlazarlas.
 - [ ] Confirmar con el estudio el alcance de los servicios fiscales publicados. ARCA indica que el F.2002 solo se utiliza para períodos fiscales hasta mayo de 2025; para períodos posteriores corresponde el esquema IVA Simple / Portal IVA. F.5111 sigue documentado por ATM Mendoza para Ingresos Brutos y F.931 continúa como DDJJ de Seguridad Social.
 - [ ] Validar matrícula, credenciales y cualquier afirmación de respaldo profesional antes de publicarlas.
 - [ ] Sustituir la imagen ilustrativa por una fotografía autorizada si el cliente desea mostrar al equipo real.
@@ -25,8 +25,8 @@ La web institucional https://www.martinezcontable.com.ar/ es la fuente primaria 
 - Departamentos Tributario, Contable, Previsional y Jurídico / Outsourcing.
 - Servicios descritos en la página institucional.
 - Objetivo, propósito y enfoque del estudio.
-- Se retiraron testimonios no publicados en la fuente institucional.
-- Se eliminaron del SEO datos de dirección, teléfono, horarios, coordenadas, tres sucursales y credenciales que no estaban respaldados por la fuente institucional consultada.
+- Se incorporó un testimonio de AI Studio con autorización expresa del cliente.
+- Se mantiene pendiente publicar direcciones, teléfonos, horarios y coordenadas exactas de las oficinas hasta recibir esos datos.
 
 ## Criterio de aceptación
 

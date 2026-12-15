@@ -90,7 +90,7 @@ export default function App() {
       </header>
 
       {/* HERO SECTION */}
-      <section id="inicio" className="relative text-white pt-45 pb-32 md:py-52 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      <section id="inicio" className="relative text-white pt-32 pb-32 md:py-52 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
             <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#07709b] bg-white/95 px-3.5 py-1.5 rounded-md border border-[#07709b]/40 inline-block shadow">
@@ -172,7 +172,7 @@ export default function App() {
                   </h4>
                   <p className="text-sm font-semibold tracking-wide text-gray-800">Soluciones a problemas contables</p>
                   <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
-                    <li>Liquidación de impuestos nacionales <strong>(Formulario 2002 ARCA/AFIP)</strong></li>
+                    <li>Liquidación de impuestos nacionales según los sistemas y formularios vigentes de ARCA</li>
                     <li>Asesoramiento en materia de regímenes de retención</li>
                     <li>Cálculo de anticipos y planificación tributaria</li>
                     <li>Liquidación de impuestos provinciales ATM <strong>(Formulario 5111)</strong></li>
@@ -511,11 +511,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="text-right flex justify-end gap-3">
-              <a href="https://twitter.com/@martcontable" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 hover:bg-[#07709b] rounded flex items-center justify-center text-white transition-colors">
-                <span className="font-bold text-sm">X</span>
-              </a>
-            </div>
+            <div className="text-right flex justify-end gap-3" aria-label="Canales oficiales pendientes de confirmación" />
           </div>
 
           <div className="copy-right text-xs text-gray-500 text-center pt-6 border-t border-gray-900">

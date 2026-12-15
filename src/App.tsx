@@ -33,7 +33,7 @@ export default function App() {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const phoneNum = '5492616908813';
+    const phoneNum = office === 'Oficina Centro' ? '5492614714689' : office === 'Oficina Las Heras' ? '5492614716160' : '5492616908813';
     const text = buildWhatsAppMessage({ name: clientName, phone: clientPhone, clientType, service: serviceNeeded, message: clientMessage, office });
     const url = `https://wa.me/${phoneNum}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');

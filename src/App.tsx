@@ -79,7 +79,7 @@ export default function App() {
             <a href="#servicios" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Servicios</a>
             <a href="#faq" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">FAQ</a>
             <a href="#estudio" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">El Estudio</a>
-            <a href="#sucursales" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Oficinas</a>
+            <a href="#sucursales" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Ubicación</a>
             <a href="#contacto" className="bg-[#eb212e] text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-red-700 transition-all shadow">
               Consultar Ahora
             </a>
@@ -282,8 +282,8 @@ export default function App() {
                 </div>
                 <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between space-y-6">
                   <div>
-                    <h5 className="font-bold text-black text-base mb-2 tracking-tight">Outsourcing de Excelencia</h5>
-                    <p className="text-sm text-gray-600 leading-relaxed">Delegá la carga administrativa y fiscal en un equipo multidisciplinario para potenciar el núcleo de tu negocio.</p>
+                    <h5 className="font-bold text-black text-base mb-2 tracking-tight">Outsourcing impositivo y previsional</h5>
+                    <p className="text-sm text-gray-600 leading-relaxed">Servicio de tercerización de liquidaciones impositivas y previsionales.</p>
                   </div>
                   <a href="#contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
                     Consultar por Outsourcing
@@ -319,7 +319,7 @@ export default function App() {
               </div>
             </div>
             <div className="lg:col-span-5 bg-slate-800/90 p-8 md:p-10 rounded-2xl border border-slate-700/80 shadow-xl space-y-4">
-              <h3 className="text-lg font-bold text-white tracking-tight">Servicios Destacados para Inversores</h3>
+              <h3 className="text-lg font-bold text-white tracking-tight">Servicios para establecimientos del exterior</h3>
               <ul className="space-y-3.5 text-sm text-slate-300 leading-relaxed">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
@@ -379,8 +379,8 @@ export default function App() {
                   className="w-full h-[460px] object-cover hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 text-white">
-                  <span className="text-xs uppercase tracking-[0.2em] font-bold text-blue-400 mb-1">Equipo Multidisciplinario</span>
-                  <h4 className="text-xl font-bold tracking-tight mb-2">Asesoramiento integral para empresas</h4>
+                  <span className="text-xs uppercase tracking-[0.2em] font-bold text-blue-400 mb-1">Enfoque multidisciplinario</span>
+                  <h4 className="text-xl font-bold tracking-tight mb-2">Asesoramiento integral</h4>
                   <p className="text-xs text-slate-300 leading-relaxed">Asesoramiento en materia impositiva, laboral y contable.</p>
                 </div>
               </div>

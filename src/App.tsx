@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN, getOfficeWhatsAppNumber } from './lib/contact';
 import {
   Scale,
@@ -18,6 +18,22 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeServiceTab, setActiveServiceTab] = useState<'tributary' | 'accounting' | 'previsional' | 'legal'>('tributary');
   const [vencimientosDrawerOpen, setVencimientosDrawerOpen] = useState(false);
+  const vencimientosWidgetRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!vencimientosDrawerOpen || !vencimientosWidgetRef.current) return;
+
+    const container = vencimientosWidgetRef.current;
+    const script = document.createElement('script');
+    script.src = 'https://contadoresargentinos.com.ar/embed.js';
+    script.async = true;
+    container.appendChild(script);
+
+    return () => {
+      script.remove();
+      container.replaceChildren();
+    };
+  }, [vencimientosDrawerOpen]);
 
 
 
@@ -649,9 +665,14 @@ export default function App() {
                   <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                 </div>
 
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  El estudio ofrece calendario impositivo y previsional como servicio. Las fechas deben consultarse en ARCA o ATM según obligación, período y CUIT.
-                </p>
+                <div className="rounded-xl border border-gray-200 bg-white p-3 sm:p-4">
+                  <div
+                    ref={vencimientosWidgetRef}
+                    className="ca-embed min-h-40 w-full"
+                    data-widget="vencimientos"
+                    aria-label="Calendario de vencimientos impositivos y previsionales"
+                  />
+                </div>
                 
               </div>
 

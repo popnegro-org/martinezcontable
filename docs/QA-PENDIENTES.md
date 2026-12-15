@@ -64,3 +64,11 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 - [x] Se reemplazó el texto estático del aside por el contenedor `ca-embed` con `data-widget="vencimientos"`.
 - [x] Se carga de forma asíncrona `https://contadoresargentinos.com.ar/embed.js` al abrir el panel y se limpia al cerrarlo.
 - [ ] Verificar en Preview que el proveedor carga correctamente el widget, su contenido y su comportamiento responsive. El script externo no fue accesible desde la herramienta de inspección.
+
+
+## Timeline oficial de X
+
+- [x] Se agregó sección institucional "Novedades impositivas y contables" con timeline público de `https://x.com/martcontable`.
+- [x] Carga asíncrona del script oficial `https://platform.x.com/widgets.js`.
+- [x] Se agregó acceso directo para seguir la cuenta y enlaces de navegación desktop/móvil.
+- [ ] Confirmar en Preview que la cuenta tiene publicaciones públicas y que X renderiza la timeline en desktop/móvil. Si el perfil no tiene publicaciones públicas o X bloquea scripts/consentimiento, se mostrará el enlace directo como alternativa.

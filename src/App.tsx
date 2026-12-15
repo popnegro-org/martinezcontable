@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { buildWhatsAppMessage } from './lib/contact';
 import { 
   Building2, 
   Phone, 
@@ -146,7 +147,7 @@ export default function App() {
   ];
 
   // Form state
-  const [clientType, setClientType] = useState('monotributo');
+  const [clientType, setClientType] = useState('Monotributista');
   const [serviceNeeded, setServiceNeeded] = useState('impuestos');
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
@@ -155,9 +156,9 @@ export default function App() {
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const phoneNum = selectedOffice === 'centro' ? '5492614714689' : selectedOffice === 'lujan' ? '5492616908813' : '5492614716160';
-    const text = `Hola, mi nombre es *${clientName}*. Soy *${clientType}* y necesito asesoramiento sobre *${serviceNeeded}*. Mensaje: ${clientMessage}`;
+    const text = buildWhatsAppMessage({ name: clientName, phone: clientPhone, clientType, service: serviceNeeded, message: clientMessage, office: offices[selectedOffice].name });
     const url = `https://wa.me/${phoneNum}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const offices = {
@@ -1277,10 +1278,14 @@ export default function App() {
             <form onSubmit={handleWhatsAppSubmit} className="space-y-5 pt-2">
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Nombre / Empresa</label>
+                  <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Nombre / Empresa</label>
                   <input 
+                    id="contact-name"
                     type="text" 
                     required
+                    minLength={2}
+                    maxLength={100}
+                    autoComplete="name"
                     placeholder="Ej. Juan Pérez"
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
@@ -1288,10 +1293,15 @@ export default function App() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Teléfono / WhatsApp</label>
+                  <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Teléfono / WhatsApp</label>
                   <input 
+                    id="contact-phone"
                     type="tel" 
                     required
+                    minLength={8}
+                    maxLength={20}
+                    pattern="[0-9+()\\s-]{8,20}"
+                    autoComplete="tel"
                     placeholder="261..."
                     value={clientPhone}
                     onChange={(e) => setClientPhone(e.target.value)}
@@ -1302,8 +1312,9 @@ export default function App() {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Perfil Fiscal</label>
-                  <select 
+                  <label htmlFor="contact-client-type" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Perfil Fiscal</label>
+                  <select
+                    id="contact-client-type"
                     value={clientType} 
                     onChange={(e) => setClientType(e.target.value)}
                     className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500"
@@ -1315,8 +1326,9 @@ export default function App() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Oficina de Preferencia</label>
-                  <select 
+                  <label htmlFor="contact-office" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Oficina de Preferencia</label>
+                  <select
+                    id="contact-office"
                     value={selectedOffice} 
                     onChange={(e) => setSelectedOffice(e.target.value as any)}
                     className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500"
@@ -1328,15 +1340,30 @@ export default function App() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Detalle de tu Consulta</label>
-                <textarea 
+              <div className="space-y-5">
+                <div>
+                  <label htmlFor="contact-service" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Servicio que necesitás</label>
+                  <select id="contact-service" value={serviceNeeded} onChange={(e) => setServiceNeeded(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500">
+                    <option value="Impuestos y asesoramiento tributario">Impuestos y asesoramiento tributario</option>
+                    <option value="Contabilidad, balances y auditorías">Contabilidad, balances y auditorías</option>
+                    <option value="Sueldos y cargas sociales">Sueldos y cargas sociales</option>
+                    <option value="Servicios jurídicos">Servicios jurídicos</option>
+                    <option value="Otro servicio">Otro servicio</option>
+                  </select>
+                </div>
+                <div>
+                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Detalle de tu Consulta</label>
+                <textarea
+                  id="contact-message"
                   rows={4}
+                  maxLength={1000}
                   placeholder="¿Cómo podemos ayudarte con tu contabilidad o impuestos?"
                   value={clientMessage}
                   onChange={(e) => setClientMessage(e.target.value)}
                   className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500 resize-none placeholder:text-slate-600"
                 ></textarea>
+                <p className="text-xs text-slate-400 text-right">{clientMessage.length}/1000 caracteres</p>
+                </div>
               </div>
 
               <button 

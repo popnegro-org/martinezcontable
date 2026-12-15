@@ -2,5 +2,7 @@
   "name": "Estudio Martínez Contable",
   "description": "Asesoramiento integral para empresas en materia impositiva, laboral y contable. Servicios tributarios, contables, previsionales y de outsourcing en Mendoza.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

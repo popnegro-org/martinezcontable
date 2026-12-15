@@ -33,6 +33,7 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 - [x] Configuración Vite actualizada a `import.meta.dirname`.
 - [x] Dos observaciones de revisión automatizada (validación telefónica y lockfile) corregidas y resueltas.
 - [x] Preview Vercel generado para el HEAD actual; estado READY.
-- [ ] CI remoto del HEAD actual: ejecución aún no visible en la consulta de GitHub Actions.
-- [ ] QA visual y funcional del Preview remoto: protegido por Vercel SSO; pendiente de acceso autenticado.
-- [ ] Validar responsive/mobile y envío del formulario en el Preview.
+- [x] CI remoto del HEAD `ae9886fa`: jobs de push y pull request aprobados (instalación, typecheck, tests y build).
+- [ ] QA visual y funcional del Preview remoto: deployment READY, pero protegido por Vercel SSO; pendiente de acceso autenticado.
+- [ ] Validar responsive/mobile y envío del formulario en el Preview autenticado.
+- [x] Retirar del hero la imagen generada que podía interpretarse como fotografía de la oficina; se reemplazó por fondo CSS neutro.

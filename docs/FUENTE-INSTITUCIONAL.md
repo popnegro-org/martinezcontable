@@ -11,7 +11,7 @@
 - Presentación: Estudio Contable Mendoza.
 - Servicios: impositivos, contables y laborales.
 - Público mencionado: empresas, responsables inscriptos y monotributistas.
-- Ubicación expresamente identificada: Oficina Luján de Cuyo.
+- Ubicación confirmada por el cliente: oficina principal en Centro de Mendoza y oficinas en Las Heras y Luján de Cuyo.
 - Propósito: asesoramiento integral a empresas en materia impositiva, laboral y contable, mediante un equipo multidisciplinario.
 - Enfoque: soluciones ajustadas a la problemática y modelo de negocios de cada empresa.
 
@@ -51,6 +51,6 @@
 - Se prioriza el vocabulario y los servicios que aparecen en la fuente primaria.
 - No se agregan garantías de resultados, promesas de evitar multas o contingencias ni acreditaciones profesionales no publicadas en la fuente.
 - No se atribuyen fotografías de stock al equipo del estudio.
-- Se retiraron los testimonios que no aparecen en la fuente institucional.
-- Los datos de oficinas, teléfonos y horarios se mantienen como pendientes de confirmación si no aparecen explícitos en la fuente.
+- Se incorpora un testimonio visible en la captura de AI Studio, con autorización expresa del cliente.
+- La existencia y jerarquía de las tres oficinas fue confirmada por el cliente. Direcciones, teléfonos y horarios continúan pendientes y no se publican.
 - Los vencimientos fiscales deben consultarse en fuentes oficiales vigentes; no se presentan rangos estáticos como calendario actualizado.

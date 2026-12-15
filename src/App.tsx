@@ -515,9 +515,6 @@ export default function App() {
               <a href="https://twitter.com/@martcontable" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 hover:bg-[#07709b] rounded flex items-center justify-center text-white transition-colors">
                 <span className="font-bold text-sm">X</span>
               </a>
-              <a href="https://ar.linkedin.com/in/marcelo-martinez-99051040" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 hover:bg-[#07709b] rounded flex items-center justify-center text-white transition-colors">
-                <span className="font-bold text-sm">in</span>
-              </a>
             </div>
           </div>
 

@@ -42,8 +42,6 @@ export default function App() {
 
 
 
-  const deadlines: Array<{ organism: string; tax: string; dueDate: string; badge: string }> = [];
-
   // Form state
   const [clientType, setClientType] = useState('Monotributista');
   const [serviceNeeded, setServiceNeeded] = useState('Impuestos y asesoramiento tributario');
@@ -136,12 +134,9 @@ export default function App() {
               >
                 <MessageSquare className="w-4 h-4 fill-current" /> Consultar con un Contador
               </a>
-              <button 
-                onClick={() => setVencimientosDrawerOpen(true)}
-                className="border-2 border-white/90 hover:bg-white/20 text-white font-bold text-xs tracking-[0.12em] uppercase px-8 py-4 rounded-xl text-center transition-all inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg backdrop-blur-sm"
-              >
-                <Calendar className="w-4 h-4" /> Ver Vencimientos ARCA / ATM
-              </button>
+              <a href="#servicios" className="border-2 border-white/90 hover:bg-white/20 text-white font-bold text-xs tracking-[0.12em] uppercase px-8 py-4 rounded-xl text-center transition-all inline-flex items-center justify-center gap-2 shadow-lg backdrop-blur-sm">
+                <Calendar className="w-4 h-4" /> Ver servicios
+              </a>
             </div>
           </div>
         </div>
@@ -484,7 +479,7 @@ export default function App() {
                     <option value="Impuestos y asesoramiento tributario">Impuestos y asesoramiento tributario</option>
                     <option value="Contabilidad, balances y auditorías">Contabilidad, balances y auditorías</option>
                     <option value="Sueldos y cargas sociales">Sueldos y cargas sociales</option>
-                    <option value="Servicios jurídicos">Servicios jurídicos</option>
+                    <option value="Outsourcing impositivo y previsional">Outsourcing impositivo y previsional</option>
                     <option value="Otro servicio">Otro servicio</option>
                   </select>
                 </div>
@@ -520,13 +515,7 @@ export default function App() {
           
           <div className="grid md:grid-cols-3 gap-8 items-center">
             <div>
-              <a href="https://cpcemza.org.ar/" target="_blank" rel="noopener noreferrer" className="inline-block hover:opacity-85 transition-opacity">
-                <img 
-                  src="https://www.martinezcontable.com.ar/images/consejo-profesional-ciencias-economicas.webp" 
-                  alt="Consejo Profesional de Ciencias Económicas Mendoza" 
-                  className="h-10 w-auto object-contain filter brightness-0 invert"
-                />
-              </a>
+              <span className="font-bold text-white tracking-tight">Estudio Martínez Contable</span>
             </div>
             
             {/* Footer links: Expanded Sitemap Pages + Vencimientos */}
@@ -603,23 +592,7 @@ export default function App() {
                 <p className="text-sm text-gray-600 leading-relaxed">
                   El estudio ofrece calendario impositivo y previsional como servicio. Las fechas deben consultarse en ARCA o ATM según obligación, período y CUIT.
                 </p>
-                {deadlines.map((item, idx) => (
-                  <div key={idx} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
-                    <div className="flex justify-between items-center">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#07709b] bg-blue-50 px-2.5 py-1 rounded">
-                        {item.organism}
-                      </span>
-                      <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
-                        {item.badge}
-                      </span>
-                    </div>
-                    <h4 className="font-bold text-black text-sm tracking-tight">{item.tax}</h4>
-                    <div className="flex items-start gap-2 text-xs text-gray-600 leading-relaxed pt-2 border-t border-gray-100">
-                      <Calendar className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>{item.dueDate}</span>
-                    </div>
-                  </div>
-                ))}
+                
               </div>
 
               {/* Drawer Footer */}
@@ -641,7 +614,7 @@ export default function App() {
       {/* FLOATING WHATSAPP BUTTON */}
       <div className="fixed bottom-6 right-6 z-40">
         <a 
-          href="https://wa.me/5492616908813?text=Hola,%20me%20contacto%20desde%20la%20web%20oficial."
+          href="https://wa.link/y585i5"
           target="_blank"
           rel="noopener noreferrer"
           className="bg-emerald-600 hover:bg-emerald-500 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-110 group relative"

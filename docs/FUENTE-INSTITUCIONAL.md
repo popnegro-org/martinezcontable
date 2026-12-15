@@ -52,5 +52,15 @@
 - No se agregan garantías de resultados, promesas de evitar multas o contingencias ni acreditaciones profesionales no publicadas en la fuente.
 - No se atribuyen fotografías de stock al equipo del estudio.
 - Se incorpora un testimonio visible en la captura de AI Studio, con autorización expresa del cliente.
-- La existencia y jerarquía de las tres oficinas fue confirmada por el cliente. Direcciones, teléfonos y horarios continúan pendientes y no se publican.
+- La existencia y jerarquía de las tres oficinas, sus direcciones, teléfonos y horarios fueron proporcionados expresamente por el cliente y se publican en la sección Ubicación.
 - Los vencimientos fiscales deben consultarse en fuentes oficiales vigentes; no se presentan rangos estáticos como calendario actualizado.
+
+
+## Oficinas confirmadas por el cliente
+
+- **Oficina Centro (principal):** Paso de los Andes 1450, M5500 Mendoza. +54 9 261 4714 689. Lunes a viernes, 8:30–17:00 hs.
+- **Oficina Luján de Cuyo:** Ruta Panamericana y calle La Cuesta, Caracoles de Chacras. +54 9 261 6908 813. Lunes a viernes, 9:00–18:00 hs.
+- **Oficina Las Heras:** Av. San Martín 2350, Las Heras, Mendoza. +54 9 261 4716 160. Lunes a viernes, 8:30–16:30 hs.
+- Estos datos fueron entregados directamente por el cliente para su publicación. Los mapas usan consultas por dirección; deben verificarse visualmente en QA.
+- La sección de reseñas enlaza a la ficha de Google Maps compartida por el cliente. La cifra visible de 5,0/5 y 5 opiniones se contrastó en directorios que replican reseñas de Google y queda pendiente de comprobación directa en Maps.
+- FAQ editorial: respuestas generales, sin fechas de vencimiento ni importes fiscales específicos. Revisar vigencia antes de ampliar contenido tributario.

@@ -250,9 +250,7 @@ export default function App() {
               </div>
               <div className="text-center text-sm text-gray-400 space-y-1">
                 <p className="flex flex-wrap justify-center gap-2 items-center">
-                  <a href="#estudio-contable-mendoza" onClick={() => setCurrentRoute('mendoza')} className="text-gray-300 hover:text-white transition-colors">Estudio Contable Mendoza</a> • 
-                  <a href="#servicios-contables-lujan" onClick={() => setCurrentRoute('lujan')} className="text-gray-300 hover:text-white transition-colors">Servicios Luján</a> • 
-                  <a href="#servicios-contables-lasheras" onClick={() => setCurrentRoute('lasheras')} className="text-gray-300 hover:text-white transition-colors">Servicios Las Heras</a>
+,
                 </p>
                 <p className="pt-1">
                   <button onClick={() => setVencimientosDrawerOpen(true)} className="text-blue-400 hover:text-blue-300 underline font-semibold text-xs tracking-wide bg-transparent border-none cursor-pointer p-0 inline-flex items-center gap-1">
@@ -441,9 +439,7 @@ export default function App() {
               </div>
               <div className="text-center text-sm text-gray-400 space-y-1">
                 <p className="flex flex-wrap justify-center gap-2 items-center">
-                  <a href="#estudio-contable-mendoza" onClick={() => setCurrentRoute('mendoza')} className="text-gray-300 hover:text-white transition-colors">Estudio Contable Mendoza</a> • 
-                  <a href="#servicios-contables-lujan" onClick={() => setCurrentRoute('lujan')} className="text-gray-300 hover:text-white transition-colors">Servicios Luján</a> • 
-                  <a href="#servicios-contables-lasheras" onClick={() => setCurrentRoute('lasheras')} className="text-gray-300 hover:text-white transition-colors">Servicios Las Heras</a>
+,
                 </p>
                 <p className="pt-1">
                   <button onClick={() => setVencimientosDrawerOpen(true)} className="text-blue-400 hover:text-blue-300 underline font-semibold text-xs tracking-wide bg-transparent border-none cursor-pointer p-0 inline-flex items-center gap-1">
@@ -632,9 +628,7 @@ export default function App() {
               </div>
               <div className="text-center text-sm text-gray-400 space-y-1">
                 <p className="flex flex-wrap justify-center gap-2 items-center">
-                  <a href="#estudio-contable-mendoza" onClick={() => setCurrentRoute('mendoza')} className="text-gray-300 hover:text-white transition-colors">Estudio Contable Mendoza</a> • 
-                  <a href="#servicios-contables-lujan" onClick={() => setCurrentRoute('lujan')} className="text-gray-300 hover:text-white transition-colors">Servicios Luján</a> • 
-                  <a href="#servicios-contables-lasheras" onClick={() => setCurrentRoute('lasheras')} className="text-gray-300 hover:text-white transition-colors">Servicios Las Heras</a>
+,
                 </p>
                 <p className="pt-1">
                   <button onClick={() => setVencimientosDrawerOpen(true)} className="text-blue-400 hover:text-blue-300 underline font-semibold text-xs tracking-wide bg-transparent border-none cursor-pointer p-0 inline-flex items-center gap-1">
@@ -1112,89 +1106,19 @@ export default function App() {
         </div>
       </section>
 
-      {/* BRANCH SELECTOR SECTION */}
-      <section id="sucursales" className="py-24 bg-white scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">
-              Presencia Zonal
-            </span>
-            <h3 className="text-2xl md:text-3xl font-normal tracking-tight text-black relative pb-6 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-[2px] after:bg-[#07709b]">
-              Sucursales en Mendoza
-            </h3>
-          </div>
-
-          <div className="flex justify-center gap-3 mb-12">
-            <button
-              onClick={() => setSelectedOffice('centro')}
-              className={`px-6 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${selectedOffice === 'centro' ? 'bg-[#07709b] text-white shadow-md' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
-            >
-              Oficina Centro
-            </button>
-            <button
-              onClick={() => setSelectedOffice('lujan')}
-              className={`px-6 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${selectedOffice === 'lujan' ? 'bg-[#07709b] text-white shadow-md' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
-            >
-              Oficina Luján de Cuyo
-            </button>
-            <button
-              onClick={() => setSelectedOffice('lasheras')}
-              className={`px-6 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${selectedOffice === 'lasheras' ? 'bg-[#07709b] text-white shadow-md' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
-            >
-              Oficina Las Heras
-            </button>
-          </div>
-
-          <div className="bg-gray-50 border border-gray-200 rounded-2xl overflow-hidden shadow-lg grid lg:grid-cols-12 gap-0">
-            <div className="lg:col-span-5 p-8 md:p-10 flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#07709b]">Sucursal Seleccionada</span>
-                <h4 className="text-2xl font-bold tracking-tight text-black">{offices[selectedOffice].name}</h4>
-                <ul className="space-y-4 text-sm text-gray-800 pt-2">
-                  <li className="flex items-start gap-3.5">
-                    <MapPin className="w-5 h-5 text-[#07709b] shrink-0 mt-0.5" />
-                    <span className="leading-relaxed">{offices[selectedOffice].address}</span>
-                  </li>
-                  <li className="flex items-center gap-3.5">
-                    <Phone className="w-5 h-5 text-[#07709b] shrink-0" />
-                    <a href={offices[selectedOffice].telLink} className="font-bold text-black hover:text-[#07709b] tracking-wide">
-                      {offices[selectedOffice].phone}
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-3.5">
-                    <Clock className="w-5 h-5 text-[#07709b] shrink-0" />
-                    <span className="text-gray-600">{offices[selectedOffice].hours}</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="space-y-3 pt-6 border-t border-gray-200">
-                <a 
-                  href={offices[selectedOffice].waLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full bg-[#eb212e] text-white font-bold py-3.5 px-6 rounded-xl text-xs tracking-[0.1em] uppercase text-center block shadow hover:bg-red-700 transition-all"
-                >
-                  💬 Chatear por WhatsApp ({offices[selectedOffice].name})
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 min-h-[380px] bg-gray-200">
-              <iframe
-                src={offices[selectedOffice].mapEmbed}
-                width="100%"
-                height="100%"
-                style={{ border: 0, minHeight: '380px' }}
-                allowFullScreen={false}
-                loading="lazy"
-                title={`Mapa de ${offices[selectedOffice].name}`}
-                className="w-full h-full"
-              ></iframe>
-            </div>
-          </div>
-
+      {/* INSTITUTIONAL LOCATION */}
+      <section id="sucursales" className="py-20 bg-white scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">
+            Ubicación
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-black">Oficina Luján de Cuyo</h3>
+          <p className="text-sm text-gray-600 leading-relaxed max-w-2xl mx-auto">
+            La página institucional del estudio identifica su oficina en Luján de Cuyo, Mendoza. Para consultar dirección, disponibilidad y coordinar atención, contactá directamente al estudio.
+          </p>
+          <a href="https://wa.link/y585i5" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-[#07709b] hover:bg-[#05587c] text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors">
+            Contactar por WhatsApp
+          </a>
         </div>
       </section>
 
@@ -1205,7 +1129,7 @@ export default function App() {
             <div className="text-center space-y-3">
               <span className="text-xs uppercase tracking-[0.2em] font-bold text-emerald-400 bg-emerald-950/80 px-3.5 py-1.5 rounded-md border border-emerald-800 inline-block">Atención Directa</span>
               <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight">Formulario de Contacto y Consulta</h3>
-              <p className="text-slate-300 text-sm max-w-lg mx-auto leading-relaxed">Completá tus datos para derivar tu caso al contador asignado en la sucursal de preferencia.</p>
+              <p className="text-slate-300 text-sm max-w-lg mx-auto leading-relaxed">Completá tus datos para enviar una consulta al Estudio Martínez Contable.</p>
             </div>
 
             <form onSubmit={handleWhatsAppSubmit} className="space-y-5 pt-2">
@@ -1266,9 +1190,7 @@ export default function App() {
                     onChange={(e) => setSelectedOffice(e.target.value as any)}
                     className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500"
                   >
-                    <option value="centro">Oficina Centro</option>
                     <option value="lujan">Oficina Luján de Cuyo</option>
-                    <option value="lasheras">Oficina Las Heras</option>
                   </select>
                 </div>
               </div>

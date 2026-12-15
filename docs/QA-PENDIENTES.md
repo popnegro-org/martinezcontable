@@ -8,7 +8,7 @@ La web institucional https://www.martinezcontable.com.ar/ es la fuente primaria 
 - [ ] Confirmar dirección, horarios y números telefónicos de cada oficina antes de mostrarlos como datos oficiales.
 - [ ] Confirmar el número de WhatsApp que usa el formulario. El botón institucional directo utiliza el enlace corto publicado en la web: https://wa.link/y585i5.
 - [ ] Confirmar que el perfil de X pertenece al estudio y validar su URL canónica antes de embeber publicaciones.
-- [ ] Revisar vencimientos fiscales, formularios, requisitos y respuestas de FAQ contra fuentes oficiales vigentes para cada período. La web institucional no publica un calendario mensual actualizado.
+- [ ] Confirmar que las referencias a Formularios 2002, 5111 y F931 continúan vigentes para los servicios publicados. No se muestra un calendario mensual de vencimientos.
 - [ ] Validar matrícula, credenciales y cualquier afirmación de respaldo profesional antes de publicarlas.
 - [ ] Sustituir la imagen ilustrativa por una fotografía autorizada si el cliente desea mostrar al equipo real.
 - [ ] Revisar el marcado estructurado si el cliente facilita dirección, teléfono y horarios oficiales.

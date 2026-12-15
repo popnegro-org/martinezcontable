@@ -1,3 +1,5 @@
+export const CONTACT_PHONE_PATTERN = String.raw`[0-9+()\s-]{8,20}`;
+
 export interface WhatsAppMessageInput {
   name: string;
   phone: string;

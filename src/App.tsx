@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { buildWhatsAppMessage } from './lib/contact';
+import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN } from './lib/contact';
 import {
   Scale,
   Calculator,
@@ -419,7 +419,7 @@ export default function App() {
                     required
                     minLength={8}
                     maxLength={20}
-                    pattern="[0-9+()\s-]{8,20}"
+                    pattern={CONTACT_PHONE_PATTERN}
                     autoComplete="tel"
                     placeholder="261..."
                     value={clientPhone}

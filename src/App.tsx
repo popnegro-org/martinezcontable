@@ -65,6 +65,8 @@ export default function App() {
 
 
 
+  const deadlines: Array<{ organism: string; tax: string; dueDate: string; badge: string }> = [];
+
   // Form state
   const [clientType, setClientType] = useState('Monotributista');
   const [serviceNeeded, setServiceNeeded] = useState('Impuestos y asesoramiento tributario');

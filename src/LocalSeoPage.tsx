@@ -57,7 +57,15 @@ export default function LocalSeoPage({page}: {page: PageKey}) {
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) description.content = data.description;
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) canonical.href = window.location.origin + window.location.pathname;
+    if (canonical) canonical.href = 'https://martinezcontable.vercel.app' + window.location.pathname;
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = data.title + ' | Martínez Contable';
+    const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
+    if (ogDescription) ogDescription.content = data.description;
+    const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
+    if (twitterTitle) twitterTitle.content = data.title + ' | Martínez Contable';
+    const twitterDescription = document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]');
+    if (twitterDescription) twitterDescription.content = data.description;
   }, [data]);
   return <div className="min-h-screen bg-white font-sans text-slate-900">
     <SiteHeader />

@@ -1227,9 +1227,9 @@ export default function App() {
                   <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                 </div>
 
-                {/* Contadores Argentinos Widget Embed */}
-                
-
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  El estudio ofrece calendario impositivo y previsional como servicio. Las fechas deben consultarse en ARCA o ATM según obligación, período y CUIT.
+                </p>
                 {deadlines.map((item, idx) => (
                   <div key={idx} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
                     <div className="flex justify-between items-center">

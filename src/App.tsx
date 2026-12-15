@@ -27,11 +27,12 @@ export default function App() {
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [clientMessage, setClientMessage] = useState('');
+  const [office, setOffice] = useState('Oficina principal Centro');
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const phoneNum = '5492616908813';
-    const text = buildWhatsAppMessage({ name: clientName, phone: clientPhone, clientType, service: serviceNeeded, message: clientMessage, office: 'Oficina Luján de Cuyo' });
+    const text = buildWhatsAppMessage({ name: clientName, phone: clientPhone, clientType, service: serviceNeeded, message: clientMessage, office });
     const url = `https://wa.me/${phoneNum}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -81,7 +82,7 @@ export default function App() {
             <a href="#inicio" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Inicio</a>
             <a href="#servicios" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Servicios Contables</a>
                         <a href="#estudio" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">El Estudio</a>
-            <a href="#sucursales" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Oficina Luján de Cuyo</a>
+            <a href="#sucursales" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Oficinas en Mendoza</a>
             <div className="pt-2">
               <a href="#contacto" onClick={() => setMobileMenuOpen(false)} className="block bg-[#eb212e] text-white text-center py-3 rounded-xl font-bold uppercase text-xs tracking-widest shadow">Consultar Ahora</a>
             </div>
@@ -94,7 +95,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
             <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#07709b] bg-white/95 px-3.5 py-1.5 rounded-md border border-[#07709b]/40 inline-block shadow">
-              Oficina Luján de Cuyo
+              Oficina principal Centro · Las Heras · Luján de Cuyo
             </span>
             
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-white leading-[1.15] drop-shadow-md">
@@ -275,6 +276,19 @@ export default function App() {
         </div>
       </section>
 
+      {/* CLIENT TESTIMONIAL */}
+      <section className="py-16 bg-[#07709b] text-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <span className="text-xs uppercase tracking-[0.2em] font-bold text-white/80">Testimonio</span>
+          <h2 className="text-2xl font-semibold">La experiencia de nuestros clientes</h2>
+          <blockquote className="rounded-2xl bg-slate-900/20 border border-white/15 p-8 shadow-sm">
+            <p className="text-base leading-relaxed">“Muy profesionales, atentos y siempre actualizados con las normativas de AFIP y ATM. Brindan una tranquilidad enorme a las empresas.”</p>
+            <footer className="mt-5 text-sm font-semibold">Alejandro Martínez</footer>
+            <p className="mt-1 text-xs text-white/75">Cliente del estudio</p>
+          </blockquote>
+        </div>
+      </section>
+
       {/* FOREIGN COMPANIES HIGHLIGHT SECTION */}
       <section id="extranjeros" className="py-24 bg-slate-900 text-white relative scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -368,19 +382,27 @@ export default function App() {
         </div>
       </section>
 
-      {/* INSTITUTIONAL LOCATION */}
+      {/* OFFICES */}
       <section id="sucursales" className="py-20 bg-white scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">
-            Ubicación
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-black">Oficina Luján de Cuyo</h3>
-          <p className="text-sm text-gray-600 leading-relaxed max-w-2xl mx-auto">
-            La página institucional del estudio identifica su oficina en Luján de Cuyo, Mendoza. Para consultar dirección, disponibilidad y coordinar atención, contactá directamente al estudio.
-          </p>
-          <a href="https://wa.link/y585i5" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-[#07709b] hover:bg-[#05587c] text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors">
-            Contactar por WhatsApp
-          </a>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="text-center space-y-3">
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">Presencia en Mendoza</span>
+            <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-black">Oficinas del estudio</h3>
+            <p className="text-sm text-gray-600 max-w-2xl mx-auto">La oficina principal se encuentra en el Centro de Mendoza. También contamos con oficinas en Las Heras y Luján de Cuyo.</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-4">
+            {[
+              { name: 'Centro', detail: 'Oficina principal' },
+              { name: 'Las Heras', detail: 'Oficina' },
+              { name: 'Luján de Cuyo', detail: 'Oficina' },
+            ].map((item) => (
+              <div key={item.name} className="rounded-xl border border-gray-200 bg-gray-50 p-6 text-center">
+                <h4 className="text-lg font-semibold text-slate-900">{item.name}</h4>
+                <p className="mt-1 text-sm text-gray-600">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-sm text-gray-500">Para consultar direcciones, disponibilidad y coordinar atención, contactá al estudio.</p>
         </div>
       </section>
 
@@ -445,8 +467,12 @@ export default function App() {
                   </select>
                 </div>
                 <div className="flex flex-col justify-end">
-                  <span className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Oficina</span>
-                  <p className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm">Luján de Cuyo</p>
+                  <label htmlFor="contact-office" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Oficina de referencia</label>
+                  <select id="contact-office" value={office} onChange={(e) => setOffice(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500">
+                    <option value="Oficina principal Centro">Oficina principal Centro</option>
+                    <option value="Oficina Las Heras">Oficina Las Heras</option>
+                    <option value="Oficina Luján de Cuyo">Oficina Luján de Cuyo</option>
+                  </select>
                 </div>
               </div>
 
@@ -511,7 +537,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="text-right flex justify-end gap-3" aria-label="Canales oficiales pendientes de confirmación" />
+            <div className="text-right flex justify-end gap-3" aria-label="Redes sociales oficiales" />
           </div>
 
           <div className="copy-right text-xs text-gray-500 text-center pt-6 border-t border-gray-900">

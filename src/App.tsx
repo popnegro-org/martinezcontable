@@ -56,7 +56,6 @@ export default function App() {
           <nav className="hidden lg:flex items-center gap-7">
             <a href="#inicio" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Inicio</a>
             <a href="#servicios" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Servicios</a>
-            <a href="#faq" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">FAQ</a>
             <a href="#estudio" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">El Estudio</a>
             <a href="#sucursales" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Ubicación</a>
             <a href="#contacto" className="bg-[#eb212e] text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-red-700 transition-all shadow">

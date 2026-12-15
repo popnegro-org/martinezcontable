@@ -1,0 +1,24 @@
+export interface WhatsAppMessageInput {
+  name: string;
+  phone: string;
+  clientType: string;
+  service: string;
+  message: string;
+  office: string;
+}
+
+export function buildWhatsAppMessage(input: WhatsAppMessageInput): string {
+  const name = input.name.trim();
+  const phone = input.phone.trim();
+  const message = input.message.trim();
+
+  return [
+    "Hola, quiero realizar una consulta desde la web de Estudio Martínez Contable.",
+    `Nombre / Empresa: *${name}*`,
+    `Teléfono / WhatsApp: *${phone}*`,
+    `Perfil fiscal: *${input.clientType}*`,
+    `Servicio: *${input.service}*`,
+    `Oficina de preferencia: *${input.office}*`,
+    `Consulta: ${message || "Sin detalle adicional."}`,
+  ].join("\n");
+}

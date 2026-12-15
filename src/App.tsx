@@ -96,32 +96,7 @@ export default function App() {
     }
   ];
 
-  const deadlines = [
-    {
-      organism: "ARCA (Ex AFIP)",
-      tax: "Monotributo - Cuota Mensual",
-      dueDate: "Vencimiento según terminación de CUIT (Días 20 al 22)",
-      badge: "Nacional"
-    },
-    {
-      organism: "ATM Mendoza",
-      tax: "Ingresos Brutos - Régimen General / Directo",
-      dueDate: "Del 12 al 18 del corriente mes según dígito verificador",
-      badge: "Provincial"
-    },
-    {
-      organism: "ARCA",
-      tax: "Declaración Jurada IVA (F.2002)",
-      dueDate: "Del 18 al 22 según terminación de CUIT",
-      badge: "Nacional"
-    },
-    {
-      organism: "ARCA",
-      tax: "Cargas Sociales y F.931 (LSD)",
-      dueDate: "Vencimiento habitual hasta el día 12 del mes posterior",
-      badge: "Previsional"
-    }
-  ];
+  const deadlines: Array<{ organism: string; tax: string; dueDate: string; badge: string }> = [];
 
   const faqs = [
     {
@@ -142,7 +117,7 @@ export default function App() {
     },
     {
       q: "¿Atienden de forma presencial en Mendoza y de manera online?",
-      a: "Sí, atendemos en nuestras 3 oficinas físicas (Ciudad Centro, Luján de Cuyo y Las Heras) con turnos presenciales y también brindamos asesoramiento 100% digital para clientes de toda la provincia y empresas extranjeras."
+      a: "La página institucional identifica la Oficina Luján de Cuyo. Para confirmar modalidad y disponibilidad de atención, contactá al estudio."
     }
   ];
 
@@ -231,7 +206,7 @@ export default function App() {
               <div className="bg-gray-50 border border-gray-200 p-8 rounded-2xl shadow-sm space-y-4">
                 <div className="w-12 h-12 bg-blue-50 text-[#07709b] rounded-xl flex items-center justify-center font-bold text-xl">02</div>
                 <h3 className="text-lg font-bold text-black tracking-tight">Auditoría y Balances</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">Confección de estados contables, certificaciones de ingresos y auditorías financieras firmadas por profesionales matriculados.</p>
+                <p className="text-sm text-gray-600 leading-relaxed">Preparación de balances e informes contables y auditorías contables e impositivas.</p>
               </div>
               <div className="bg-gray-50 border border-gray-200 p-8 rounded-2xl shadow-sm space-y-4">
                 <div className="w-12 h-12 bg-blue-50 text-[#07709b] rounded-xl flex items-center justify-center font-bold text-xl">03</div>
@@ -281,7 +256,7 @@ export default function App() {
                 </p>
                 <p className="pt-1">
                   <button onClick={() => setVencimientosDrawerOpen(true)} className="text-blue-400 hover:text-blue-300 underline font-semibold text-xs tracking-wide bg-transparent border-none cursor-pointer p-0 inline-flex items-center gap-1">
-                    📅 Ver Vencimientos del Mes (ARCA / ATM)
+                    Consultar calendario impositivo y previsional
                   </button>
                 </p>
               </div>
@@ -326,10 +301,10 @@ export default function App() {
 
                 <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50">
                   <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-900 leading-relaxed">
-                    💡 <strong>Nota importante:</strong> Los vencimientos detallados a continuación corresponden al cronograma general de ARCA y ATM Mendoza según terminación de CUIT.
+                    <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                   </div>
 
-                  <div className="ca-embed" data-widget="vencimientos"></div>
+                  
 
                   {deadlines.map((item, idx) => (
                     <div key={idx} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
@@ -472,7 +447,7 @@ export default function App() {
                 </p>
                 <p className="pt-1">
                   <button onClick={() => setVencimientosDrawerOpen(true)} className="text-blue-400 hover:text-blue-300 underline font-semibold text-xs tracking-wide bg-transparent border-none cursor-pointer p-0 inline-flex items-center gap-1">
-                    📅 Ver Vencimientos del Mes (ARCA / ATM)
+                    Consultar calendario impositivo y previsional
                   </button>
                 </p>
               </div>
@@ -517,10 +492,10 @@ export default function App() {
 
                 <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50">
                   <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-900 leading-relaxed">
-                    💡 <strong>Nota importante:</strong> Los vencimientos detallados a continuación corresponden al cronograma general de ARCA y ATM Mendoza según terminación de CUIT.
+                    <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                   </div>
 
-                  <div className="ca-embed" data-widget="vencimientos"></div>
+                  
 
                   {deadlines.map((item, idx) => (
                     <div key={idx} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
@@ -663,7 +638,7 @@ export default function App() {
                 </p>
                 <p className="pt-1">
                   <button onClick={() => setVencimientosDrawerOpen(true)} className="text-blue-400 hover:text-blue-300 underline font-semibold text-xs tracking-wide bg-transparent border-none cursor-pointer p-0 inline-flex items-center gap-1">
-                    📅 Ver Vencimientos del Mes (ARCA / ATM)
+                    Consultar calendario impositivo y previsional
                   </button>
                 </p>
               </div>
@@ -708,10 +683,10 @@ export default function App() {
 
                 <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50">
                   <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-900 leading-relaxed">
-                    💡 <strong>Nota importante:</strong> Los vencimientos detallados a continuación corresponden al cronograma general de ARCA y ATM Mendoza según terminación de CUIT.
+                    <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                   </div>
 
-                  <div className="ca-embed" data-widget="vencimientos"></div>
+                  
 
                   {deadlines.map((item, idx) => (
                     <div key={idx} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
@@ -1362,7 +1337,7 @@ export default function App() {
                   onClick={() => setVencimientosDrawerOpen(true)} 
                   className="text-blue-400 hover:text-blue-300 underline font-semibold text-xs tracking-wide bg-transparent border-none cursor-pointer p-0 inline-flex items-center gap-1"
                 >
-                  📅 Ver Vencimientos del Mes (ARCA / ATM)
+                  Consultar calendario impositivo y previsional
                 </button>
               </p>
             </div>
@@ -1420,11 +1395,11 @@ export default function App() {
               {/* Drawer Content */}
               <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50">
                 <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-900 leading-relaxed">
-                  💡 <strong>Nota importante:</strong> Los vencimientos detallados a continuación corresponden al cronograma general de ARCA y ATM Mendoza según terminación de CUIT.
+                  <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                 </div>
 
                 {/* Contadores Argentinos Widget Embed */}
-                <div className="ca-embed" data-widget="vencimientos"></div>
+                
 
                 {deadlines.map((item, idx) => (
                   <div key={idx} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">

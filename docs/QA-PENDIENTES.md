@@ -57,3 +57,10 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 - [x] FAQ con cinco preguntas frecuentes y respuestas generales, sin fechas fiscales ni importes que puedan quedar desactualizados.
 - [x] Sección de reseñas enlazada a la ficha de Google Maps indicada por el cliente. La puntuación de referencia (5,0/5; 5 reseñas) se contrastó con fichas de directorios que atribuyen esos datos a Google; confirmar en la ficha oficial al momento de QA porque el acceso automatizado directo a Maps no fue posible.
 - [ ] Confirmar visualmente que la ficha oficial de Google mantiene puntuación y cantidad de reseñas antes de publicar esa cifra.
+
+
+## Widget de calendario de vencimientos
+
+- [x] Se reemplazó el texto estático del aside por el contenedor `ca-embed` con `data-widget="vencimientos"`.
+- [x] Se carga de forma asíncrona `https://contadoresargentinos.com.ar/embed.js` al abrir el panel y se limpia al cerrarlo.
+- [ ] Verificar en Preview que el proveedor carga correctamente el widget, su contenido y su comportamiento responsive. El script externo no fue accesible desde la herramienta de inspección.

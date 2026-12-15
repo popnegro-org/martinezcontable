@@ -1,12 +1,20 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import NovedadesContables from './NovedadesContables.tsx';
+import LocalSeoPage from './LocalSeoPage.tsx';
 import './index.css';
 
-const pathname = window.location.pathname;
-const normalizedPathname = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
-const isNovedadesRoute = normalizedPathname === '/novedades-contables';
+const pathname = window.location.pathname.replace(/\/$/, '') || '/';
+const localPages: Record<string, 'lujan' | 'mendoza' | 'las-heras'> = {
+  '/contadores-lujan': 'lujan',
+  '/estudio-contable-mendoza': 'mendoza',
+  '/servicios-contables-lasheras': 'las-heras',
+};
 
 createRoot(document.getElementById('root')!).render(
-  isNovedadesRoute ? <NovedadesContables /> : <App />,
+  pathname === '/novedades-contables'
+    ? <NovedadesContables />
+    : localPages[pathname]
+      ? <LocalSeoPage page={localPages[pathname]} />
+      : <App />,
 );

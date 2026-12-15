@@ -148,7 +148,7 @@ export default function App() {
 
   // Form state
   const [clientType, setClientType] = useState('Monotributista');
-  const [serviceNeeded, setServiceNeeded] = useState('impuestos');
+  const [serviceNeeded, setServiceNeeded] = useState('Impuestos y asesoramiento tributario');
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [clientMessage, setClientMessage] = useState('');

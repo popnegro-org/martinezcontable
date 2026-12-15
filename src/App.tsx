@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { buildWhatsAppMessage } from './lib/contact';
 import { 
   Building2, 
@@ -570,8 +570,8 @@ export default function App() {
                     <Calendar className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-base tracking-tight">Calendario Fiscal ARCA / ATM</h3>
-                    <p className="text-xs text-gray-400">Vencimientos del Mes en Curso</p>
+                    <h3 className="font-bold text-base tracking-tight">Calendario impositivo y previsional</h3>
+                    <p className="text-xs text-gray-400">Consulta de vencimientos aplicables</p>
                   </div>
                 </div>
                 <button 

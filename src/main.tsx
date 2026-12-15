@@ -3,7 +3,9 @@ import App from './App.tsx';
 import NovedadesContables from './NovedadesContables.tsx';
 import './index.css';
 
-const isNovedadesRoute = window.location.pathname.replace(/\\/$/, '') === '/novedades-contables';
+const pathname = window.location.pathname;
+const normalizedPathname = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+const isNovedadesRoute = normalizedPathname === '/novedades-contables';
 
 createRoot(document.getElementById('root')!).render(
   isNovedadesRoute ? <NovedadesContables /> : <App />,

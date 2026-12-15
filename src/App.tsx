@@ -783,7 +783,6 @@ export default function App() {
             <a href="#inicio" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Inicio</a>
             <a href="#servicios" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Servicios</a>
             <a href="#faq" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">FAQ</a>
-            <a href="#testimonios" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Reseñas</a>
             <a href="#estudio" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">El Estudio</a>
             <a href="#sucursales" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Oficinas</a>
             <a href="#contacto" className="bg-[#eb212e] text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-red-700 transition-all shadow">
@@ -809,9 +808,8 @@ export default function App() {
             <a href="#inicio" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Inicio</a>
             <a href="#servicios" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Servicios Contables</a>
             <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Preguntas Frecuentes</a>
-            <a href="#testimonios" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Reseñas y Testimonios</a>
             <a href="#estudio" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">El Estudio</a>
-            <a href="#sucursales" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Oficinas (3)</a>
+            <a href="#sucursales" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Oficina Luján de Cuyo</a>
             <div className="pt-2">
               <a href="#contacto" onClick={() => setMobileMenuOpen(false)} className="block bg-[#eb212e] text-white text-center py-3 rounded-xl font-bold uppercase text-xs tracking-widest shadow">Consultar Ahora</a>
             </div>
@@ -824,7 +822,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
             <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#07709b] bg-white/95 px-3.5 py-1.5 rounded-md border border-[#07709b]/40 inline-block shadow">
-              Oficina Luján de Cuyo • Centro • Las Heras
+              Oficina Luján de Cuyo
             </span>
             
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-white leading-[1.15] drop-shadow-md">
@@ -832,7 +830,7 @@ export default function App() {
             </h1>
             
             <h2 className="text-base sm:text-lg md:text-xl font-medium tracking-wide uppercase text-gray-200 leading-relaxed drop-shadow">
-              Servicios impositivos, contables y laborales para PyMEs, responsables inscriptos y profesionales
+              Servicios impositivos, contables y laborales
             </h2>
 
             <div className="pt-6 flex flex-col sm:flex-row gap-4">
@@ -903,18 +901,18 @@ export default function App() {
                   <h4 className="text-xl font-bold tracking-tight text-[#07709b] flex items-center gap-2.5">
                     <FileText className="w-5 h-5" /> Departamento Tributario
                   </h4>
-                  <p className="text-sm font-semibold tracking-wide text-gray-800">Soluciones integrales a problemas contables e impositivos</p>
+                  <p className="text-sm font-semibold tracking-wide text-gray-800">Soluciones a problemas contables</p>
                   <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
                     <li>Liquidación de impuestos nacionales <strong>(Formulario 2002 ARCA/AFIP)</strong></li>
-                    <li>Asesoramiento especializado en regímenes de retención y percepción</li>
-                    <li>Cálculo preciso de anticipos y planificación tributaria anual</li>
+                    <li>Asesoramiento en materia de regímenes de retención</li>
+                    <li>Cálculo de anticipos y planificación tributaria</li>
                     <li>Liquidación de impuestos provinciales ATM <strong>(Formulario 5111)</strong></li>
                   </ul>
                 </div>
                 <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between space-y-6">
                   <div>
-                    <h5 className="font-bold text-black text-base mb-2 tracking-tight">Tranquilidad Fiscal Garantizada</h5>
-                    <p className="text-sm text-gray-600 leading-relaxed">Evitá contingencias, multas y fiscalizaciones sorpresivas ante AFIP/ARCA y ATM con el respaldo permanente de profesionales matriculados.</p>
+                    <h5 className="font-bold text-black text-base mb-2 tracking-tight">Asesoramiento tributario</h5>
+                    <p className="text-sm text-gray-600 leading-relaxed">Asesoramiento en materia impositiva nacional y provincial.</p>
                   </div>
                   <a href="#contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
                     Consultar por Depto. Tributario
@@ -929,11 +927,12 @@ export default function App() {
                   <h4 className="text-xl font-bold tracking-tight text-[#07709b] flex items-center gap-2.5">
                     <Calculator className="w-5 h-5" /> Departamento Contable
                   </h4>
-                  <p className="text-sm font-semibold tracking-wide text-gray-800">Servicios contables y comerciales para PyMEs</p>
+                  <p className="text-sm font-semibold tracking-wide text-gray-800">Servicios contables y comerciales</p>
                   <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
-                    <li>Teneduría de libros contables digitales y obligatorios</li>
-                    <li>Preparación de balance anual de presentación y estados contables</li>
-                    <li>Elaboración de informes de gestión contable para toma de decisiones</li>
+                    <li>Teneduría de libros contables</li>
+                    <li>Preparación de balance anual de presentación</li>
+                    <li>Revisiones de contabilidades</li>
+                    <li>Preparación de informes de gestión contables</li>
                     <li>Auditorías contables e impositivas integrales o parciales</li>
                   </ul>
                 </div>
@@ -942,9 +941,9 @@ export default function App() {
                     <Globe className="w-5 h-5" /> Servicios para el Exterior
                   </h4>
                   <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
-                    <li>Asistencia integral en apertura y mantenimiento de cuentas bancarias corporativas</li>
-                    <li>Servicio de oficinas virtuales para establecimientos extranjeros</li>
-                    <li>Domiciliación comercial y legal en Mendoza</li>
+                    <li>Asistencia en la apertura y mantenimiento de cuentas bancarias para establecimientos del exterior</li>
+                    <li>Servicio de oficinas virtuales para establecimientos del exterior</li>
+                    <li>Domiciliación</li>
                   </ul>
                 </div>
               </div>
@@ -957,17 +956,17 @@ export default function App() {
                     <Users className="w-5 h-5" /> Departamento Previsional
                   </h4>
                   <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
-                    <li>Liquidación de sueldos y jornales bajo convenio colectivo</li>
-                    <li>Teneduría de libros laborales y confección de recibos de sueldo</li>
+                    <li>Liquidación de sueldos y jornales</li>
+                    <li>Teneduría de libros</li>
                     <li>Inscripciones en registros previsionales</li>
-                    <li>Liquidación de cargas sociales y Libro de Sueldos Digital <strong>(Formulario F931 ARCA / AFIP)</strong></li>
-                    <li>Asesoramiento integral a autónomos, directores y socios gerentes</li>
+                    <li>Liquidación de sueldos y cargas sociales <strong>(Formulario F931 AFIP DGI)</strong></li>
+                    <li>Autónomos, directores y socios gerentes</li>
                   </ul>
                 </div>
                 <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between space-y-6">
                   <div>
-                    <h5 className="font-bold text-black text-base mb-2 tracking-tight">Seguridad Laboral y Previsional</h5>
-                    <p className="text-sm text-gray-600 leading-relaxed">Gestión rigurosa de haberes, aportes y contribuciones para garantizar el cumplimiento normativo sin riesgos laborales.</p>
+                    <h5 className="font-bold text-black text-base mb-2 tracking-tight">Servicios previsionales</h5>
+                    <p className="text-sm text-gray-600 leading-relaxed">Liquidación de sueldos, cargas sociales y confección de recibos.</p>
                   </div>
                   <a href="#contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
                     Consultar por Depto. Previsional
@@ -984,10 +983,10 @@ export default function App() {
                   </h4>
                   <p className="text-sm font-semibold tracking-wide text-gray-800">Tercerización de liquidaciones impositivas y previsionales</p>
                   <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
-                    <li>Calendario impositivo y previsional personalizado por empresa</li>
+                    <li>Calendario impositivo y previsional</li>
                     <li>Liquidación de impuestos nacionales, provinciales y municipales</li>
-                    <li>Confección de DDJJ de regímenes de retención y percepción (SICORE, Rentas)</li>
-                    <li>Confección de DDJJ informativas ante organismos de control</li>
+                    <li>Confección de DDJJ de regímenes de retención y percepción nacionales y provinciales: SICORE y aplicativos de las distintas provincias</li>
+                    <li>Confección de DDJJ informativas AFIP DGI</li>
                   </ul>
                 </div>
                 <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between space-y-6">
@@ -1045,47 +1044,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* TESTIMONIALS SECTION */}
-      <section id="testimonios" className="bg-[#07709b] text-white py-24 relative overflow-hidden scroll-mt-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          
-          <div className="mb-14 space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-blue-200 bg-blue-900/40 px-3.5 py-1.5 rounded-full border border-blue-400/30 inline-block">
-              Testimonios & Reseñas
-            </span>
-            <h3 className="text-2xl md:text-3xl font-normal tracking-tight text-white">
-              Lo que dicen las empresas y clientes locales
-            </h3>
-          </div>
-
-          <div className="bg-[#05587c]/60 border border-blue-300/30 p-8 md:p-14 rounded-2xl shadow-xl backdrop-blur-sm max-w-3xl mx-auto relative">
-            <Quote className="w-12 h-12 text-blue-200 mx-auto mb-6 opacity-60" />
-            
-            <p className="text-lg md:text-xl font-light italic leading-relaxed text-white mb-8 tracking-wide">
-              "{testimonials[currentTestimonial].quote}"
-            </p>
-
-            <div className="space-y-1.5">
-              <h4 className="font-bold text-lg text-white tracking-tight">{testimonials[currentTestimonial].author}</h4>
-              <p className="text-xs font-semibold text-blue-200 uppercase tracking-widest">{testimonials[currentTestimonial].role}</p>
-              <p className="text-xs text-blue-300 tracking-wide">{testimonials[currentTestimonial].location}</p>
-            </div>
-
-            <div className="flex justify-center gap-2 mt-8">
-              {testimonials.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentTestimonial(idx)}
-                  className={`w-3 h-3 rounded-full transition-all ${currentTestimonial === idx ? 'bg-white w-6' : 'bg-blue-300/60 hover:bg-white/80'}`}
-                  aria-label={`Ver testimonio ${idx + 1}`}
-                ></button>
-              ))}
-            </div>
-          </div>
-
-        </div>
-      </section>
-
       {/* FOREIGN COMPANIES HIGHLIGHT SECTION */}
       <section id="extranjeros" className="py-24 bg-slate-900 text-white relative scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1096,7 +1054,7 @@ export default function App() {
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Compañías del Exterior Operando en Argentina</h2>
               <p className="text-slate-300 text-base md:text-lg leading-relaxed">
-                Mendoza es un polo estratégico de inversión. Brindamos soporte integral para empresas extranjeras en radicación de filiales, cuentas bancarias corporativas y oficinas virtuales.
+                Brindamos asistencia en la apertura y mantenimiento de cuentas bancarias, oficinas virtuales y domiciliación para establecimientos del exterior.
               </p>
               <div className="pt-2">
                 <a 
@@ -1112,7 +1070,7 @@ export default function App() {
               <ul className="space-y-3.5 text-sm text-slate-300 leading-relaxed">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
-                  <span>Domiciliación comercial y oficinas virtuales en Mendoza.</span>
+                  <span>Servicio de oficinas virtuales y domiciliación.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
@@ -1120,7 +1078,7 @@ export default function App() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
-                  <span>Constitución de Sociedades (S.A. / S.R.L.) con capital extranjero.</span>
+                  <span>Asistencia para establecimientos del exterior.</span>
                 </li>
               </ul>
             </div>
@@ -1164,13 +1122,13 @@ export default function App() {
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
                 <img 
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200" 
-                  alt="Equipo profesional de Estudio Martínez Contable en Mendoza" 
+                  alt="Imagen ilustrativa de un entorno de trabajo profesional" 
                   className="w-full h-[460px] object-cover hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 text-white">
                   <span className="text-xs uppercase tracking-[0.2em] font-bold text-blue-400 mb-1">Equipo Multidisciplinario</span>
-                  <h4 className="text-xl font-bold tracking-tight mb-2">Contadores Matriculados CPCE Mendoza</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">Comprometidos con la excelencia profesional, la transparencia y el éxito financiero de cada cliente.</p>
+                  <h4 className="text-xl font-bold tracking-tight mb-2">Asesoramiento integral para empresas</h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">Asesoramiento en materia impositiva, laboral y contable.</p>
                 </div>
               </div>
             </div>

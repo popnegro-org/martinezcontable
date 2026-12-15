@@ -35,11 +35,10 @@ function SiteHeader() {
   return <header className="border-b border-slate-200 bg-white">
     <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
       <a href="/" aria-label="Martínez Contable, inicio"><img src="/assets/images/brand.webp" alt="Martínez Contable" className="h-12 w-auto max-w-[190px] object-contain" /></a>
-      <nav aria-label="Navegación principal" className="hidden items-center gap-6 text-sm font-semibold text-slate-700 md:flex">
+      <nav aria-label="Navegación principal" className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 text-[11px] font-semibold text-slate-700 sm:gap-x-5 sm:text-sm">
         <a href="/#servicios">Servicios</a><a href="/#estudio">Estudio</a><a href="/#sucursales">Oficinas</a><a href="/#preguntas-frecuentes">FAQs</a>
         <a href="/#contacto" className="rounded-lg bg-[#07709b] px-4 py-3 text-white">Consultar Ahora</a>
       </nav>
-      <a href="/#contacto" className="rounded-lg bg-[#07709b] px-3 py-2 text-xs font-bold text-white md:hidden">Consultar</a>
     </div>
   </header>;
 }

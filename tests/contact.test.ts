@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildWhatsAppMessage } from "../src/lib/contact";
+import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN } from "../src/lib/contact";
 
 test("incluye los datos necesarios para devolver el contacto", () => {
   const result = buildWhatsAppMessage({ name: "  Ana Pérez  ", phone: " 261 555 0101 ", clientType: "Monotributista", service: "Impuestos", message: "Necesito asesoramiento.", office: "Oficina Centro" });
@@ -16,4 +16,12 @@ test("normaliza espacios y contempla una consulta sin detalle", () => {
   const result = buildWhatsAppMessage({ name: "  Luis  ", phone: " 2611234567 ", clientType: "PyME / Sociedad", service: "Contabilidad", message: "   ", office: "Oficina Luján" });
   assert.match(result, /Nombre \/ Empresa: \*Luis\*/);
   assert.match(result, /Consulta: Sin detalle adicional\./);
+});
+
+test("acepta teléfonos con espacios, prefijo y separadores habituales", () => {
+  const phonePattern = new RegExp(`^${CONTACT_PHONE_PATTERN}$`);
+  assert.equal(phonePattern.test("261 555 0101"), true);
+  assert.equal(phonePattern.test("+54 (261) 555-0101"), true);
+  assert.equal(phonePattern.test("2615550101"), true);
+  assert.equal(phonePattern.test("teléfono inválido"), false);
 });

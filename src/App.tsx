@@ -89,8 +89,8 @@ export default function App() {
         )}
       </header>
 
-      {/* HERO SECTION WITH ATTACHED BACKGROUND IMAGE */}
-      <section id="inicio" className="relative text-white pt-45 pb-32 md:py-52 overflow-hidden bg-cover bg-center" style={{ backgroundImage: 'linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.82)), url(/assets/aistudio/Gemini_Generated_Image_6hl33i6hl33i6hl3_c3848a17.jpeg)' }}>
+      {/* HERO SECTION */}
+      <section id="inicio" className="relative text-white pt-45 pb-32 md:py-52 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
             <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#07709b] bg-white/95 px-3.5 py-1.5 rounded-md border border-[#07709b]/40 inline-block shadow">

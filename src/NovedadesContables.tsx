@@ -22,11 +22,7 @@ export default function NovedadesContables() {
 
   useEffect(() => {
     const existing = document.querySelector<HTMLScriptElement>('script[data-x-widgets]');
-    if (existing) {
-      // Re-process embeds when navigating to this route after the home page.
-      window.twttr?.widgets?.load?.();
-      return;
-    }
+    if (existing) return;
     const script = document.createElement('script');
     script.src = 'https://platform.x.com/widgets.js';
     script.async = true;

@@ -1,0 +1,8 @@
+{
+  "name": "Estudio Martínez Contable",
+  "description": "Estudio Contable en Mendoza experto en servicios impositivos, contables, previsionales y jurídicos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -95,7 +95,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
             <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#07709b] bg-white/95 px-3.5 py-1.5 rounded-md border border-[#07709b]/40 inline-block shadow">
-              Oficina principal Centro · Las Heras · Luján de Cuyo
+              Oficinas en Mendoza
             </span>
             
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-white leading-[1.15] drop-shadow-md">
@@ -517,7 +517,7 @@ export default function App() {
       <footer id="fh5co-footer" className="bg-[#26272c] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
-          <div className="grid md:grid-cols-3 gap-8 items-center">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <span className="font-bold text-white tracking-tight">Estudio Martínez Contable</span>
             </div>
@@ -537,7 +537,6 @@ export default function App() {
               </p>
             </div>
 
-            <div className="text-right flex justify-end gap-3" aria-label="Redes sociales oficiales" />
           </div>
 
           <div className="copy-right text-xs text-gray-500 text-center pt-6 border-t border-gray-900">

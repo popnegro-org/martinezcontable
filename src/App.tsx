@@ -419,7 +419,7 @@ export default function App() {
                     required
                     minLength={8}
                     maxLength={20}
-                    pattern="[0-9+()\\s-]{8,20}"
+                    pattern="[0-9+()\s-]{8,20}"
                     autoComplete="tel"
                     placeholder="261..."
                     value={clientPhone}

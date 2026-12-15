@@ -4,9 +4,9 @@ La web institucional https://www.martinezcontable.com.ar/ es la fuente primaria 
 
 ## Antes de publicar
 
-- [ ] Confirmar si Centro y Las Heras siguen siendo oficinas activas. La fuente institucional consultada identifica expresamente Oficina Luján de Cuyo.
+- [x] Limitar la presentación institucional a Oficina Luján de Cuyo; se retiraron de la navegación las sedes no respaldadas por la fuente primaria.
 - [ ] Confirmar dirección, horarios y números telefónicos de cada oficina antes de mostrarlos como datos oficiales.
-- [ ] Confirmar el destino del enlace corto de WhatsApp publicado en la web y la asignación de los teléfonos usados por el formulario.
+- [ ] Confirmar el número de WhatsApp que usa el formulario. El botón institucional directo utiliza el enlace corto publicado en la web: https://wa.link/y585i5.
 - [ ] Confirmar que el perfil de X pertenece al estudio y validar su URL canónica antes de embeber publicaciones.
 - [ ] Revisar vencimientos fiscales, formularios, requisitos y respuestas de FAQ contra fuentes oficiales vigentes para cada período. La web institucional no publica un calendario mensual actualizado.
 - [ ] Validar matrícula, credenciales y cualquier afirmación de respaldo profesional antes de publicarlas.

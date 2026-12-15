@@ -32,7 +32,6 @@ import {
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [selectedOffice, setSelectedOffice] = useState<'centro' | 'lujan' | 'lasheras'>('lujan');
   const [activeServiceTab, setActiveServiceTab] = useState<'tributary' | 'accounting' | 'previsional' | 'legal'>('tributary');
   const [vencimientosDrawerOpen, setVencimientosDrawerOpen] = useState(false);
 
@@ -54,41 +53,13 @@ export default function App() {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const phoneNum = selectedOffice === 'centro' ? '5492614714689' : selectedOffice === 'lujan' ? '5492616908813' : '5492614716160';
-    const text = buildWhatsAppMessage({ name: clientName, phone: clientPhone, clientType, service: serviceNeeded, message: clientMessage, office: offices[selectedOffice].name });
+    const phoneNum = '5492616908813';
+    const text = buildWhatsAppMessage({ name: clientName, phone: clientPhone, clientType, service: serviceNeeded, message: clientMessage, office: 'Oficina Luján de Cuyo' });
     const url = `https://wa.me/${phoneNum}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const offices = {
-    centro: {
-      name: "Oficina Centro",
-      address: "Belgrano 320, 1º Piso, Ciudad, Mendoza",
-      phone: "+54 9 261 4714 689",
-      telLink: "tel:2614714689",
-      waLink: "https://wa.me/5492614714689?text=Hola,%20me%20contacto%20desde%20la%20web%20para%20la%20Oficina%20Centro.",
-      mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3350.043799893868!2d-68.85163779999999!3d-32.8970102!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x967e09c8b312e64f%3A0x88a063a60ef6a053!2sMart%C3%ADnez%20Contable%20Centro!5e0!3m2!1ses!2sar!4v1699321295611!5m2!1ses!2sar",
-      hours: "Lun a Vie: 8:30 - 17:00 hs"
-    },
-    lujan: {
-      name: "Oficina Luján de Cuyo",
-      address: "Ruta Panamericana y calle La Cuesta, Caracoles de Chacras",
-      phone: "+54 9 261 6908 813",
-      telLink: "tel:2616908813",
-      waLink: "https://wa.me/5492616908813?text=Hola,%20me%20contacto%20desde%20la%20web%20para%20la%20Oficina%20Luján.",
-      mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3347.3216369363054!2d-68.8779425969773!3d-32.96891507866051!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0!2s0x0!2zMzLCsDU4JzA4LjIiUyA2OMKwNTInMzUuMSJX!5e0!3m2!1ses!2sar!4v1631988768867!5m2!1ses!2sar",
-      hours: "Lun a Vie: 9:00 - 18:00 hs"
-    },
-    lasheras: {
-      name: "Oficina Las Heras",
-      address: "Av. San Martín 2350, Las Heras, Mendoza",
-      phone: "+54 9 261 4716 160",
-      telLink: "tel:2614716160",
-      waLink: "https://wa.me/5492614716160?text=Hola,%20me%20contacto%20desde%20la%20web%20para%20la%20Oficina%20Las%20Heras.",
-      mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3352.102559860992!2d-68.83658432323547!3d-32.842536073636396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x967e08a1f8079dc9%3A0x14325c418699a744!2sAv.%20San%20Mart%C3%ADn%202350%2C%20M5539%20Las%20Heras%2C%20Mendoza!5e0!3m2!1ses-419!2sar!4v1699321121958!5m2!1ses-419!2sar",
-      hours: "Lun a Vie: 8:30 - 16:30 hs"
-    }
-  };
+
 
   return (
     <div className="min-h-screen bg-white text-black font-sans antialiased selection:bg-[#07709b] selection:text-white">
@@ -500,16 +471,9 @@ export default function App() {
                     <option value="Empresa del Exterior">Empresa del Exterior</option>
                   </select>
                 </div>
-                <div>
-                  <label htmlFor="contact-office" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Oficina de Preferencia</label>
-                  <select
-                    id="contact-office"
-                    value={selectedOffice} 
-                    onChange={(e) => setSelectedOffice(e.target.value as any)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500"
-                  >
-                    <option value="lujan">Oficina Luján de Cuyo</option>
-                  </select>
+                <div className="flex flex-col justify-end">
+                  <span className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Oficina</span>
+                  <p className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm">Luján de Cuyo</p>
                 </div>
               </div>
 
@@ -568,9 +532,7 @@ export default function App() {
             {/* Footer links: Expanded Sitemap Pages + Vencimientos */}
             <div className="text-center text-sm text-gray-400 space-y-1">
               <p className="flex flex-wrap justify-center gap-2 items-center">
-                <a href="#estudio-contable-mendoza" onClick={() => setCurrentRoute('mendoza')} className="text-gray-300 hover:text-white transition-colors">Estudio Contable Mendoza</a> • 
-                <a href="#servicios-contables-lujan" onClick={() => setCurrentRoute('lujan')} className="text-gray-300 hover:text-white transition-colors">Servicios Luján</a> • 
-                <a href="#servicios-contables-lasheras" onClick={() => setCurrentRoute('lasheras')} className="text-gray-300 hover:text-white transition-colors">Servicios Las Heras</a>
+<a href="#estudio" className="text-gray-300 hover:text-white transition-colors">Estudio Martínez Contable</a>
               </p>
               <p className="pt-1">
                 <button 

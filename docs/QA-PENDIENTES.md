@@ -24,3 +24,15 @@ La web institucional https://www.martinezcontable.com.ar/ es la fuente primaria 
 ## Criterio de aceptación
 
 No se consideran verificados los datos institucionales por el solo hecho de estar presentes en el repositorio. La publicación requiere confirmación del cliente para datos de contacto, sedes, credenciales y contenidos fiscales dinámicos.
+
+## Estado técnico de la rama candidata
+
+- [x] `package-lock.json` incorporado (lockfile v3).
+- [x] CI utiliza `npm ci` y ejecuta typecheck, tests unitarios y build.
+- [x] Validación local reproducible con `npm ci`, `npm run typecheck`, `npm test` (3/3) y `npm run build`.
+- [x] Configuración Vite actualizada a `import.meta.dirname`.
+- [x] Dos observaciones de revisión automatizada (validación telefónica y lockfile) corregidas y resueltas.
+- [x] Preview Vercel generado para el HEAD actual; estado READY.
+- [ ] CI remoto del HEAD actual: ejecución aún no visible en la consulta de GitHub Actions.
+- [ ] QA visual y funcional del Preview remoto: protegido por Vercel SSO; pendiente de acceso autenticado.
+- [ ] Validar responsive/mobile y envío del formulario en el Preview.

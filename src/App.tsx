@@ -34,7 +34,6 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedOffice, setSelectedOffice] = useState<'centro' | 'lujan' | 'lasheras'>('lujan');
   const [activeServiceTab, setActiveServiceTab] = useState<'tributary' | 'accounting' | 'previsional' | 'legal'>('tributary');
-  const [faqOpen, setFaqOpen] = useState<number | null>(0);
   const [vencimientosDrawerOpen, setVencimientosDrawerOpen] = useState(false);
   const [currentRoute, setCurrentRoute] = useState<'home' | 'lujan' | 'lasheras' | 'mendoza'>('home');
 
@@ -60,66 +59,11 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  useEffect(() => {
-    if (vencimientosDrawerOpen) {
-      if (!document.getElementById('ca-embed-script')) {
-        const script = document.createElement('script');
-        script.id = 'ca-embed-script';
-        script.src = 'https://contadoresargentinos.com.ar/embed.js';
-        script.async = true;
-        document.body.appendChild(script);
-      }
-    }
-  }, [vencimientosDrawerOpen]);
-
   // Testimonial slider state
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
 
-  const testimonials = [
-    {
-      quote: "Excelente estudio contable en Mendoza. Muy profesionales, atentos y siempre actualizados con todas las normativas de AFIP y ATM. Brindan una tranquilidad enorme a las empresas.",
-      author: "Alejandro Martínez",
-      role: "Cliente Verificado en Google Maps",
-      location: "Ciudad de Mendoza"
-    },
-    {
-      quote: "Impecable la atención y el asesoramiento impositivo. Resolvieron todas nuestras dudas sobre recategorizaciones y monotributo con una rapidez y claridad destacables.",
-      author: "María Eugenia Silva",
-      role: "Cliente Verificado en Google Maps",
-      location: "Luján de Cuyo, Mendoza"
-    },
-    {
-      quote: "Un equipo de contadores sumamente confiable y responsable. Destaco su predisposición y la calidez humana en cada consulta presencial y online.",
-      author: "Federico Rossi",
-      role: "Cliente Verificado en Google Maps",
-      location: "Las Heras, Mendoza"
-    }
-  ];
 
-  const deadlines: Array<{ organism: string; tax: string; dueDate: string; badge: string }> = [];
 
-  const faqs = [
-    {
-      q: "¿Cuándo se realizan las recategorizaciones de Monotributo ante ARCA (ex AFIP)?",
-      a: "Las recategorizaciones del Monotributo son semestrales y obligatorias. Se deben realizar en los meses de enero y julio de cada año, evaluando los ingresos brutos, alquileres devengados y consumo de energía eléctrica de los últimos 12 meses."
-    },
-    {
-      q: "¿Cómo inciden los impuestos provinciales de ATM en Mendoza para comercios y empresas?",
-      a: "La Administración Tributaria Mendoza (ATM) grava los ingresos brutos obtenidos en la provincia. Dependiendo de la actividad, se tributa por régimen general, directo o Convenio Multilateral, requiriendo declaraciones juradas mensuales (Formulario 5111)."
-    },
-    {
-      q: "¿Qué documentación y requisitos exige ARCA para dar de alta el Monotributo?",
-      a: "Se requiere DNI actualizado, Clave Fiscal nivel 3 (obtenida con aplicación Mi AFIP o presencial en dependencia), constituir Domicilio Fiscal Electrónico y declarar la actividad económica y punto de venta para factura electrónica."
-    },
-    {
-      q: "¿Cómo se gestiona la liquidación de sueldos y cargas sociales (Formulario F931)?",
-      a: "Se realiza a través del Libro de Sueldos Digital de ARCA, cruzando los recibos de haberes del personal con las retenciones y aportes previsionales correspondientes según los convenios colectivos aplicables en la provincia."
-    },
-    {
-      q: "¿Atienden de forma presencial en Mendoza y de manera online?",
-      a: "La página institucional identifica la Oficina Luján de Cuyo. Para confirmar modalidad y disponibilidad de atención, contactá al estudio."
-    }
-  ];
+
 
   // Form state
   const [clientType, setClientType] = useState('Monotributista');
@@ -301,9 +245,9 @@ export default function App() {
                   <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-900 leading-relaxed">
                     <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                   </div>
-
-                  
-
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    El estudio ofrece calendario impositivo y previsional como servicio. Las fechas deben consultarse en ARCA o ATM según obligación, período y CUIT.
+                  </p>
                   {deadlines.map((item, idx) => (
                     <div key={idx} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
                       <div className="flex justify-between items-center">
@@ -490,9 +434,9 @@ export default function App() {
                   <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-900 leading-relaxed">
                     <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                   </div>
-
-                  
-
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    El estudio ofrece calendario impositivo y previsional como servicio. Las fechas deben consultarse en ARCA o ATM según obligación, período y CUIT.
+                  </p>
                   {deadlines.map((item, idx) => (
                     <div key={idx} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
                       <div className="flex justify-between items-center">
@@ -679,9 +623,9 @@ export default function App() {
                   <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-900 leading-relaxed">
                     <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                   </div>
-
-                  
-
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    El estudio ofrece calendario impositivo y previsional como servicio. Las fechas deben consultarse en ARCA o ATM según obligación, período y CUIT.
+                  </p>
                   {deadlines.map((item, idx) => (
                     <div key={idx} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
                       <div className="flex justify-between items-center">
@@ -776,8 +720,7 @@ export default function App() {
           <div className="lg:hidden bg-white border-b border-gray-200 px-6 py-6 space-y-4 shadow-xl">
             <a href="#inicio" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Inicio</a>
             <a href="#servicios" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Servicios Contables</a>
-            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Preguntas Frecuentes</a>
-            <a href="#estudio" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">El Estudio</a>
+                        <a href="#estudio" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">El Estudio</a>
             <a href="#sucursales" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Oficina Luján de Cuyo</a>
             <div className="pt-2">
               <a href="#contacto" onClick={() => setMobileMenuOpen(false)} className="block bg-[#eb212e] text-white text-center py-3 rounded-xl font-bold uppercase text-xs tracking-widest shadow">Consultar Ahora</a>
@@ -970,44 +913,6 @@ export default function App() {
               </div>
             )}
 
-          </div>
-
-        </div>
-      </section>
-
-      {/* FAQ SECTION (DESPLEGABLE / ACCORDION) */}
-      <section id="faq" className="py-24 bg-slate-50 border-t border-b border-gray-200 scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200 inline-block">
-              Preguntas Frecuentes
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-black relative pb-6 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-[2px] after:bg-[#07709b]">
-              Dudas sobre AFIP, ARCA y Recategorizaciones en Mendoza
-            </h3>
-          </div>
-
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden transition-all">
-                <button
-                  onClick={() => setFaqOpen(faqOpen === idx ? null : idx)}
-                  className="w-full p-6 text-left font-bold text-black flex justify-between items-center gap-4 hover:bg-gray-50/80 transition-colors"
-                >
-                  <span className="flex items-center gap-3.5 text-base tracking-tight">
-                    <HelpCircle className="w-5 h-5 text-[#07709b] shrink-0" />
-                    {faq.q}
-                  </span>
-                  <ChevronDown className={`w-5 h-5 text-gray-500 transition-transform duration-300 ${faqOpen === idx ? 'rotate-180 text-[#07709b]' : ''}`} />
-                </button>
-                {faqOpen === idx && (
-                  <div className="px-6 pb-6 pt-2 text-sm text-gray-700 leading-relaxed border-t border-gray-100 bg-gray-50/50">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            ))}
           </div>
 
         </div>

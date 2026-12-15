@@ -75,7 +75,7 @@ export default function App() {
     <div className="min-h-screen bg-white text-black font-sans antialiased selection:bg-[#07709b] selection:text-white">
       
       {/* HEADER / DEFINITIVO */}
-      <header className="fixed top-0 z-50 w-full border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+      <header className="fixed top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm backdrop-blur">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="/#inicio" aria-label="Martínez Contable, inicio" className="flex shrink-0 items-center">
             <img src="/assets/images/brand.webp" alt="Martínez Contable" className="h-12 w-auto max-w-[190px] object-contain" />
@@ -570,7 +570,7 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-3">
             <div className="space-y-4">
-              <a href="/#inicio" className="inline-flex rounded bg-white p-3" aria-label="Martínez Contable, inicio">
+              <a href="/#inicio" className="inline-flex p-3" aria-label="Martínez Contable, inicio">
                 <img src="https://www.martinezcontable.com.ar/images/consejo-profesional-ciencias-economicas.webp" alt="Consejo Profesional de Ciencias Económicas" loading="lazy" className="h-14 w-auto max-w-[210px] object-contain" />
               </a>
               <p className="max-w-xs text-sm leading-6 text-slate-300">Estudio Martínez Contable. Asesoramiento contable, tributario y previsional en Mendoza.</p>
@@ -591,7 +591,7 @@ export default function App() {
                 <li><a href="/estudio-contable-mendoza" className="hover:text-white">Estudio contable en Mendoza</a></li>
                 <li><a href="/contadores-lujan" className="hover:text-white">Contadores en Luján de Cuyo</a></li>
                 <li><a href="/servicios-contables-lasheras" className="hover:text-white">Servicios contables en Las Heras</a></li>
-                <li><a href="/#contacto" className="font-semibold text-white hover:text-sky-300">Consultar Ahora</a></li>
+                <li><a href="/#contacto" className="font-semibold text-white hover:text-sky-300">Contacto</a></li>
               </ul>
             </div>
           </div>

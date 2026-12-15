@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN } from './lib/contact';
+import React, { useEffect, useRef, useState } from 'react';
+import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN, getOfficeWhatsAppNumber } from './lib/contact';
 import {
   Scale,
   Calculator,
@@ -18,6 +18,36 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeServiceTab, setActiveServiceTab] = useState<'tributary' | 'accounting' | 'previsional' | 'legal'>('tributary');
   const [vencimientosDrawerOpen, setVencimientosDrawerOpen] = useState(false);
+  const vencimientosWidgetRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const existing = document.querySelector<HTMLScriptElement>('script[data-x-widgets]');
+    if (existing) return;
+    const script = document.createElement('script');
+    script.src = 'https://platform.x.com/widgets.js';
+    script.async = true;
+    script.charset = 'utf-8';
+    script.dataset.xWidgets = 'true';
+    document.body.appendChild(script);
+    return () => {
+      // Keep the shared X widget loader available for client-side navigation.
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!vencimientosDrawerOpen || !vencimientosWidgetRef.current) return;
+
+    const container = vencimientosWidgetRef.current;
+    const script = document.createElement('script');
+    script.src = 'https://contadoresargentinos.com.ar/embed.js';
+    script.async = true;
+    container.appendChild(script);
+
+    return () => {
+      script.remove();
+      container.replaceChildren();
+    };
+  }, [vencimientosDrawerOpen]);
 
 
 
@@ -27,11 +57,14 @@ export default function App() {
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [clientMessage, setClientMessage] = useState('');
+  const [office, setOffice] = useState('Oficina Centro');
+  const [activeOfficeTab, setActiveOfficeTab] = useState<'centro' | 'lujan' | 'las-heras'>('centro');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const phoneNum = '5492616908813';
-    const text = buildWhatsAppMessage({ name: clientName, phone: clientPhone, clientType, service: serviceNeeded, message: clientMessage, office: 'Oficina Luján de Cuyo' });
+    const phoneNum = getOfficeWhatsAppNumber(office);
+    const text = buildWhatsAppMessage({ name: clientName, phone: clientPhone, clientType, service: serviceNeeded, message: clientMessage, office });
     const url = `https://wa.me/${phoneNum}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -58,6 +91,8 @@ export default function App() {
             <a href="#servicios" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Servicios</a>
             <a href="#estudio" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">El Estudio</a>
             <a href="#sucursales" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Ubicación</a>
+            <a href="/novedades-contables" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">Novedades</a>
+            <a href="#preguntas-frecuentes" className="text-gray-800 hover:text-[#07709b] font-semibold text-xs uppercase tracking-wider transition-colors">FAQ</a>
             <a href="#contacto" className="bg-[#eb212e] text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-red-700 transition-all shadow">
               Consultar Ahora
             </a>
@@ -81,7 +116,9 @@ export default function App() {
             <a href="#inicio" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Inicio</a>
             <a href="#servicios" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Servicios Contables</a>
                         <a href="#estudio" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">El Estudio</a>
-            <a href="#sucursales" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Oficina Luján de Cuyo</a>
+            <a href="#sucursales" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Oficinas en Mendoza</a>
+            <a href="/novedades-contables" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Novedades</a>
+            <a href="#preguntas-frecuentes" onClick={() => setMobileMenuOpen(false)} className="block text-black font-semibold text-sm uppercase tracking-wider py-1 border-b border-gray-100 pb-2">Preguntas frecuentes</a>
             <div className="pt-2">
               <a href="#contacto" onClick={() => setMobileMenuOpen(false)} className="block bg-[#eb212e] text-white text-center py-3 rounded-xl font-bold uppercase text-xs tracking-widest shadow">Consultar Ahora</a>
             </div>
@@ -94,7 +131,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
             <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#07709b] bg-white/95 px-3.5 py-1.5 rounded-md border border-[#07709b]/40 inline-block shadow">
-              Oficina Luján de Cuyo
+              Oficinas en Mendoza
             </span>
             
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-white leading-[1.15] drop-shadow-md">
@@ -275,6 +312,85 @@ export default function App() {
         </div>
       </section>
 
+      {/* X TIMELINE */}
+      <section id="novedades" className="py-20 bg-slate-50 scroll-mt-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10 space-y-3">
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">Actualidad del estudio</span>
+            <h2 className="text-2xl sm:text-3xl font-normal tracking-tight text-slate-900">Novedades impositivas y contables</h2>
+            <p className="text-sm text-slate-600 max-w-2xl mx-auto">Publicaciones recientes de Martínez Contable en X.</p>
+          </div>
+          <div className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-3 sm:p-5 shadow-sm">
+            <a
+              className="twitter-timeline"
+              data-height="560"
+              data-theme="light"
+              data-dnt="true"
+              href="https://x.com/martcontable"
+            >
+              Publicaciones de @martcontable
+            </a>
+            <p className="mt-3 text-center text-xs text-slate-500">
+              <a href="https://x.com/martcontable" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#07709b] hover:underline">Seguir a @martcontable en X</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="preguntas-frecuentes" className="py-20 bg-slate-50 scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10 space-y-3">
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">Preguntas frecuentes</span>
+            <h2 className="text-2xl sm:text-3xl font-normal tracking-tight text-slate-900">Dudas sobre ARCA, ATM y servicios contables</h2>
+            <p className="text-sm text-slate-600">Información general para orientar tu consulta. Cada situación requiere revisar el régimen y el período correspondiente.</p>
+          </div>
+          <div className="space-y-3">
+            {[
+              { q: '¿Cuándo se realizan las recategorizaciones del Monotributo ante ARCA?', a: 'La recategorización se realiza en los períodos habilitados por ARCA, según los parámetros y la actividad de los últimos meses. Consultá el calendario y los valores vigentes antes de realizar el trámite.' },
+              { q: '¿Qué impuestos provinciales administra ATM Mendoza?', a: 'Entre las obligaciones provinciales se encuentra el Impuesto sobre los Ingresos Brutos. El régimen aplicable y las declaraciones dependen de la actividad y la situación fiscal de cada contribuyente.' },
+              { q: '¿Qué necesito para dar de alta el Monotributo?', a: 'En general, se requiere CUIT, clave fiscal, datos de actividad y domicilio fiscal, además de la información necesaria para encuadrar correctamente la categoría. El estudio puede revisar tu situación antes del alta.' },
+              { q: '¿Cómo se gestionan los sueldos y las cargas sociales?', a: 'El servicio previsional contempla la liquidación de sueldos y jornales, cargas sociales y las presentaciones correspondientes, de acuerdo con la información laboral y las obligaciones de cada empleador.' },
+              { q: '¿La atención es presencial y también online?', a: 'El estudio cuenta con oficinas en Centro de Mendoza, Las Heras y Luján de Cuyo. Para coordinar una atención presencial o consultar por atención a distancia, comunicate con el equipo.' },
+            ].map((item, index) => (
+              <div key={item.q} className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <button type="button" onClick={() => setOpenFaq(openFaq === index ? null : index)} aria-expanded={openFaq === index} className="w-full flex items-center justify-between gap-4 p-5 text-left text-sm font-semibold text-slate-900 hover:bg-slate-50">
+                  <span>{item.q}</span><span className="text-[#07709b] text-xl leading-none">{openFaq === index ? '−' : '+'}</span>
+                </button>
+                {openFaq === index && <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600">{item.a}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* GOOGLE REVIEWS */}
+      <section id="resenas" className="py-16 bg-[#07709b] text-white scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+          <span className="text-xs uppercase tracking-[0.2em] font-bold text-white/80">Opiniones en Google</span>
+          <h2 className="text-2xl sm:text-3xl font-semibold">Reseñas de clientes</h2>
+          <div className="inline-flex flex-col items-center rounded-2xl bg-slate-900/20 border border-white/15 px-10 py-7">
+            <div className="text-3xl font-bold">5,0 <span className="text-amber-300 text-2xl">★★★★★</span></div>
+            <p className="mt-1 text-sm text-white/85">Calificación publicada · 5 reseñas</p>
+            <a href="https://www.google.com/maps/place/Estudio+Contable+Mart%C3%ADnez/@-32.8830232,-68.8588361,17z/data=!3m1!4b1!4m6!3m5!1s0x967e09c8b312e64f:0x88a063a60ef6a053!8m2!3d-32.8830232!4d-68.8588361!16s%2Fg%2F11l2p4kksq?hl=es-419" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#07709b] hover:bg-slate-100">Ver reseñas en Google</a>
+          </div>
+          <p className="text-xs text-white/75">La puntuación y la cantidad de opiniones pueden cambiar. Consultá Google para ver las reseñas originales y su actualización.</p>
+        </div>
+      </section>
+
+
+      <section className="py-16 bg-[#07709b] text-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <span className="text-xs uppercase tracking-[0.2em] font-bold text-white/80">Testimonio</span>
+          <h2 className="text-2xl font-semibold">La experiencia de nuestros clientes</h2>
+          <blockquote className="rounded-2xl bg-slate-900/20 border border-white/15 p-8 shadow-sm">
+            <p className="text-base leading-relaxed">“Muy profesionales, atentos y siempre actualizados con las normativas de AFIP y ATM. Brindan una tranquilidad enorme a las empresas.”</p>
+            <footer className="mt-5 text-sm font-semibold">Alejandro Martínez</footer>
+            <p className="mt-1 text-xs text-white/75">Cliente del estudio</p>
+          </blockquote>
+        </div>
+      </section>
+
       {/* FOREIGN COMPANIES HIGHLIGHT SECTION */}
       <section id="extranjeros" className="py-24 bg-slate-900 text-white relative scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -368,19 +484,46 @@ export default function App() {
         </div>
       </section>
 
-      {/* INSTITUTIONAL LOCATION */}
+      {/* OFFICES */}
       <section id="sucursales" className="py-20 bg-white scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">
-            Ubicación
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-black">Oficina Luján de Cuyo</h3>
-          <p className="text-sm text-gray-600 leading-relaxed max-w-2xl mx-auto">
-            La página institucional del estudio identifica su oficina en Luján de Cuyo, Mendoza. Para consultar dirección, disponibilidad y coordinar atención, contactá directamente al estudio.
-          </p>
-          <a href="https://wa.link/y585i5" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-[#07709b] hover:bg-[#05587c] text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors">
-            Contactar por WhatsApp
-          </a>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="text-center space-y-3">
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">Presencia en Mendoza</span>
+            <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-black">Nuestras oficinas</h3>
+            <p className="text-sm text-gray-600 max-w-2xl mx-auto">Elegí una oficina para consultar sus datos de contacto y ubicación.</p>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Oficinas">
+            {[
+              { id: 'centro', label: 'Centro' },
+              { id: 'lujan', label: 'Luján de Cuyo' },
+              { id: 'las-heras', label: 'Las Heras' },
+            ].map((item) => (
+              <button key={item.id} type="button" role="tab" aria-selected={activeOfficeTab === item.id} onClick={() => setActiveOfficeTab(item.id as typeof activeOfficeTab)} className={`rounded-lg px-5 py-3 text-sm font-semibold transition-colors ${activeOfficeTab === item.id ? 'bg-[#07709b] text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+          {[
+            { id: 'centro', name: 'Oficina Centro', address: 'Paso de los Andes 1450, M5500 Mendoza', phone: '+54 9 261 4714 689', tel: '+5492614714689', hours: 'Lun a Vie: 8:30 - 17:00 hs.', query: 'Paso de los Andes 1450, M5500 Mendoza, Argentina' },
+            { id: 'lujan', name: 'Oficina Luján de Cuyo', address: 'Ruta Panamericana y calle La Cuesta, Caracoles de Chacras', phone: '+54 9 261 6908 813', tel: '+5492616908813', hours: 'Lun a Vie: 9:00 - 18:00 hs.', query: 'Ruta Panamericana y calle La Cuesta, Caracoles de Chacras, Luján de Cuyo, Mendoza, Argentina' },
+            { id: 'las-heras', name: 'Oficina Las Heras', address: 'Av. San Martín 2350, Las Heras, Mendoza', phone: '+54 9 261 4716 160', tel: '+5492614716160', hours: 'Lun a Vie: 8:30 - 16:30 hs.', query: 'Av. San Martín 2350, Las Heras, Mendoza, Argentina' },
+          ].filter((item) => item.id === activeOfficeTab).map((item) => (
+            <div key={item.id} role="tabpanel" className="grid md:grid-cols-2 gap-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="p-6 md:p-8 space-y-5">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#07709b]">{item.id === 'centro' ? 'Oficina principal' : 'Oficina'}</p>
+                  <h4 className="mt-2 text-xl font-bold text-slate-900">{item.name}</h4>
+                </div>
+                <div className="space-y-4 text-sm text-slate-700">
+                  <p className="flex gap-3"><span className="font-semibold text-[#07709b]">Dirección</span><span>{item.address}</span></p>
+                  <p className="flex gap-3"><span className="font-semibold text-[#07709b]">Teléfono</span><a className="hover:underline" href={`tel:${item.tel}`}>{item.phone}</a></p>
+                  <p className="flex gap-3"><span className="font-semibold text-[#07709b]">Horario</span><span>{item.hours}</span></p>
+                </div>
+                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}`} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg bg-[#07709b] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#05587c]">Cómo llegar</a>
+              </div>
+              <iframe title={`Mapa de ${item.name}`} src={`https://www.google.com/maps?q=${encodeURIComponent(item.query)}&output=embed`} className="h-72 md:h-full min-h-72 w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -445,8 +588,12 @@ export default function App() {
                   </select>
                 </div>
                 <div className="flex flex-col justify-end">
-                  <span className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Oficina</span>
-                  <p className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm">Luján de Cuyo</p>
+                  <label htmlFor="contact-office" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Oficina de referencia</label>
+                  <select id="contact-office" value={office} onChange={(e) => setOffice(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500">
+                    <option value="Oficina Centro">Oficina Centro</option>
+                    <option value="Oficina Las Heras">Oficina Las Heras</option>
+                    <option value="Oficina Luján de Cuyo">Oficina Luján de Cuyo</option>
+                  </select>
                 </div>
               </div>
 
@@ -491,7 +638,7 @@ export default function App() {
       <footer id="fh5co-footer" className="bg-[#26272c] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
-          <div className="grid md:grid-cols-3 gap-8 items-center">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <span className="font-bold text-white tracking-tight">Estudio Martínez Contable</span>
             </div>
@@ -511,7 +658,6 @@ export default function App() {
               </p>
             </div>
 
-            <div className="text-right flex justify-end gap-3" aria-label="Canales oficiales pendientes de confirmación" />
           </div>
 
           <div className="copy-right text-xs text-gray-500 text-center pt-6 border-t border-gray-900">
@@ -560,9 +706,14 @@ export default function App() {
                   <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                 </div>
 
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  El estudio ofrece calendario impositivo y previsional como servicio. Las fechas deben consultarse en ARCA o ATM según obligación, período y CUIT.
-                </p>
+                <div className="rounded-xl border border-gray-200 bg-white p-3 sm:p-4">
+                  <div
+                    ref={vencimientosWidgetRef}
+                    className="ca-embed min-h-40 w-full"
+                    data-widget="vencimientos"
+                    aria-label="Calendario de vencimientos impositivos y previsionales"
+                  />
+                </div>
                 
               </div>
 
@@ -572,8 +723,7 @@ export default function App() {
                   href="#contacto"
                   onClick={() => setVencimientosDrawerOpen(false)}
                   className="w-full bg-[#eb212e] hover:bg-red-700 text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider text-center block shadow transition-all"
-                >
-                  Consultar con un Contador
+                >                  Consultar con un Contador
                 </a>
               </div>
 

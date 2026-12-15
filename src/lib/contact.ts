@@ -24,3 +24,14 @@ export function buildWhatsAppMessage(input: WhatsAppMessageInput): string {
     `Consulta: ${message || "Sin detalle adicional."}`,
   ].join("\n");
 }
+
+
+export function getOfficeWhatsAppNumber(office: string): string {
+  const officeNumbers: Record<string, string> = {
+    "Oficina Centro": "5492614714689",
+    "Oficina Las Heras": "5492614716160",
+    "Oficina Luján de Cuyo": "5492616908813",
+  };
+
+  return officeNumbers[office] ?? officeNumbers["Oficina Centro"];
+}

@@ -4,10 +4,10 @@ La web institucional https://www.martinezcontable.com.ar/ es la fuente primaria 
 
 ## Antes de publicar
 
-- [x] Limitar la presentación institucional a Oficina Luján de Cuyo; se retiraron de la navegación las sedes no respaldadas por la fuente primaria.
-- [ ] Confirmar dirección, horarios y números telefónicos de cada oficina antes de mostrarlos como datos oficiales.
-- [ ] Confirmar el número de WhatsApp que usa el formulario. El botón institucional directo utiliza el enlace corto publicado en la web: https://wa.link/y585i5.
-- [ ] Confirmar que el perfil de X pertenece al estudio y validar su URL canónica. El enlace X no se muestra hasta esa confirmación.
+- [x] Incorporar la oficina principal Centro y las oficinas de Las Heras y Luján de Cuyo, según confirmación expresa del cliente.
+- [x] Direcciones, teléfonos y horarios de las tres oficinas incorporados según datos expresamente proporcionados por el cliente.
+- [x] El formulario dirige la consulta al WhatsApp de la oficina seleccionada (Centro, Las Heras o Luján de Cuyo). El botón flotante conserva el enlace institucional https://wa.link/y585i5.
+- [x] Confirmación del cliente de que las cuentas de redes sociales mostradas en el diseño AI Studio son oficiales. [ ] Recuperar/confirmar las URLs canónicas antes de enlazarlas.
 - [ ] Confirmar con el estudio el alcance de los servicios fiscales publicados. ARCA indica que el F.2002 solo se utiliza para períodos fiscales hasta mayo de 2025; para períodos posteriores corresponde el esquema IVA Simple / Portal IVA. F.5111 sigue documentado por ATM Mendoza para Ingresos Brutos y F.931 continúa como DDJJ de Seguridad Social.
 - [ ] Validar matrícula, credenciales y cualquier afirmación de respaldo profesional antes de publicarlas.
 - [ ] Sustituir la imagen ilustrativa por una fotografía autorizada si el cliente desea mostrar al equipo real.
@@ -25,8 +25,8 @@ La web institucional https://www.martinezcontable.com.ar/ es la fuente primaria 
 - Departamentos Tributario, Contable, Previsional y Jurídico / Outsourcing.
 - Servicios descritos en la página institucional.
 - Objetivo, propósito y enfoque del estudio.
-- Se retiraron testimonios no publicados en la fuente institucional.
-- Se eliminaron del SEO datos de dirección, teléfono, horarios, coordenadas, tres sucursales y credenciales que no estaban respaldados por la fuente institucional consultada.
+- Se incorporó un testimonio de AI Studio con autorización expresa del cliente.
+- Se incorporan las direcciones, teléfonos y horarios proporcionados por el cliente. Los mapas permiten abrir indicaciones para cada dirección.
 
 ## Criterio de aceptación
 
@@ -41,9 +41,34 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 - [x] Dos observaciones de revisión automatizada (validación telefónica y lockfile) corregidas y resueltas.
 - [x] Preview Vercel generado para el HEAD actual; estado READY.
 - [x] CI remoto del HEAD `ae9886fa`: jobs de push y pull request aprobados (instalación, typecheck, tests y build).
-- [ ] QA visual y funcional del Preview remoto: deployment READY, pero protegido por Vercel SSO; pendiente de acceso autenticado.
+- [ ] QA visual y funcional del Preview remoto: verificar tabs, mapas embebidos, reseñas y FAQ en viewport móvil y desktop.
 - [ ] Validar responsive/mobile y envío del formulario en el Preview autenticado.
 - [x] QA responsive preliminar de código: corregido `pt-45` no incluido en la escala Tailwind por `pt-32`; QA en Preview autenticado sigue pendiente.
 - [x] Retirada la referencia al Formulario 2002 como formulario actual.
 - [x] Retirado el enlace X no confirmado hasta verificar titularidad y URL.
 - [x] Retirar del hero la imagen generada que podía interpretarse como fotografía de la oficina; se reemplazó por fondo CSS neutro.
+
+
+## Cambios solicitados: oficinas, reseñas y FAQ
+
+- [x] Tres tabs de ubicación: Centro, Luján de Cuyo y Las Heras, con dirección, teléfono, horario y mapa.
+- [x] Enlaces telefónicos y CTA de cómo llegar por oficina.
+- [x] El formulario de contacto enruta el WhatsApp a la oficina elegida.
+- [x] FAQ con cinco preguntas frecuentes y respuestas generales, sin fechas fiscales ni importes que puedan quedar desactualizados.
+- [x] Sección de reseñas enlazada a la ficha de Google Maps indicada por el cliente. La puntuación de referencia (5,0/5; 5 reseñas) se contrastó con fichas de directorios que atribuyen esos datos a Google; confirmar en la ficha oficial al momento de QA porque el acceso automatizado directo a Maps no fue posible.
+- [ ] Confirmar visualmente que la ficha oficial de Google mantiene puntuación y cantidad de reseñas antes de publicar esa cifra.
+
+
+## Widget de calendario de vencimientos
+
+- [x] Se reemplazó el texto estático del aside por el contenedor `ca-embed` con `data-widget="vencimientos"`.
+- [x] Se carga de forma asíncrona `https://contadoresargentinos.com.ar/embed.js` al abrir el panel y se limpia al cerrarlo.
+- [ ] Verificar en Preview que el proveedor carga correctamente el widget, su contenido y su comportamiento responsive. El script externo no fue accesible desde la herramienta de inspección.
+
+
+## Timeline oficial de X
+
+- [x] Se agregó sección institucional "Novedades impositivas y contables" con timeline público de `https://x.com/martcontable`.
+- [x] Carga asíncrona del script oficial `https://platform.x.com/widgets.js`.
+- [x] Se agregó acceso directo para seguir la cuenta y enlaces de navegación desktop/móvil.
+- [ ] Confirmar en Preview que la cuenta tiene publicaciones públicas y que X renderiza la timeline en desktop/móvil. Si el perfil no tiene publicaciones públicas o X bloquea scripts/consentimiento, se mostrará el enlace directo como alternativa.

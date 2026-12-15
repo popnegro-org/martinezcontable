@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN } from "../src/lib/contact";
+import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN, getOfficeWhatsAppNumber } from "../src/lib/contact";
 
 test("incluye los datos necesarios para devolver el contacto", () => {
   const result = buildWhatsAppMessage({ name: "  Ana Pérez  ", phone: " 261 555 0101 ", clientType: "Monotributista", service: "Impuestos", message: "Necesito asesoramiento.", office: "Oficina Centro" });
@@ -24,4 +24,12 @@ test("acepta teléfonos con espacios, prefijo y separadores habituales", () => {
   assert.equal(phonePattern.test("+54 (261) 555-0101"), true);
   assert.equal(phonePattern.test("2615550101"), true);
   assert.equal(phonePattern.test("teléfono inválido"), false);
+});
+
+
+test("enruta cada oficina al WhatsApp confirmado", () => {
+  assert.equal(getOfficeWhatsAppNumber("Oficina Centro"), "5492614714689");
+  assert.equal(getOfficeWhatsAppNumber("Oficina Las Heras"), "5492614716160");
+  assert.equal(getOfficeWhatsAppNumber("Oficina Luján de Cuyo"), "5492616908813");
+  assert.equal(getOfficeWhatsAppNumber("Oficina desconocida"), "5492614714689");
 });

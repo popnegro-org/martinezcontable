@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN } from './lib/contact';
+import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN, getOfficeWhatsAppNumber } from './lib/contact';
 import {
   Scale,
   Calculator,

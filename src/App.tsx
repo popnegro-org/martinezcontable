@@ -312,31 +312,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* X TIMELINE */}
-      <section id="novedades" className="py-20 bg-slate-50 scroll-mt-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10 space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">Actualidad del estudio</span>
-            <h2 className="text-2xl sm:text-3xl font-normal tracking-tight text-slate-900">Novedades impositivas y contables</h2>
-            <p className="text-sm text-slate-600 max-w-2xl mx-auto">Publicaciones recientes de Martínez Contable en X.</p>
-          </div>
-          <div className="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-3 sm:p-5 shadow-sm">
-            <a
-              className="twitter-timeline"
-              data-height="560"
-              data-theme="light"
-              data-dnt="true"
-              href="https://x.com/martcontable"
-            >
-              Publicaciones de @martcontable
-            </a>
-            <p className="mt-3 text-center text-xs text-slate-500">
-              <a href="https://x.com/martcontable" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#07709b] hover:underline">Seguir a @martcontable en X</a>
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section id="preguntas-frecuentes" className="py-20 bg-slate-50 scroll-mt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -361,33 +336,6 @@ export default function App() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* GOOGLE REVIEWS */}
-      <section id="resenas" className="py-16 bg-[#07709b] text-white scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-white/80">Opiniones en Google</span>
-          <h2 className="text-2xl sm:text-3xl font-semibold">Reseñas de clientes</h2>
-          <div className="inline-flex flex-col items-center rounded-2xl bg-slate-900/20 border border-white/15 px-10 py-7">
-            <div className="text-3xl font-bold">5,0 <span className="text-amber-300 text-2xl">★★★★★</span></div>
-            <p className="mt-1 text-sm text-white/85">Calificación publicada · 5 reseñas</p>
-            <a href="https://www.google.com/maps/place/Estudio+Contable+Mart%C3%ADnez/@-32.8830232,-68.8588361,17z/data=!3m1!4b1!4m6!3m5!1s0x967e09c8b312e64f:0x88a063a60ef6a053!8m2!3d-32.8830232!4d-68.8588361!16s%2Fg%2F11l2p4kksq?hl=es-419" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#07709b] hover:bg-slate-100">Ver reseñas en Google</a>
-          </div>
-          <p className="text-xs text-white/75">La puntuación y la cantidad de opiniones pueden cambiar. Consultá Google para ver las reseñas originales y su actualización.</p>
-        </div>
-      </section>
-
-
-      <section className="py-16 bg-[#07709b] text-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-white/80">Testimonio</span>
-          <h2 className="text-2xl font-semibold">La experiencia de nuestros clientes</h2>
-          <blockquote className="rounded-2xl bg-slate-900/20 border border-white/15 p-8 shadow-sm">
-            <p className="text-base leading-relaxed">“Muy profesionales, atentos y siempre actualizados con las normativas de AFIP y ATM. Brindan una tranquilidad enorme a las empresas.”</p>
-            <footer className="mt-5 text-sm font-semibold">Alejandro Martínez</footer>
-            <p className="mt-1 text-xs text-white/75">Cliente del estudio</p>
-          </blockquote>
         </div>
       </section>
 
@@ -630,6 +578,18 @@ export default function App() {
                 <Send className="w-4 h-4" /> Enviar Consulta Directa por WhatsApp
               </button>
             </form>
+          </div>
+        </div>
+      </section>
+
+      {/* GOOGLE REVIEWS */}
+      <section id="resenas" className="py-16 bg-[#07709b] text-white scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-semibold">Opiniones en Google</h2>
+          <div className="inline-flex flex-col items-center rounded-2xl bg-slate-900/20 border border-white/15 px-10 py-7">
+            <div className="text-3xl font-bold">5,0 <span className="text-amber-300 text-2xl">★★★★★</span></div>
+            <p className="mt-1 text-sm text-white/85">Calificación publicada · 5 reseñas</p>
+            <a href="https://www.google.com/maps/place/Estudio+Contable+Mart%C3%ADnez/@-32.8830232,-68.8588361,17z/data=!3m1!4b1!4m6!3m5!1s0x967e09c8b312e64f:0x88a063a60ef6a053!8m2!3d-32.8830232!4d-68.8588361!16s%2Fg%2F11l2p4kksq?hl=es-419" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#07709b] hover:bg-slate-100">Ver reseñas en Google</a>
           </div>
         </div>
       </section>

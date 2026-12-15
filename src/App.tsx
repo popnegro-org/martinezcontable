@@ -1,44 +1,23 @@
 import React, { useState } from 'react';
 import { buildWhatsAppMessage } from './lib/contact';
-import { 
-  Building2, 
-  Phone, 
-  MapPin, 
-  Mail, 
-  Scale, 
-  Calculator, 
-  Users, 
-  CheckCircle2, 
-  MessageSquare, 
-  Clock, 
-  ShieldCheck, 
-  Globe, 
-  ChevronRight, 
-  Menu, 
-  X, 
-  ExternalLink, 
-  FileText, 
-  Briefcase, 
-  ArrowRight, 
-  Star, 
-  Award, 
-  HelpCircle,
+import {
+  Scale,
+  Calculator,
+  Users,
+  CheckCircle2,
+  MessageSquare,
+  Globe,
+  Menu,
+  X,
+  FileText,
   Send,
-  Quote,
-  ChevronDown,
   Calendar,
-  AlertCircle
 } from 'lucide-react';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeServiceTab, setActiveServiceTab] = useState<'tributary' | 'accounting' | 'previsional' | 'legal'>('tributary');
   const [vencimientosDrawerOpen, setVencimientosDrawerOpen] = useState(false);
-
-
-  // Testimonial slider state
-
-
 
 
 

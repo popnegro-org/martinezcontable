@@ -3,7 +3,60 @@ import { ArrowUpRight, CalendarDays, FileText } from 'lucide-react';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 
+let xWidgetsLoader: Promise<void> | null = null;
+
+declare global {
+  interface Window {
+    twttr?: {
+      widgets?: {
+        load: (element?: HTMLElement) => Promise<unknown> | void;
+      };
+    };
+  }
+}
+
+function loadXWidgets(): Promise<void> {
+  if (window.twttr?.widgets) return Promise.resolve();
+  if (xWidgetsLoader) return xWidgetsLoader;
+
+  const loader = new Promise<void>((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>('script[data-x-widgets]');
+    const script = existing ?? document.createElement('script');
+    const timeout = window.setTimeout(() => reject(new Error('X widgets load timeout')), 10000);
+
+    const finish = () => {
+      window.clearTimeout(timeout);
+      if (window.twttr?.widgets) resolve();
+      else reject(new Error('X widgets API unavailable'));
+    };
+
+    script.addEventListener('load', finish, { once: true });
+    script.addEventListener('error', () => {
+      window.clearTimeout(timeout);
+      reject(new Error('X widgets failed to load'));
+    }, { once: true });
+
+    if (!existing) {
+      script.src = 'https://platform.x.com/widgets.js';
+      script.async = true;
+      script.charset = 'utf-8';
+      script.dataset.xWidgets = 'true';
+      document.body.appendChild(script);
+    } else if (window.twttr?.widgets) {
+      finish();
+    }
+  }).catch((error: unknown) => {
+    xWidgetsLoader = null;
+    throw error;
+  });
+  xWidgetsLoader = loader;
+  return loader;
+}
+
 export default function NovedadesContables() {
+  const publicacionesRef = useRef<HTMLElement>(null);
+  const vencimientosRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const title = 'Novedades contables | Estudio Martínez Contable';
     const description = 'Publicaciones y novedades impositivas, contables y previsionales del Estudio Martínez Contable en Mendoza.';
@@ -22,7 +75,40 @@ export default function NovedadesContables() {
     if (canonical) canonical.href = 'https://martinezcontable.vercel.app/novedades-contables';
   }, []);
 
-  const vencimientosRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const container = publicacionesRef.current;
+    if (!container) return;
+
+    let disposed = false;
+    let requested = false;
+    const load = async () => {
+      if (requested) return;
+      requested = true;
+      try {
+        await loadXWidgets();
+        if (!disposed && container.isConnected) await window.twttr?.widgets?.load(container);
+      } catch {
+        // El enlace directo permanece disponible cuando X limita o bloquea el embed.
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          void load();
+        }
+      }, { rootMargin: '240px 0px' });
+      observer.observe(container);
+      return () => {
+        disposed = true;
+        observer.disconnect();
+      };
+    }
+
+    void load();
+    return () => { disposed = true; };
+  }, []);
 
   useEffect(() => {
     const container = vencimientosRef.current;
@@ -33,9 +119,7 @@ export default function NovedadesContables() {
     script.async = true;
     container.appendChild(script);
 
-    return () => {
-      script.remove();
-    };
+    return () => { script.remove(); };
   }, []);
 
   return (
@@ -56,20 +140,19 @@ export default function NovedadesContables() {
 
         <section className="bg-slate-50 py-16 md:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:px-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-            <article id="publicaciones" className="min-w-0">
+            <article id="publicaciones" ref={publicacionesRef} className="min-w-0">
               <header className="mb-8 border-b border-slate-200 pb-5">
                 <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#07709b]">Publicaciones</p>
                 <h2 className="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl">Actualidad impositiva y contable</h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">Las publicaciones de la cuenta oficial de Martínez Contable en X, reunidas en este espacio.</p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">Publicaciones de la cuenta oficial de Martínez Contable en X.</p>
               </header>
               <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
-                <div className="flex flex-col items-center gap-4 px-4 py-10 text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-900 text-2xl font-bold" aria-hidden="true">𝕏</div>
-                  <div className="max-w-md">
-                    <h3 className="text-lg font-semibold text-slate-900">Seguí las novedades del estudio</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">Consultá las publicaciones y actualizaciones de la cuenta oficial de Martínez Contable directamente en X.</p>
-                  </div>
-                  <a className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900" href="https://x.com/martcontable" target="_blank" rel="noopener noreferrer">Ver publicaciones en X</a>
+                <blockquote className="twitter-timeline" data-height="620" data-theme="light" data-dnt="true" data-chrome="noheader nofooter noborders" aria-label="Publicaciones de Martínez Contable en X">
+                  <a href="https://twitter.com/martcontable?ref_src=twsrc%5Etfw">Publicaciones de @martcontable</a>
+                </blockquote>
+                <div className="mt-5 flex flex-col items-start gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm leading-relaxed text-slate-600">Si las publicaciones no se muestran, podés consultarlas directamente en el perfil oficial.</p>
+                  <a className="inline-flex w-full shrink-0 items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:w-auto" href="https://x.com/martcontable" target="_blank" rel="noopener noreferrer">Ver en X <ArrowUpRight className="ml-2 h-4 w-4" /></a>
                 </div>
               </div>
             </article>

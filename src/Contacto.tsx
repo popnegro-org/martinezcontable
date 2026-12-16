@@ -112,7 +112,7 @@ export default function Contacto() {
                   <p className="mt-1 text-right text-xs text-slate-500">{clientMessage.length}/1000 caracteres</p>
                 </div>
 
-                <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#07709b] px-6 py-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#055d80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#07709b]">
+                <button type="submit" className="btn-primary w-full rounded-xl px-6 py-4">
                   <Send className="h-4 w-4" /> Enviar consulta por WhatsApp
                 </button>
                 <p className="text-xs leading-5 text-slate-500">Al continuar, se abrirá WhatsApp con el mensaje preparado para la oficina elegida. No se envía información hasta que confirmes el envío en WhatsApp.</p>
@@ -120,7 +120,7 @@ export default function Contacto() {
             </div>
 
             <aside className="space-y-4">
-              <div className="rounded-2xl bg-slate-900 p-6 text-white">
+              <div className="rounded-2xl bg-[#082b50] p-6 text-white">
                 <MessageSquare className="mb-4 h-5 w-5 text-sky-300" />
                 <h2 className="text-lg font-semibold">Atención en Mendoza</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-300">Tres oficinas para acompañar a personas, profesionales y empresas.</p>

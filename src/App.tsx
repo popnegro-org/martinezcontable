@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN, getOfficeWhatsAppNumber } from './lib/contact';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 import PublicHero from './components/PublicHero';
@@ -12,7 +11,6 @@ import {
   Globe,
   X,
   FileText,
-  Send,
   Calendar,
 } from 'lucide-react';
 
@@ -39,23 +37,9 @@ export default function App() {
 
 
 
-  // Form state
-  const [clientType, setClientType] = useState('Monotributista');
-  const [serviceNeeded, setServiceNeeded] = useState('Impuestos y asesoramiento tributario');
-  const [clientName, setClientName] = useState('');
-  const [clientPhone, setClientPhone] = useState('');
-  const [clientMessage, setClientMessage] = useState('');
-  const [office, setOffice] = useState('Oficina Centro');
   const [activeOfficeTab, setActiveOfficeTab] = useState<'centro' | 'lujan' | 'las-heras'>('centro');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const handleWhatsAppSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const phoneNum = getOfficeWhatsAppNumber(office);
-    const text = buildWhatsAppMessage({ name: clientName, phone: clientPhone, clientType, service: serviceNeeded, message: clientMessage, office });
-    const url = `https://wa.me/${phoneNum}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
 
 
 
@@ -70,7 +54,7 @@ export default function App() {
         title="Estudio Contable Mendoza"
         description="Servicios impositivos, contables y laborales para personas, profesionales y empresas."
         actionLabel="Consultar Ahora"
-        actionHref="#contacto"
+        actionHref="/contacto"
         secondaryActionLabel="Conocé nuestros servicios"
         secondaryActionHref="#servicios"
         imageSrc="/assets/images/estudio-martinez-centro.webp"
@@ -140,7 +124,7 @@ export default function App() {
                     <h5 className="font-bold text-black text-base mb-2 tracking-tight">Asesoramiento tributario</h5>
                     <p className="text-sm text-gray-600 leading-relaxed">Asesoramiento en materia impositiva nacional y provincial.</p>
                   </div>
-                  <a href="#contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
+                  <a href="/contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
                     Consultar por Depto. Tributario
                   </a>
                 </div>
@@ -194,7 +178,7 @@ export default function App() {
                     <h5 className="font-bold text-black text-base mb-2 tracking-tight">Servicios previsionales</h5>
                     <p className="text-sm text-gray-600 leading-relaxed">Liquidación de sueldos, cargas sociales y confección de recibos.</p>
                   </div>
-                  <a href="#contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
+                  <a href="/contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
                     Consultar por Depto. Previsional
                   </a>
                 </div>
@@ -220,7 +204,7 @@ export default function App() {
                     <h5 className="font-bold text-black text-base mb-2 tracking-tight">Outsourcing impositivo y previsional</h5>
                     <p className="text-sm text-gray-600 leading-relaxed">Servicio de tercerización de liquidaciones impositivas y previsionales.</p>
                   </div>
-                  <a href="#contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
+                  <a href="/contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
                     Consultar por Outsourcing
                   </a>
                 </div>
@@ -273,7 +257,7 @@ export default function App() {
               </p>
               <div className="pt-2">
                 <a 
-                  href="#contacto"
+                  href="/contacto"
                   className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.12em] uppercase px-8 py-4 rounded-xl inline-flex items-center gap-2 hover:bg-red-700 transition-all shadow-lg"
                 >
                   <MessageSquare className="w-4 h-4 fill-current" /> Consultar por Servicios Internacionales
@@ -395,113 +379,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* CONTACT FORM SECTION */}
-      <section id="contacto" className="py-24 bg-slate-900 text-white scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-800/95 border border-slate-700 p-8 md:p-12 rounded-2xl shadow-2xl space-y-6">
-            <div className="text-center space-y-3">
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-emerald-400 bg-emerald-950/80 px-3.5 py-1.5 rounded-md border border-emerald-800 inline-block">Atención Directa</span>
-              <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight">Formulario de Contacto y Consulta</h3>
-              <p className="text-slate-300 text-sm max-w-lg mx-auto leading-relaxed">Completá tus datos para enviar una consulta al Estudio Martínez Contable.</p>
-            </div>
-
-            <form onSubmit={handleWhatsAppSubmit} className="space-y-5 pt-2">
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Nombre / Empresa</label>
-                  <input 
-                    id="contact-name"
-                    type="text" 
-                    required
-                    minLength={2}
-                    maxLength={100}
-                    autoComplete="name"
-                    placeholder="Ej. Juan Pérez"
-                    value={clientName}
-                    onChange={(e) => setClientName(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500 placeholder:text-slate-600"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Teléfono / WhatsApp</label>
-                  <input 
-                    id="contact-phone"
-                    type="tel" 
-                    required
-                    minLength={8}
-                    maxLength={20}
-                    pattern={CONTACT_PHONE_PATTERN}
-                    autoComplete="tel"
-                    placeholder="261..."
-                    value={clientPhone}
-                    onChange={(e) => setClientPhone(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500 placeholder:text-slate-600"
-                  />
-                </div>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="contact-client-type" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Perfil Fiscal</label>
-                  <select
-                    id="contact-client-type"
-                    value={clientType} 
-                    onChange={(e) => setClientType(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500"
-                  >
-                    <option value="Monotributista">Monotributista</option>
-                    <option value="Responsable Inscripto">Responsable Inscripto</option>
-                    <option value="PyME / Sociedad">PyME / Sociedad</option>
-                    <option value="Empresa del Exterior">Empresa del Exterior</option>
-                  </select>
-                </div>
-                <div className="flex flex-col justify-end">
-                  <label htmlFor="contact-office" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Oficina de referencia</label>
-                  <select id="contact-office" value={office} onChange={(e) => setOffice(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500">
-                    <option value="Oficina Centro">Oficina Centro</option>
-                    <option value="Oficina Las Heras">Oficina Las Heras</option>
-                    <option value="Oficina Luján de Cuyo">Oficina Luján de Cuyo</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="space-y-5">
-                <div>
-                  <label htmlFor="contact-service" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Servicio que necesitás</label>
-                  <select id="contact-service" value={serviceNeeded} onChange={(e) => setServiceNeeded(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500">
-                    <option value="Impuestos y asesoramiento tributario">Impuestos y asesoramiento tributario</option>
-                    <option value="Contabilidad, balances y auditorías">Contabilidad, balances y auditorías</option>
-                    <option value="Sueldos y cargas sociales">Sueldos y cargas sociales</option>
-                    <option value="Outsourcing impositivo y previsional">Outsourcing impositivo y previsional</option>
-                    <option value="Otro servicio">Otro servicio</option>
-                  </select>
-                </div>
-                <div>
-                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Detalle de tu Consulta</label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  maxLength={1000}
-                  placeholder="¿Cómo podemos ayudarte con tu contabilidad o impuestos?"
-                  value={clientMessage}
-                  onChange={(e) => setClientMessage(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500 resize-none placeholder:text-slate-600"
-                ></textarea>
-                <p className="text-xs text-slate-400 text-right">{clientMessage.length}/1000 caracteres</p>
-                </div>
-              </div>
-
-              <button 
-                type="submit"
-                className="w-full bg-[#eb212e] hover:bg-red-700 text-white font-bold py-4 rounded-xl text-xs tracking-[0.12em] uppercase transition-all flex items-center justify-center gap-2 shadow-lg"
-              >
-                <Send className="w-4 h-4" /> Enviar Consulta Directa por WhatsApp
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
-
       <SiteFooter />
 
       {/* VENCIMIENTOS ASIDE DRAWER OVERLAY */}
@@ -557,7 +434,7 @@ export default function App() {
               {/* Drawer Footer */}
               <div className="p-6 bg-white border-t border-gray-200 space-y-3">
                 <a 
-                  href="#contacto"
+                  href="/contacto"
                   onClick={() => setVencimientosDrawerOpen(false)}
                   className="w-full bg-[#eb212e] hover:bg-red-700 text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider text-center block shadow transition-all"
                 >                  Consultar con un Contador

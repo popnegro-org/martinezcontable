@@ -1,3 +1,13 @@
+import { Linkedin } from 'lucide-react';
+
+function XIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
+      <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-8.1L4.95 22H1.82l7.25-8.29L1.2 2h6.4l4.43 7.38L18.9 2Zm-1.1 18h1.73L6.68 3.89H4.82L17.8 20Z" />
+    </svg>
+  );
+}
+
 export default function SiteFooter() {
   return (
     <footer id="fh5co-footer" className="bg-[#082b50] py-14 text-white">
@@ -8,6 +18,26 @@ export default function SiteFooter() {
               <img src="https://www.martinezcontable.com.ar/images/consejo-profesional-ciencias-economicas.webp" alt="Consejo Profesional de Ciencias Económicas" loading="lazy" className="h-14 w-auto max-w-[210px] object-contain" />
             </a>
             <p className="max-w-xs text-sm leading-6 text-slate-300">Estudio Martínez Contable. Asesoramiento contable, tributario y previsional en Mendoza.</p>
+            <div className="flex items-center gap-2" aria-label="Redes sociales">
+              <a
+                href="https://x.com/martcontable"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Martínez Contable en X"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7F203D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]"
+              >
+                <XIcon />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/marcelo-alejandro-martinez-cruz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Martínez Contable en LinkedIn"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7F203D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]"
+              >
+                <Linkedin className="h-5 w-5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
           <div>
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Navegación</h2>
@@ -43,7 +73,19 @@ export default function SiteFooter() {
             </a>
           </div>
         </div>
-        <p className="pt-7 text-center text-xs text-slate-400">© {new Date().getFullYear()} Estudio Martínez Contable. Todos los derechos reservados.</p>
+        <div className="flex flex-col items-center justify-between gap-3 pt-7 text-xs text-slate-400 sm:flex-row">
+          <p>© 2026 Estudio Martínez Contable. Todos los derechos reservados.</p>
+          <span>
+            <a
+              href="https://wa.me/5492616706710"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7F203D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1A18]"
+            >
+              Powered by SmartWeb
+            </a>
+          </span>
+        </div>
       </div>
     </footer>
   );

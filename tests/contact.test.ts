@@ -33,3 +33,21 @@ test("enruta cada oficina al WhatsApp confirmado", () => {
   assert.equal(getOfficeWhatsAppNumber("Oficina Luján de Cuyo"), "5492616908813");
   assert.equal(getOfficeWhatsAppNumber("Oficina desconocida"), "5492614714689");
 });
+
+test("el timeline oficial de X se carga de forma diferida y conserva un fallback", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { fileURLToPath } = await import("node:url");
+  const { dirname, resolve } = await import("node:path");
+  const source = await readFile(resolve(dirname(fileURLToPath(import.meta.url)), "../src/NovedadesContables.tsx"), "utf8");
+  const home = await readFile(resolve(dirname(fileURLToPath(import.meta.url)), "../src/App.tsx"), "utf8");
+  assert.doesNotMatch(home, /platform\.x\.com\/widgets\.js/);
+  assert.match(source, /IntersectionObserver/);
+  assert.match(source, /rootMargin: '240px 0px'/);
+  assert.match(source, /script\.dataset\.xWidgets = 'true'/);
+  assert.match(source, /xWidgetsLoader/);
+  assert.match(source, /className="twitter-timeline"/);
+  assert.match(source, /data-dnt="true"/);
+  assert.match(source, /href="https:\/\/x\.com\/martcontable"/);
+  assert.match(source, /Si las publicaciones no se muestran/);
+  assert.doesNotMatch(source, /setInterval/);
+});

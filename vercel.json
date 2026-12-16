@@ -3,35 +3,35 @@
   "rewrites": [
     {
       "source": "/novedades-contables",
-      "destination": "/"
+      "destination": "/novedades-contables/index.html"
     },
     {
       "source": "/novedades-contables/",
-      "destination": "/"
+      "destination": "/novedades-contables/index.html"
     },
     {
       "source": "/contadores-lujan",
-      "destination": "/"
+      "destination": "/contadores-lujan/index.html"
     },
     {
       "source": "/contadores-lujan/",
-      "destination": "/"
+      "destination": "/contadores-lujan/index.html"
     },
     {
       "source": "/estudio-contable-mendoza",
-      "destination": "/"
+      "destination": "/estudio-contable-mendoza/index.html"
     },
     {
       "source": "/estudio-contable-mendoza/",
-      "destination": "/"
+      "destination": "/estudio-contable-mendoza/index.html"
     },
     {
       "source": "/servicios-contables-lasheras",
-      "destination": "/"
+      "destination": "/servicios-contables-lasheras/index.html"
     },
     {
       "source": "/servicios-contables-lasheras/",
-      "destination": "/"
+      "destination": "/servicios-contables-lasheras/index.html"
     }
   ]
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ArrowUpRight, CalendarDays, FileText } from 'lucide-react';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
+import PublicHero from './components/PublicHero';
 
 export default function NovedadesContables() {
   useEffect(() => {
@@ -54,16 +55,13 @@ export default function NovedadesContables() {
       <SiteHeader />
 
       <main>
-        <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 py-16 text-white md:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-5">
-              <span className="inline-flex rounded-md border border-[#07709b]/40 bg-white/95 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#07709b]">Actualidad del estudio</span>
-              <h1 className="text-3xl font-bold uppercase leading-tight tracking-tight sm:text-5xl">Novedades contables</h1>
-              <p className="max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">Información y publicaciones de interés impositivo, contable y previsional. Un espacio para seguir la actualidad y consultar fechas clave.</p>
-              <a href="#publicaciones" className="inline-flex items-center gap-2 border-b border-white/50 pb-1 text-xs font-bold uppercase tracking-widest text-white hover:border-white">Ver publicaciones <ArrowUpRight className="h-4 w-4" /></a>
-            </div>
-          </div>
-        </section>
+        <PublicHero
+          eyebrow="Actualidad del estudio"
+          title="Novedades contables"
+          description="Información y publicaciones de interés impositivo, contable y previsional. Un espacio para seguir la actualidad y consultar fechas clave."
+          actionLabel="Ver publicaciones"
+          actionHref="#publicaciones"
+        />
 
         <section className="bg-slate-50 py-16 md:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:px-8 lg:grid-cols-[minmax(0,1fr)_340px]">

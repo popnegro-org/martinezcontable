@@ -55,7 +55,7 @@ export default function PublicHero({
               )}
             </div>
           </div>
-          <div className="relative min-h-[320px] overflow-hidden lg:min-h-full">
+          <div className="relative aspect-video w-full min-h-0 self-center overflow-hidden">
             <img
               src={imageSrc}
               alt={imageAlt}

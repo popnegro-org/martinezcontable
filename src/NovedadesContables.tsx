@@ -39,13 +39,31 @@ export default function NovedadesContables() {
   }, []);
 
   useEffect(() => {
+    const container = document.getElementById('publicaciones');
+    if (!container) return;
+
+    const xWindow = window as typeof window & {
+      twttr?: { widgets?: { load: (element?: HTMLElement) => void } };
+    };
+    const renderTimeline = () => xWindow.twttr?.widgets?.load(container);
     const existing = document.querySelector<HTMLScriptElement>('script[data-x-widgets]');
-    if (existing) return;
+
+    if (xWindow.twttr?.widgets) {
+      renderTimeline();
+      return;
+    }
+
+    if (existing) {
+      existing.addEventListener('load', renderTimeline, { once: true });
+      return;
+    }
+
     const script = document.createElement('script');
     script.src = 'https://platform.x.com/widgets.js';
     script.async = true;
     script.charset = 'utf-8';
     script.dataset.xWidgets = 'true';
+    script.addEventListener('load', renderTimeline, { once: true });
     document.body.appendChild(script);
   }, []);
 

@@ -173,7 +173,7 @@ export default function NovedadesContables() {
                 <FileText className="mb-4 h-5 w-5 text-sky-300" />
                 <h2 className="text-lg font-semibold">¿Necesitás asesoramiento?</h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">El equipo de Martínez Contable puede ayudarte con tus consultas impositivas, contables y previsionales.</p>
-                <a href="/#contacto" className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[#eb212e] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-red-700">Contactar al estudio</a>
+                <a href="/contacto" className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[#eb212e] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-red-700">Contactar al estudio</a>
               </section>
             </aside>
           </div>

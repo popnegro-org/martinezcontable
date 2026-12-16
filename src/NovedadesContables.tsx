@@ -38,35 +38,6 @@ export default function NovedadesContables() {
     };
   }, []);
 
-  useEffect(() => {
-    const container = document.getElementById('publicaciones');
-    if (!container) return;
-
-    const xWindow = window as typeof window & {
-      twttr?: { widgets?: { load: (element?: HTMLElement) => void } };
-    };
-    const renderTimeline = () => xWindow.twttr?.widgets?.load(container);
-    const existing = document.querySelector<HTMLScriptElement>('script[data-x-widgets]');
-
-    if (xWindow.twttr?.widgets) {
-      renderTimeline();
-      return;
-    }
-
-    if (existing) {
-      existing.addEventListener('load', renderTimeline, { once: true });
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.src = 'https://platform.x.com/widgets.js';
-    script.async = true;
-    script.charset = 'utf-8';
-    script.dataset.xWidgets = 'true';
-    script.addEventListener('load', renderTimeline, { once: true });
-    document.body.appendChild(script);
-  }, []);
-
   return (
     <div className="min-h-screen bg-white text-black font-sans antialiased">
       <SiteHeader />
@@ -92,8 +63,14 @@ export default function NovedadesContables() {
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">Las publicaciones de la cuenta oficial de Martínez Contable en X, reunidas en este espacio.</p>
               </header>
               <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
-                <a className="twitter-timeline" data-height="900" data-theme="light" data-dnt="true" data-chrome="noheader nofooter" href="https://twitter.com/martcontable?ref_src=twsrc%5Etfw">Publicaciones de @martcontable</a>
-                <p className="px-3 pb-3 text-center text-xs text-slate-500">Si las publicaciones no se muestran, podés consultar directamente el perfil en <a className="font-semibold text-[#07709b] underline" href="https://x.com/martcontable" target="_blank" rel="noopener noreferrer">@martcontable en X</a>.</p>
+                <div className="flex flex-col items-center gap-4 px-4 py-10 text-center">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-900 text-2xl font-bold" aria-hidden="true">𝕏</div>
+                  <div className="max-w-md">
+                    <h3 className="text-lg font-semibold text-slate-900">Seguí las novedades del estudio</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">Consultá las publicaciones y actualizaciones de la cuenta oficial de Martínez Contable directamente en X.</p>
+                  </div>
+                  <a className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900" href="https://x.com/martcontable" target="_blank" rel="noopener noreferrer">Ver publicaciones en X</a>
+                </div>
               </div>
             </article>
 

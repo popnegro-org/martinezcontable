@@ -24,7 +24,7 @@ export default function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Martínez Contable en X"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7F203D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]"
               >
                 <XIcon />
               </a>
@@ -33,7 +33,7 @@ export default function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Martínez Contable en LinkedIn"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7F203D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]"
               >
                 <Linkedin className="h-5 w-5" aria-hidden="true" />
               </a>
@@ -80,7 +80,7 @@ export default function SiteFooter() {
               href="https://wa.me/5492616706710"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7F203D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1A18]"
+              className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]"
             >
               Powered by SmartWeb
             </a>

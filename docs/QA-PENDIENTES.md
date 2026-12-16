@@ -69,9 +69,10 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 ## Timeline oficial de X
 
 - [x] Se conserva la sección institucional "Novedades impositivas y contables" y el acceso directo al perfil oficial `https://x.com/martcontable`.
-- [x] Se retira la carga automática de `platform.x.com/widgets.js`: el Preview registró respuestas HTTP 429 del endpoint del timeline y errores internos en `share-modal.js`, ambos asociados al embed externo.
-- [x] La página ya no depende de JavaScript de X para renderizar su contenido ni genera solicitudes automáticas al timeline; el enlace al perfil permanece disponible.
-- [ ] Revalidar el perfil externo desde navegador cuando X deje de limitar solicitudes. El sitio no puede corregir ni garantizar la disponibilidad del servicio de X.
+- [x] El timeline oficial se reincorpora con carga diferida mediante `IntersectionObserver` (margen de anticipación de 240 px).
+- [x] El cargador de `platform.x.com/widgets.js` es singleton, se ejecuta una sola vez y no se inicia desde Home.
+- [x] No hay reintentos automáticos ante timeout/error; se conserva un enlace visible al perfil oficial como fallback permanente.
+- [ ] Validar visualmente en Preview autenticado que X renderiza el timeline. Las respuestas HTTP 429 observadas anteriormente son límites externos y pueden persistir; no se garantiza la disponibilidad del embed.
 
 
 ## Auditoría de consistencia global y rutas (16/12/2026)
@@ -111,3 +112,12 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 - [x] Cuenta oficial de X: @martcontable.
 - [x] Confirmación institucional del contenido de servicios, matrículas y credenciales actualmente publicado.
 - [x] Confirmación del cliente de la referencia de Google (5,0 estrellas; 5 reseñas). No se afirma una comprobación independiente en la ficha de Google.
+
+
+### Iteración X — carga diferida en candidata PR #7
+
+- [x] Se reincorpora el widget oficial en `/novedades-contables`, sin modificar `main` ni producción.
+- [x] Se evita la carga global desde Home; el script sólo se solicita cuando la sección de publicaciones se aproxima al viewport.
+- [x] Fallback visible al perfil `https://x.com/martcontable` incluso si el proveedor bloquea el timeline.
+- [x] Typecheck, suite de tests y build ejecutados localmente: 7/7 tests PASS.
+- [ ] QA visual de timeline y calendario externo en navegador/Preview autenticado.

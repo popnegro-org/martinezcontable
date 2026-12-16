@@ -64,8 +64,6 @@ export default function PublicHero({
               fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#082b50]/20 via-transparent to-transparent lg:hidden" />
-            <div className="absolute inset-y-0 left-0 hidden w-16 bg-[#00ad78] lg:block [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
-            <div className="absolute inset-y-0 left-0 hidden w-12 bg-[#082b50] lg:block [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
           </div>
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-[43%] hidden h-40 w-40 rotate-[-18deg] rounded-[2rem] border-[18px] border-white/[.035] lg:block" />

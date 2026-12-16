@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+:root {
+  --brand-navy: #082b50;
+  --brand-blue: #07709b;
+  --brand-green: #00ad78;
+  --brand-green-hover: #009968;
+  --surface-muted: #f8fafc;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -7,6 +18,8 @@
   body {
     font-family: 'Montserrat', sans-serif;
     letter-spacing: -0.01em;
+    color: var(--text-primary);
+    background: #fff;
   }
 }
 
@@ -27,4 +40,51 @@
 }
 .border-brand-red {
   border-color: #eb212e;
+}
+
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    border-radius: 0.75rem;
+    background: var(--brand-green);
+    padding: 0.75rem 1.5rem;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+    text-align: center;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+  .btn-primary:hover { background: var(--brand-green-hover); }
+  .btn-primary:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 0.75rem 1.5rem;
+    color: var(--brand-navy);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+  .btn-secondary:hover { background: var(--surface-muted); border-color: #cbd5e1; }
+  .btn-secondary:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

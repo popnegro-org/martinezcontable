@@ -1,6 +1,6 @@
 export default function SiteFooter() {
   return (
-    <footer id="fh5co-footer" className="bg-slate-950 py-14 text-white">
+    <footer id="fh5co-footer" className="bg-[#082b50] py-14 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-2 xl:grid-cols-4">
           <div className="space-y-4">

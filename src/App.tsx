@@ -7,7 +7,6 @@ import {
   Calculator,
   Users,
   CheckCircle2,
-  MessageSquare,
   Globe,
   X,
   FileText,
@@ -446,21 +445,7 @@ export default function App() {
         </div>
       )}
 
-      {/* FLOATING WHATSAPP BUTTON */}
-      <div className="fixed bottom-6 right-6 z-40">
-        <a 
-          href="https://wa.link/y585i5"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-emerald-600 hover:bg-emerald-500 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-110 group relative"
-          aria-label="Chatear por WhatsApp"
-        >
-          <MessageSquare className="w-7 h-7 fill-current" />
-          <span className="absolute right-full mr-3 bg-black text-white text-xs font-medium px-3 py-1.5 rounded shadow whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-            ¡Chateá con un contador!
-          </span>
-        </a>
-      </div>
+
 
     </div>
   );

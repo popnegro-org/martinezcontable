@@ -23,25 +23,6 @@
   }
 }
 
-.bg-brand-blue {
-  background-color: #0000ff;
-}
-.text-brand-blue {
-  color: #0000ff;
-}
-.border-brand-blue {
-  border-color: #0000ff;
-}
-.bg-brand-red {
-  background-color: #eb212e;
-}
-.text-brand-red {
-  color: #eb212e;
-}
-.border-brand-red {
-  border-color: #eb212e;
-}
-
 
 @layer components {
   .btn-primary {

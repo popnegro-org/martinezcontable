@@ -25,7 +25,7 @@ export default function SiteFooter() {
               <li><a href="/estudio-contable-mendoza" className="hover:text-white">Estudio contable en Mendoza</a></li>
               <li><a href="/contadores-lujan" className="hover:text-white">Contadores en Luján de Cuyo</a></li>
               <li><a href="/servicios-contables-lasheras" className="hover:text-white">Servicios contables en Las Heras</a></li>
-              <li><a href="/#contacto" className="font-semibold text-white hover:text-sky-300">Contacto</a></li>
+              <li><a href="/contacto" className="font-semibold text-white hover:text-sky-300">Contacto</a></li>
             </ul>
           </div>
           <div>

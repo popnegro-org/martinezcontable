@@ -26,10 +26,10 @@ export default function PublicHero({
   if (imageSrc) {
     return (
       <section id={id} className="relative isolate overflow-hidden bg-[#082b50] text-white">
-        <div className="mx-auto grid min-h-[520px] max-w-[1600px] lg:min-h-[570px] lg:grid-cols-[1.04fr_.96fr]">
+        <div className="mx-auto grid min-h-[500px] max-w-[1600px] lg:min-h-[540px] lg:grid-cols-[1.04fr_.96fr]">
           <div className="relative z-10 flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-16 xl:px-20">
             <p className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-xs font-semibold tracking-wide text-white sm:text-sm">
-              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#00b982]" />
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[var(--brand-green)]" />
               {eyebrow}
             </p>
             <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
@@ -55,7 +55,7 @@ export default function PublicHero({
               )}
             </div>
           </div>
-          <div className="relative aspect-video w-full min-h-0 self-center overflow-hidden">
+          <div className="relative min-h-[280px] w-full self-stretch overflow-hidden lg:min-h-[540px]">
             <img
               src={imageSrc}
               alt={imageAlt}
@@ -72,11 +72,11 @@ export default function PublicHero({
   }
 
   return (
-    <section id={id} className="relative isolate flex min-h-[420px] items-center overflow-hidden bg-[#082b50] py-16 text-white sm:min-h-[480px] sm:py-20 lg:min-h-[570px] lg:py-24">
+    <section id={id} className="relative isolate flex min-h-[500px] items-center overflow-hidden bg-[#082b50] py-16 text-white sm:py-20 lg:min-h-[540px] lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-xs font-semibold tracking-wide text-white sm:text-sm">
-            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#00b982]" />
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[var(--brand-green)]" />
             {eyebrow}
           </p>
           <h1 className="max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">{title}</h1>

@@ -68,10 +68,10 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 
 ## Timeline oficial de X
 
-- [x] Se agregó sección institucional "Novedades impositivas y contables" con timeline público de `https://x.com/martcontable`.
-- [x] Carga asíncrona del script oficial `https://platform.x.com/widgets.js`.
-- [x] Se agregó acceso directo para seguir la cuenta y enlaces de navegación desktop/móvil.
-- [ ] Confirmar en Preview que la cuenta tiene publicaciones públicas y que X renderiza la timeline en desktop/móvil. Si el perfil no tiene publicaciones públicas o X bloquea scripts/consentimiento, se mostrará el enlace directo como alternativa.
+- [x] Se conserva la sección institucional "Novedades impositivas y contables" y el acceso directo al perfil oficial `https://x.com/martcontable`.
+- [x] Se retira la carga automática de `platform.x.com/widgets.js`: el Preview registró respuestas HTTP 429 del endpoint del timeline y errores internos en `share-modal.js`, ambos asociados al embed externo.
+- [x] La página ya no depende de JavaScript de X para renderizar su contenido ni genera solicitudes automáticas al timeline; el enlace al perfil permanece disponible.
+- [ ] Revalidar el perfil externo desde navegador cuando X deje de limitar solicitudes. El sitio no puede corregir ni garantizar la disponibilidad del servicio de X.
 
 
 ## Auditoría de consistencia global y rutas (16/12/2026)

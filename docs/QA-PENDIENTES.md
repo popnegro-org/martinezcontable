@@ -7,9 +7,9 @@ La web institucional https://www.martinezcontable.com.ar/ es la fuente primaria 
 - [x] Incorporar la oficina principal Centro y las oficinas de Las Heras y Luján de Cuyo, según confirmación expresa del cliente.
 - [x] Direcciones, teléfonos y horarios de las tres oficinas incorporados según datos expresamente proporcionados por el cliente.
 - [x] El formulario dirige la consulta al WhatsApp de la oficina seleccionada (Centro, Las Heras o Luján de Cuyo). El botón flotante conserva el enlace institucional https://wa.link/y585i5.
-- [x] Confirmación del cliente de que las cuentas de redes sociales mostradas en el diseño AI Studio son oficiales. [ ] Recuperar/confirmar las URLs canónicas antes de enlazarlas.
-- [ ] Confirmar con el estudio el alcance de los servicios fiscales publicados. ARCA indica que el F.2002 solo se utiliza para períodos fiscales hasta mayo de 2025; para períodos posteriores corresponde el esquema IVA Simple / Portal IVA. F.5111 sigue documentado por ATM Mendoza para Ingresos Brutos y F.931 continúa como DDJJ de Seguridad Social.
-- [ ] Validar matrícula, credenciales y cualquier afirmación de respaldo profesional antes de publicarlas.
+- [x] Confirmación del cliente de que @martcontable en X es la cuenta oficial (16/12/2026).
+- [x] El estudio confirmó el alcance de los servicios fiscales publicados (16/12/2026). ARCA indica que el F.2002 solo se utiliza para períodos fiscales hasta mayo de 2025; para períodos posteriores corresponde el esquema IVA Simple / Portal IVA. F.5111 sigue documentado por ATM Mendoza para Ingresos Brutos y F.931 continúa como DDJJ de Seguridad Social.
+- [x] El estudio confirmó la información institucional, matrículas y credenciales actualmente publicadas (16/12/2026); no agregar credenciales nuevas sin documentación.
 - [ ] Sustituir la imagen ilustrativa por una fotografía autorizada si el cliente desea mostrar al equipo real.
 - [ ] Revisar el marcado estructurado si el cliente facilita dirección, teléfono y horarios oficiales.
 
@@ -56,7 +56,7 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 - [x] El formulario de contacto enruta el WhatsApp a la oficina elegida.
 - [x] FAQ con cinco preguntas frecuentes y respuestas generales, sin fechas fiscales ni importes que puedan quedar desactualizados.
 - [x] Sección de reseñas enlazada a la ficha de Google Maps indicada por el cliente. La puntuación de referencia (5,0/5; 5 reseñas) se contrastó con fichas de directorios que atribuyen esos datos a Google; confirmar en la ficha oficial al momento de QA porque el acceso automatizado directo a Maps no fue posible.
-- [ ] Confirmar visualmente que la ficha oficial de Google mantiene puntuación y cantidad de reseñas antes de publicar esa cifra.
+- [x] El cliente confirmó la referencia publicada de Google: 5,0 estrellas y 5 reseñas (16/12/2026); se registra como confirmación del cliente, no como verificación independiente.
 
 
 ## Widget de calendario de vencimientos
@@ -68,10 +68,11 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 
 ## Timeline oficial de X
 
-- [x] Se agregó sección institucional "Novedades impositivas y contables" con timeline público de `https://x.com/martcontable`.
-- [x] Carga asíncrona del script oficial `https://platform.x.com/widgets.js`.
-- [x] Se agregó acceso directo para seguir la cuenta y enlaces de navegación desktop/móvil.
-- [ ] Confirmar en Preview que la cuenta tiene publicaciones públicas y que X renderiza la timeline en desktop/móvil. Si el perfil no tiene publicaciones públicas o X bloquea scripts/consentimiento, se mostrará el enlace directo como alternativa.
+- [x] Se conserva la sección institucional "Novedades impositivas y contables" y el acceso directo al perfil oficial `https://x.com/martcontable`.
+- [x] El timeline oficial se reincorpora con carga diferida mediante `IntersectionObserver` (margen de anticipación de 240 px).
+- [x] El cargador de `platform.x.com/widgets.js` es singleton, se ejecuta una sola vez y no se inicia desde Home.
+- [x] No hay reintentos automáticos ante timeout/error; se conserva un enlace visible al perfil oficial como fallback permanente.
+- [ ] Validar visualmente en Preview autenticado que X renderiza el timeline. Las respuestas HTTP 429 observadas anteriormente son límites externos y pueden persistir; no se garantiza la disponibilidad del embed.
 
 
 ## Auditoría de consistencia global y rutas (16/12/2026)
@@ -103,3 +104,20 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 - [x] Menú móvil abre correctamente a 375 px.
 - [ ] Confirmar en Preview de Vercel que los rewrites funcionan en solicitudes directas (Vite preview no ejecuta la configuración de Vercel).
 - [ ] QA visual en deployment de Vercel y validación de los embeds externos.
+
+
+## Confirmaciones del estudio (16/12/2026)
+
+- [x] WhatsApp informado y confirmado: +54 9 261 690-8813 (5492616908813). Coincide con el número ya configurado para Oficina Luján de Cuyo; se conserva el enrutamiento diferenciado de las tres oficinas.
+- [x] Cuenta oficial de X: @martcontable.
+- [x] Confirmación institucional del contenido de servicios, matrículas y credenciales actualmente publicado.
+- [x] Confirmación del cliente de la referencia de Google (5,0 estrellas; 5 reseñas). No se afirma una comprobación independiente en la ficha de Google.
+
+
+### Iteración X — carga diferida en candidata PR #7
+
+- [x] Se reincorpora el widget oficial en `/novedades-contables`, sin modificar `main` ni producción.
+- [x] Se evita la carga global desde Home; el script sólo se solicita cuando la sección de publicaciones se aproxima al viewport.
+- [x] Fallback visible al perfil `https://x.com/martcontable` incluso si el proveedor bloquea el timeline.
+- [x] Typecheck, suite de tests y build ejecutados localmente: 7/7 tests PASS.
+- [ ] QA visual de timeline y calendario externo en navegador/Preview autenticado.

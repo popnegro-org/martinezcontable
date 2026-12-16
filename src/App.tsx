@@ -21,20 +21,6 @@ export default function App() {
   const vencimientosWidgetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const existing = document.querySelector<HTMLScriptElement>('script[data-x-widgets]');
-    if (existing) return;
-    const script = document.createElement('script');
-    script.src = 'https://platform.x.com/widgets.js';
-    script.async = true;
-    script.charset = 'utf-8';
-    script.dataset.xWidgets = 'true';
-    document.body.appendChild(script);
-    return () => {
-      // Keep the shared X widget loader available for client-side navigation.
-    };
-  }, []);
-
-  useEffect(() => {
     if (!vencimientosDrawerOpen || !vencimientosWidgetRef.current) return;
 
     const container = vencimientosWidgetRef.current;

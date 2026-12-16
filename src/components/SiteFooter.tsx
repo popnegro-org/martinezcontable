@@ -15,7 +15,7 @@ export default function SiteFooter() {
         <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-2 xl:grid-cols-4">
           <div className="space-y-4">
             <a href="/#inicio" className="inline-flex p-3" aria-label="Martínez Contable, inicio">
-              <img src="https://www.martinezcontable.com.ar/images/consejo-profesional-ciencias-economicas.webp" alt="Consejo Profesional de Ciencias Económicas" loading="lazy" className="h-14 w-auto max-w-[210px] object-contain" />
+              <img src="/assets/images/brand.webp" alt="Martínez Contable" loading="lazy" className="h-12 w-auto max-w-[190px] object-contain" />
             </a>
             <p className="max-w-xs text-sm leading-6 text-slate-300">Estudio Martínez Contable. Asesoramiento contable, tributario y previsional en Mendoza.</p>
             <div className="flex items-center gap-2" aria-label="Redes sociales">

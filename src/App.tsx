@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN, getOfficeWhatsAppNumber } from './lib/contact';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
+import PublicHero from './components/PublicHero';
 import {
   Scale,
   Calculator,
@@ -76,36 +77,14 @@ export default function App() {
       
       <SiteHeader />
 
-      {/* HERO SECTION */}
-      <section id="inicio" className="relative text-white pt-16 pb-32 md:py-52 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl space-y-5">
-            <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#07709b] bg-white/95 px-3.5 py-1.5 rounded-md border border-[#07709b]/40 inline-block shadow">
-              Oficinas en Mendoza
-            </span>
-            
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-white leading-[1.15] drop-shadow-md">
-              Estudio Contable Mendoza
-            </h1>
-            
-            <h2 className="text-base sm:text-lg md:text-xl font-medium tracking-wide uppercase text-gray-200 leading-relaxed drop-shadow">
-              Servicios impositivos, contables y laborales
-            </h2>
-
-            <div className="pt-6 flex flex-col sm:flex-row gap-4">
-              <a 
-                href="#contacto" 
-                className="bg-[#eb212e] hover:bg-red-700 text-white font-bold text-xs tracking-[0.12em] uppercase px-8 py-4 rounded-xl shadow-xl text-center transition-all inline-flex items-center justify-center gap-2"
-              >
-                <MessageSquare className="w-4 h-4 fill-current" /> Consultar con un Contador
-              </a>
-              <a href="#servicios" className="border-2 border-white/90 hover:bg-white/20 text-white font-bold text-xs tracking-[0.12em] uppercase px-8 py-4 rounded-xl text-center transition-all inline-flex items-center justify-center gap-2 shadow-lg backdrop-blur-sm">
-                <Calendar className="w-4 h-4" /> Ver servicios
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PublicHero
+        id="inicio"
+        eyebrow="Oficinas en Mendoza"
+        title="Estudio Contable Mendoza"
+        description="Servicios impositivos, contables y laborales para personas, profesionales y empresas."
+        actionLabel="Consultar Ahora"
+        actionHref="#contacto"
+      />
 
       {/* SERVICES SECTION */}
       <section id="servicios" className="py-24 bg-white scroll-mt-20">

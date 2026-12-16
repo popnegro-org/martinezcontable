@@ -33,3 +33,14 @@ test("enruta cada oficina al WhatsApp confirmado", () => {
   assert.equal(getOfficeWhatsAppNumber("Oficina Luján de Cuyo"), "5492616908813");
   assert.equal(getOfficeWhatsAppNumber("Oficina desconocida"), "5492614714689");
 });
+
+test("la página de novedades no carga automáticamente el embed externo de X", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { fileURLToPath } = await import("node:url");
+  const { dirname, resolve } = await import("node:path");
+  const source = await readFile(resolve(dirname(fileURLToPath(import.meta.url)), "../src/NovedadesContables.tsx"), "utf8");
+  assert.doesNotMatch(source, /platform\.x\.com\/widgets\.js/);
+  assert.doesNotMatch(source, /className="twitter-timeline"/);
+  assert.match(source, /href="https:\/\/x\.com\/martcontable"/);
+  assert.match(source, /Ver publicaciones en X/);
+});

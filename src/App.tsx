@@ -502,18 +502,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* GOOGLE REVIEWS */}
-      <section id="resenas" className="py-16 bg-[#07709b] text-white scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
-          <h2 className="text-2xl sm:text-3xl font-semibold">Opiniones en Google</h2>
-          <div className="inline-flex flex-col items-center rounded-2xl bg-slate-900/20 border border-white/15 px-10 py-7">
-            <div className="text-3xl font-bold">5,0 <span className="text-amber-300 text-2xl">★★★★★</span></div>
-            <p className="mt-1 text-sm text-white/85">Calificación publicada · 5 reseñas</p>
-            <a href="https://www.google.com/maps/place/Estudio+Contable+Mart%C3%ADnez/@-32.8830232,-68.8588361,17z/data=!3m1!4b1!4m6!3m5!1s0x967e09c8b312e64f:0x88a063a60ef6a053!8m2!3d-32.8830232!4d-68.8588361!16s%2Fg%2F11l2p4kksq?hl=es-419" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#07709b] hover:bg-slate-100">Ver reseñas en Google</a>
-          </div>
-        </div>
-      </section>
-
       <SiteFooter />
 
       {/* VENCIMIENTOS ASIDE DRAWER OVERLAY */}

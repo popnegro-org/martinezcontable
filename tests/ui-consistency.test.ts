@@ -55,3 +55,18 @@ test('el footer muestra redes sociales oficiales y crédito SmartWeb', () => {
   assert.ok(footer.includes('Powered by SmartWeb'));
   assert.ok(footer.includes('rel="noopener noreferrer"'));
 });
+
+test('el sistema visual comparte tokens, alturas de hero y marca en el footer', () => {
+  const hero = read('src/components/PublicHero.tsx');
+  const footer = read('src/components/SiteFooter.tsx');
+  const header = read('src/components/SiteHeader.tsx');
+  const css = read('src/index.css');
+  assert.ok(hero.includes('min-h-[500px]') && hero.includes('lg:min-h-[540px]'), 'Las variantes del hero deben compartir una altura base');
+  assert.ok(hero.includes('bg-[var(--brand-green)]'), 'El acento del hero debe usar el token verde');
+  assert.ok(footer.includes('src="/assets/images/brand.webp"'), 'El footer debe reutilizar el logo institucional');
+  assert.ok(footer.includes('alt="Martínez Contable"'), 'El logo debe tener texto alternativo institucional');
+  assert.ok(!footer.includes('consejo-profesional-ciencias-economicas.webp'), 'El sello del Consejo no debe reemplazar la marca del estudio');
+  assert.ok(css.includes('--radius-card: 1rem') && css.includes('--shadow-card:'), 'Deben existir tokens compartidos de superficies');
+  assert.ok(css.includes('.surface-card {') && css.includes('.section-eyebrow {'), 'Deben existir primitivas visuales compartidas');
+  assert.ok(header.includes('focus-visible:ring-[var(--brand-blue)]'), 'La navegación debe usar el token de foco');
+});

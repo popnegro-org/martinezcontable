@@ -1,14 +1,33 @@
 import { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowUpRight, CalendarDays, FileText } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, FileText } from 'lucide-react';
+import SiteHeader from './components/SiteHeader';
+import SiteFooter from './components/SiteFooter';
 
 export default function NovedadesContables() {
+  useEffect(() => {
+    const title = 'Novedades contables | Estudio Martínez Contable';
+    const description = 'Publicaciones y novedades impositivas, contables y previsionales del Estudio Martínez Contable en Mendoza.';
+    document.title = title;
+    const setMeta = (selector: string, value: string) => {
+      const element = document.querySelector<HTMLMetaElement>(selector);
+      if (element) element.content = value;
+    };
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[property="og:url"]', 'https://martinezcontable.vercel.app/novedades-contables');
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = 'https://martinezcontable.vercel.app/novedades-contables';
+  }, []);
+
   const vencimientosRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = vencimientosRef.current;
     if (!container) return;
 
-    container.replaceChildren();
     const script = document.createElement('script');
     script.src = 'https://contadoresargentinos.com.ar/embed.js';
     script.async = true;
@@ -16,7 +35,6 @@ export default function NovedadesContables() {
 
     return () => {
       script.remove();
-      container.replaceChildren();
     };
   }, []);
 
@@ -33,24 +51,7 @@ export default function NovedadesContables() {
 
   return (
     <div className="min-h-screen bg-white text-black font-sans antialiased">
-      <header className="sticky top-0 z-40 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a href="/" className="flex flex-col" aria-label="Martínez Contable, inicio">
-            <span className="text-lg font-bold uppercase leading-none tracking-tight text-black">Martínez</span>
-            <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.25em] text-[#07709b]">Contable <em className="font-normal text-gray-500">Mendoza</em></span>
-          </a>
-          <nav className="hidden items-center gap-7 md:flex">
-            <a href="/" className="text-xs font-semibold uppercase tracking-wider text-gray-700 transition-colors hover:text-[#07709b]">Inicio</a>
-            <a href="/#servicios" className="text-xs font-semibold uppercase tracking-wider text-gray-700 transition-colors hover:text-[#07709b]">Servicios</a>
-            <a href="/#estudio" className="text-xs font-semibold uppercase tracking-wider text-gray-700 transition-colors hover:text-[#07709b]">El estudio</a>
-            <a href="/#sucursales" className="text-xs font-semibold uppercase tracking-wider text-gray-700 transition-colors hover:text-[#07709b]">Oficinas</a>
-            <a href="/#contacto" className="rounded-full bg-[#eb212e] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow transition-colors hover:bg-red-700">Consultar ahora</a>
-          </nav>
-          <a href="/" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#07709b] hover:text-[#05587c]">
-            <ArrowLeft className="h-4 w-4" /> Volver al inicio
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 py-16 text-white md:py-24">
@@ -88,9 +89,7 @@ export default function NovedadesContables() {
                   </div>
                 </div>
                 <p className="mb-5 text-sm leading-relaxed text-slate-600">Consultá el calendario impositivo y previsional desde el siguiente módulo.</p>
-                <div className="min-h-40 w-full" ref={vencimientosRef}>
-                  <div className="ca-embed min-h-40 w-full" data-widget="vencimientos" />
-                </div>
+                <div className="ca-embed min-h-40 w-full" data-widget="vencimientos" ref={vencimientosRef} />
                 <p className="mt-4 text-xs leading-relaxed text-slate-500">Las fechas pueden variar según obligación, período y terminación de CUIT. Verificá siempre la información aplicable a tu situación.</p>
               </section>
 
@@ -105,21 +104,7 @@ export default function NovedadesContables() {
         </section>
       </main>
 
-      <footer className="bg-[#26272c] py-10 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 text-center sm:px-6 md:flex-row md:items-center md:justify-between md:text-left lg:px-8">
-          <div>
-            <p className="text-sm font-bold">Estudio Martínez Contable</p>
-            <p className="mt-1 text-xs text-gray-400">Servicios impositivos, contables y laborales en Mendoza.</p>
-          </div>
-          <div className="flex flex-wrap justify-center gap-5 text-xs text-gray-300 md:justify-end">
-            <a href="/" className="hover:text-white">Inicio</a>
-            <a href="/#servicios" className="hover:text-white">Servicios</a>
-            <a href="/#contacto" className="hover:text-white">Contacto</a>
-            <a href="https://x.com/martcontable" target="_blank" rel="noopener noreferrer" className="hover:text-white">X / @martcontable</a>
-          </div>
-        </div>
-        <p className="mx-auto mt-8 max-w-7xl border-t border-gray-700 px-4 pt-5 text-center text-xs text-gray-500 sm:px-6 lg:px-8">© {new Date().getFullYear()} Estudio Martínez Contable. Todos los derechos reservados.</p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

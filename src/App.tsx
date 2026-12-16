@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN, getOfficeWhatsAppNumber } from './lib/contact';
+import SiteHeader from './components/SiteHeader';
+import SiteFooter from './components/SiteFooter';
 import {
   Scale,
   Calculator,
@@ -7,7 +9,6 @@ import {
   CheckCircle2,
   MessageSquare,
   Globe,
-  Menu,
   X,
   FileText,
   Send,
@@ -15,7 +16,6 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeServiceTab, setActiveServiceTab] = useState<'tributary' | 'accounting' | 'previsional' | 'legal'>('tributary');
   const [vencimientosDrawerOpen, setVencimientosDrawerOpen] = useState(false);
   const vencimientosWidgetRef = useRef<HTMLDivElement>(null);
@@ -74,31 +74,10 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white text-black font-sans antialiased selection:bg-[#07709b] selection:text-white">
       
-      {/* HEADER / DEFINITIVO */}
-      <header className="fixed top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm backdrop-blur">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a href="/#inicio" aria-label="Martínez Contable, inicio" className="flex shrink-0 items-center">
-            <img src="/assets/images/brand.webp" alt="Martínez Contable" className="h-12 w-auto max-w-[190px] object-contain" />
-          </a>
-          <nav aria-label="Navegación principal" className="hidden items-center gap-7 lg:flex">
-            <a href="/#servicios" className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#07709b]">Servicios</a>
-            <a href="/#estudio" className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#07709b]">Estudio</a>
-            <a href="/#sucursales" className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#07709b]">Oficinas</a>
-            <a href="/#preguntas-frecuentes" className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#07709b]">FAQs</a>
-            <a href="/#contacto" className="rounded-lg bg-[#07709b] px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#055d80] focus:outline-none focus:ring-2 focus:ring-[#07709b] focus:ring-offset-2">Consultar Ahora</a>
-          </nav>
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="rounded-lg p-2 text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#07709b] lg:hidden" aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={mobileMenuOpen}>
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
-        {mobileMenuOpen && <nav aria-label="Navegación móvil" className="space-y-1 border-t border-slate-100 bg-white px-5 py-4 shadow-lg lg:hidden">
-          {[["Servicios","/#servicios"],["Estudio","/#estudio"],["Oficinas","/#sucursales"],["FAQs","/#preguntas-frecuentes"]].map(([label,href]) => <a key={label} href={href} onClick={() => setMobileMenuOpen(false)} className="block rounded-md px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#07709b]">{label}</a>)}
-          <a href="/#contacto" onClick={() => setMobileMenuOpen(false)} className="mt-2 block rounded-lg bg-[#07709b] px-4 py-3 text-center text-sm font-bold text-white">Consultar Ahora</a>
-        </nav>}
-      </header>
+      <SiteHeader />
 
       {/* HERO SECTION */}
-      <section id="inicio" className="relative text-white pt-32 pb-32 md:py-52 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      <section id="inicio" className="relative text-white pt-16 pb-32 md:py-52 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
             <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#07709b] bg-white/95 px-3.5 py-1.5 rounded-md border border-[#07709b]/40 inline-block shadow">
@@ -565,39 +544,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* FOOTER DEFINITIVO · 3 COLUMNAS */}
-      <footer id="fh5co-footer" className="bg-slate-950 py-14 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-3">
-            <div className="space-y-4">
-              <a href="/#inicio" className="inline-flex p-3" aria-label="Martínez Contable, inicio">
-                <img src="https://www.martinezcontable.com.ar/images/consejo-profesional-ciencias-economicas.webp" alt="Consejo Profesional de Ciencias Económicas" loading="lazy" className="h-14 w-auto max-w-[210px] object-contain" />
-              </a>
-              <p className="max-w-xs text-sm leading-6 text-slate-300">Estudio Martínez Contable. Asesoramiento contable, tributario y previsional en Mendoza.</p>
-            </div>
-            <div>
-              <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Navegación</h2>
-              <ul className="space-y-3 text-sm text-slate-300">
-                <li><a href="/#servicios" className="hover:text-white">Servicios</a></li>
-                <li><a href="/#estudio" className="hover:text-white">Estudio</a></li>
-                <li><a href="/#sucursales" className="hover:text-white">Oficinas</a></li>
-                <li><a href="/#preguntas-frecuentes" className="hover:text-white">Preguntas frecuentes</a></li>
-                <li><a href="/novedades-contables" className="hover:text-white">Novedades contables</a></li>
-              </ul>
-            </div>
-            <div>
-              <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Atención por zona</h2>
-              <ul className="space-y-3 text-sm text-slate-300">
-                <li><a href="/estudio-contable-mendoza" className="hover:text-white">Estudio contable en Mendoza</a></li>
-                <li><a href="/contadores-lujan" className="hover:text-white">Contadores en Luján de Cuyo</a></li>
-                <li><a href="/servicios-contables-lasheras" className="hover:text-white">Servicios contables en Las Heras</a></li>
-                <li><a href="/#contacto" className="font-semibold text-white hover:text-sky-300">Contacto</a></li>
-              </ul>
-            </div>
-          </div>
-          <p className="pt-7 text-center text-xs text-slate-400">© {new Date().getFullYear()} Estudio Martínez Contable. Todos los derechos reservados.</p>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* VENCIMIENTOS ASIDE DRAWER OVERLAY */}
       {vencimientosDrawerOpen && (

@@ -43,3 +43,15 @@ test('WhatsApp usa un único widget global, diferido al primer scroll y excluido
   assert.ok(!home.includes('FLOATING WHATSAPP BUTTON'), 'Home no debe renderizar un segundo botón flotante');
   assert.ok(!home.includes('wa.link/y585i5'), 'Home no debe conservar el enlace WhatsApp legado');
 });
+
+test('el footer muestra redes sociales oficiales y crédito SmartWeb', () => {
+  const footer = read('src/components/SiteFooter.tsx');
+  assert.ok(footer.includes('https://x.com/martcontable'), 'Falta el perfil oficial de X');
+  assert.ok(footer.includes('https://www.linkedin.com/in/marcelo-alejandro-martinez-cruz/'), 'Falta el perfil de LinkedIn proporcionado');
+  assert.ok(footer.includes('aria-label="Martínez Contable en X"'));
+  assert.ok(footer.includes('aria-label="Martínez Contable en LinkedIn"'));
+  assert.ok(footer.includes('© 2026 Estudio Martínez Contable. Todos los derechos reservados.'));
+  assert.ok(footer.includes('https://wa.me/5492616706710'));
+  assert.ok(footer.includes('Powered by SmartWeb'));
+  assert.ok(footer.includes('rel="noopener noreferrer"'));
+});

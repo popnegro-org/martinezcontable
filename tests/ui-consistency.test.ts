@@ -31,3 +31,15 @@ test('los CTA de las páginas locales conducen al formulario dedicado', () => {
   assert.ok(local.includes('actionHref="/contacto"'));
   assert.ok(!local.includes('actionHref="/#contacto"'));
 });
+
+test('WhatsApp usa un único widget global, diferido al primer scroll y excluido de Contacto', () => {
+  const entry = read('src/main.tsx');
+  const widget = read('src/components/WhatsAppWidget.tsx');
+  const home = read('src/App.tsx');
+  assert.ok(entry.includes('<WhatsAppWidget />'), 'El widget debe montarse desde el punto de entrada');
+  assert.ok(entry.includes("pathname === '/contacto'"), 'Contacto debe conservar su render exclusivo');
+  assert.ok(widget.includes("addEventListener('scroll'"), 'El widget debe esperar al primer scroll');
+  assert.ok(widget.includes('{ once: true, passive: true }'), 'La activación debe ocurrir una sola vez y sin bloquear scroll');
+  assert.ok(!home.includes('FLOATING WHATSAPP BUTTON'), 'Home no debe renderizar un segundo botón flotante');
+  assert.ok(!home.includes('wa.link/y585i5'), 'Home no debe conservar el enlace WhatsApp legado');
+});

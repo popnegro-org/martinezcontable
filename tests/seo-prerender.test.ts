@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { generateRouteHtml, renderRouteHtml, routeMetadata } from '../scripts/generate-route-html.mjs';
@@ -19,7 +19,7 @@ const template = `<!doctype html><html lang="es-AR"><head>
 test('genera metadata única y canonical absoluto para cada ruta', () => {
   for (const metadata of routeMetadata) {
     const html = renderRouteHtml(template, metadata);
-    assert.match(html, new RegExp(`<title>${metadata.title.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}</title>`));
+    assert.ok(html.includes('<title>' + metadata.title + '</title>'));
     assert.ok(html.includes(`content="${metadata.description}"`));
     assert.ok(html.includes(`href="https://martinezcontable.vercel.app/${metadata.route}"`));
     assert.ok(html.includes(`content="https://martinezcontable.vercel.app/${metadata.route}"`));

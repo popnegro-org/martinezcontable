@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ArrowUpRight, CalendarDays, FileText } from 'lucide-react';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
+import PublicHero from './components/PublicHero';
 
 let xWidgetsLoader: Promise<void> | null = null;
 
@@ -123,20 +124,17 @@ export default function NovedadesContables() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-black font-sans antialiased">
+    <div className="min-h-screen bg-white text-slate-900 font-sans antialiased">
       <SiteHeader />
 
       <main>
-        <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 py-16 text-white md:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-5">
-              <span className="inline-flex rounded-md border border-[#07709b]/40 bg-white/95 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#07709b]">Actualidad del estudio</span>
-              <h1 className="text-3xl font-bold uppercase leading-tight tracking-tight sm:text-5xl">Novedades contables</h1>
-              <p className="max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">Información y publicaciones de interés impositivo, contable y previsional. Un espacio para seguir la actualidad y consultar fechas clave.</p>
-              <a href="#publicaciones" className="inline-flex items-center gap-2 border-b border-white/50 pb-1 text-xs font-bold uppercase tracking-widest text-white hover:border-white">Ver publicaciones <ArrowUpRight className="h-4 w-4" /></a>
-            </div>
-          </div>
-        </section>
+        <PublicHero
+          eyebrow="Actualidad del estudio"
+          title="Novedades contables"
+          description="Información y publicaciones de interés impositivo, contable y previsional. Un espacio para seguir la actualidad y consultar fechas clave."
+          actionLabel="Ver publicaciones"
+          actionHref="#publicaciones"
+        />
 
         <section className="bg-slate-50 py-16 md:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:px-8 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -152,7 +150,7 @@ export default function NovedadesContables() {
                 </blockquote>
                 <div className="mt-5 flex flex-col items-start gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-sm leading-relaxed text-slate-600">Si las publicaciones no se muestran, podés consultarlas directamente en el perfil oficial.</p>
-                  <a className="inline-flex w-full shrink-0 items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:w-auto" href="https://x.com/martcontable" target="_blank" rel="noopener noreferrer">Ver en X <ArrowUpRight className="ml-2 h-4 w-4" /></a>
+                  <a className="inline-flex w-full shrink-0 items-center justify-center rounded-xl bg-[#082b50] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#061f3a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:w-auto" href="https://x.com/martcontable" target="_blank" rel="noopener noreferrer">Ver en X <ArrowUpRight className="ml-2 h-4 w-4" /></a>
                 </div>
               </div>
             </article>
@@ -171,11 +169,11 @@ export default function NovedadesContables() {
                 <p className="mt-4 text-xs leading-relaxed text-slate-500">Las fechas pueden variar según obligación, período y terminación de CUIT. Verificá siempre la información aplicable a tu situación.</p>
               </section>
 
-              <section className="rounded-2xl bg-slate-900 p-5 text-white shadow-sm sm:p-6">
+              <section className="rounded-2xl bg-[#082b50] p-5 text-white shadow-sm sm:p-6">
                 <FileText className="mb-4 h-5 w-5 text-sky-300" />
                 <h2 className="text-lg font-semibold">¿Necesitás asesoramiento?</h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">El equipo de Martínez Contable puede ayudarte con tus consultas impositivas, contables y previsionales.</p>
-                <a href="/#contacto" className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[#eb212e] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-red-700">Contactar al estudio</a>
+                <a href="/contacto" className="btn-primary mt-5 w-full rounded-xl px-5 py-3 text-xs uppercase tracking-wider">Contactar al estudio</a>
               </section>
             </aside>
           </div>

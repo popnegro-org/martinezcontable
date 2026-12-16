@@ -1,17 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { buildWhatsAppMessage, CONTACT_PHONE_PATTERN, getOfficeWhatsAppNumber } from './lib/contact';
+import { useEffect, useRef, useState } from 'react';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
+import PublicHero from './components/PublicHero';
 import {
   Scale,
   Calculator,
   Users,
   CheckCircle2,
-  MessageSquare,
   Globe,
+  MessageSquare,
   X,
   FileText,
-  Send,
   Calendar,
 } from 'lucide-react';
 
@@ -19,6 +18,7 @@ export default function App() {
   const [activeServiceTab, setActiveServiceTab] = useState<'tributary' | 'accounting' | 'previsional' | 'legal'>('tributary');
   const [vencimientosDrawerOpen, setVencimientosDrawerOpen] = useState(false);
   const vencimientosWidgetRef = useRef<HTMLDivElement>(null);
+
 
   useEffect(() => {
     if (!vencimientosDrawerOpen || !vencimientosWidgetRef.current) return;
@@ -37,61 +37,29 @@ export default function App() {
 
 
 
-  // Form state
-  const [clientType, setClientType] = useState('Monotributista');
-  const [serviceNeeded, setServiceNeeded] = useState('Impuestos y asesoramiento tributario');
-  const [clientName, setClientName] = useState('');
-  const [clientPhone, setClientPhone] = useState('');
-  const [clientMessage, setClientMessage] = useState('');
-  const [office, setOffice] = useState('Oficina Centro');
   const [activeOfficeTab, setActiveOfficeTab] = useState<'centro' | 'lujan' | 'las-heras'>('centro');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const handleWhatsAppSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const phoneNum = getOfficeWhatsAppNumber(office);
-    const text = buildWhatsAppMessage({ name: clientName, phone: clientPhone, clientType, service: serviceNeeded, message: clientMessage, office });
-    const url = `https://wa.me/${phoneNum}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
 
 
 
   return (
-    <div className="min-h-screen bg-white text-black font-sans antialiased selection:bg-[#07709b] selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 font-sans antialiased selection:bg-[#07709b] selection:text-white">
       
       <SiteHeader />
 
-      {/* HERO SECTION */}
-      <section id="inicio" className="relative text-white pt-16 pb-32 md:py-52 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl space-y-5">
-            <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#07709b] bg-white/95 px-3.5 py-1.5 rounded-md border border-[#07709b]/40 inline-block shadow">
-              Oficinas en Mendoza
-            </span>
-            
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-white leading-[1.15] drop-shadow-md">
-              Estudio Contable Mendoza
-            </h1>
-            
-            <h2 className="text-base sm:text-lg md:text-xl font-medium tracking-wide uppercase text-gray-200 leading-relaxed drop-shadow">
-              Servicios impositivos, contables y laborales
-            </h2>
-
-            <div className="pt-6 flex flex-col sm:flex-row gap-4">
-              <a 
-                href="#contacto" 
-                className="bg-[#eb212e] hover:bg-red-700 text-white font-bold text-xs tracking-[0.12em] uppercase px-8 py-4 rounded-xl shadow-xl text-center transition-all inline-flex items-center justify-center gap-2"
-              >
-                <MessageSquare className="w-4 h-4 fill-current" /> Consultar con un Contador
-              </a>
-              <a href="#servicios" className="border-2 border-white/90 hover:bg-white/20 text-white font-bold text-xs tracking-[0.12em] uppercase px-8 py-4 rounded-xl text-center transition-all inline-flex items-center justify-center gap-2 shadow-lg backdrop-blur-sm">
-                <Calendar className="w-4 h-4" /> Ver servicios
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PublicHero
+        id="inicio"
+        eyebrow="Oficinas en Mendoza"
+        title="Estudio Contable Mendoza"
+        description="Servicios impositivos, contables y laborales para personas, profesionales y empresas."
+        actionLabel="Consultar Ahora"
+        actionHref="/contacto"
+        secondaryActionLabel="Conocé nuestros servicios"
+        secondaryActionHref="#servicios"
+        imageSrc="/assets/images/estudio-martinez-centro.webp"
+        imageAlt="Sala de reuniones del estudio Martínez Contable"
+      />
 
       {/* SERVICES SECTION */}
       <section id="servicios" className="py-24 bg-white scroll-mt-20">
@@ -101,7 +69,7 @@ export default function App() {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">
               Departamentos Especializados
             </span>
-            <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-black relative pb-6 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-[2px] after:bg-[#07709b]">
+            <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-slate-900 relative pb-6 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-[2px] after:bg-[#07709b]">
               Contabilidad para empresas, responsables inscriptos y monotributistas
             </h3>
           </div>
@@ -110,32 +78,32 @@ export default function App() {
           <div className="flex flex-wrap justify-center gap-2.5 mb-12">
             <button
               onClick={() => setActiveServiceTab('tributary')}
-              className={`px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${activeServiceTab === 'tributary' ? 'bg-[#07709b] text-white shadow-md' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+              className={`px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${activeServiceTab === 'tributary' ? 'bg-[#07709b] text-white shadow-md' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'}`}
             >
               Depto. Tributario
             </button>
             <button
               onClick={() => setActiveServiceTab('accounting')}
-              className={`px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${activeServiceTab === 'accounting' ? 'bg-[#07709b] text-white shadow-md' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+              className={`px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${activeServiceTab === 'accounting' ? 'bg-[#07709b] text-white shadow-md' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'}`}
             >
               Depto. Contable & Exterior
             </button>
             <button
               onClick={() => setActiveServiceTab('previsional')}
-              className={`px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${activeServiceTab === 'previsional' ? 'bg-[#07709b] text-white shadow-md' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+              className={`px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${activeServiceTab === 'previsional' ? 'bg-[#07709b] text-white shadow-md' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'}`}
             >
               Depto. Previsional
             </button>
             <button
               onClick={() => setActiveServiceTab('legal')}
-              className={`px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${activeServiceTab === 'legal' ? 'bg-[#07709b] text-white shadow-md' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+              className={`px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] rounded-xl transition-all ${activeServiceTab === 'legal' ? 'bg-[#07709b] text-white shadow-md' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'}`}
             >
               Depto. Jurídico / Outsourcing
             </button>
           </div>
 
           {/* Service Details Grid */}
-          <div className="bg-gray-50/80 border border-gray-200/90 rounded-2xl p-8 md:p-12 shadow-sm">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 md:p-12 shadow-sm">
             
             {activeServiceTab === 'tributary' && (
               <div className="grid md:grid-cols-2 gap-10 items-center">
@@ -143,20 +111,20 @@ export default function App() {
                   <h4 className="text-xl font-bold tracking-tight text-[#07709b] flex items-center gap-2.5">
                     <FileText className="w-5 h-5" /> Departamento Tributario
                   </h4>
-                  <p className="text-sm font-semibold tracking-wide text-gray-800">Soluciones a problemas contables</p>
-                  <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
+                  <p className="text-sm font-semibold tracking-wide text-slate-800">Soluciones a problemas contables</p>
+                  <ul className="space-y-3 text-sm text-slate-700 leading-relaxed list-disc list-inside">
                     <li>Liquidación de impuestos nacionales según los sistemas y formularios vigentes de ARCA</li>
                     <li>Asesoramiento en materia de regímenes de retención</li>
                     <li>Cálculo de anticipos y planificación tributaria</li>
                     <li>Liquidación de impuestos provinciales ATM <strong>(Formulario 5111)</strong></li>
                   </ul>
                 </div>
-                <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between space-y-6">
+                <div className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
                   <div>
-                    <h5 className="font-bold text-black text-base mb-2 tracking-tight">Asesoramiento tributario</h5>
-                    <p className="text-sm text-gray-600 leading-relaxed">Asesoramiento en materia impositiva nacional y provincial.</p>
+                    <h5 className="font-bold text-slate-900 text-base mb-2 tracking-tight">Asesoramiento tributario</h5>
+                    <p className="text-sm text-slate-600 leading-relaxed">Asesoramiento en materia impositiva nacional y provincial.</p>
                   </div>
-                  <a href="#contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
+                  <a href="/contacto" className="btn-primary w-full rounded-xl px-6 py-3.5 text-xs uppercase tracking-[0.1em]">
                     Consultar por Depto. Tributario
                   </a>
                 </div>
@@ -169,8 +137,8 @@ export default function App() {
                   <h4 className="text-xl font-bold tracking-tight text-[#07709b] flex items-center gap-2.5">
                     <Calculator className="w-5 h-5" /> Departamento Contable
                   </h4>
-                  <p className="text-sm font-semibold tracking-wide text-gray-800">Servicios contables y comerciales</p>
-                  <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
+                  <p className="text-sm font-semibold tracking-wide text-slate-800">Servicios contables y comerciales</p>
+                  <ul className="space-y-3 text-sm text-slate-700 leading-relaxed list-disc list-inside">
                     <li>Teneduría de libros contables</li>
                     <li>Preparación de balance anual de presentación</li>
                     <li>Revisiones de contabilidades</li>
@@ -182,7 +150,7 @@ export default function App() {
                   <h4 className="text-xl font-bold tracking-tight text-[#07709b] flex items-center gap-2.5">
                     <Globe className="w-5 h-5" /> Servicios para el Exterior
                   </h4>
-                  <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
+                  <ul className="space-y-3 text-sm text-slate-700 leading-relaxed list-disc list-inside">
                     <li>Asistencia en la apertura y mantenimiento de cuentas bancarias para establecimientos del exterior</li>
                     <li>Servicio de oficinas virtuales para establecimientos del exterior</li>
                     <li>Domiciliación</li>
@@ -197,7 +165,7 @@ export default function App() {
                   <h4 className="text-xl font-bold tracking-tight text-[#07709b] flex items-center gap-2.5">
                     <Users className="w-5 h-5" /> Departamento Previsional
                   </h4>
-                  <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
+                  <ul className="space-y-3 text-sm text-slate-700 leading-relaxed list-disc list-inside">
                     <li>Liquidación de sueldos y jornales</li>
                     <li>Teneduría de libros</li>
                     <li>Inscripciones en registros previsionales</li>
@@ -205,12 +173,12 @@ export default function App() {
                     <li>Autónomos, directores y socios gerentes</li>
                   </ul>
                 </div>
-                <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between space-y-6">
+                <div className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
                   <div>
-                    <h5 className="font-bold text-black text-base mb-2 tracking-tight">Servicios previsionales</h5>
-                    <p className="text-sm text-gray-600 leading-relaxed">Liquidación de sueldos, cargas sociales y confección de recibos.</p>
+                    <h5 className="font-bold text-slate-900 text-base mb-2 tracking-tight">Servicios previsionales</h5>
+                    <p className="text-sm text-slate-600 leading-relaxed">Liquidación de sueldos, cargas sociales y confección de recibos.</p>
                   </div>
-                  <a href="#contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
+                  <a href="/contacto" className="btn-primary w-full rounded-xl px-6 py-3.5 text-xs uppercase tracking-[0.1em]">
                     Consultar por Depto. Previsional
                   </a>
                 </div>
@@ -223,20 +191,20 @@ export default function App() {
                   <h4 className="text-xl font-bold tracking-tight text-[#07709b] flex items-center gap-2.5">
                     <Scale className="w-5 h-5" /> Departamento Jurídico / Outsourcing
                   </h4>
-                  <p className="text-sm font-semibold tracking-wide text-gray-800">Tercerización de liquidaciones impositivas y previsionales</p>
-                  <ul className="space-y-3 text-sm text-gray-700 leading-relaxed list-disc list-inside">
+                  <p className="text-sm font-semibold tracking-wide text-slate-800">Tercerización de liquidaciones impositivas y previsionales</p>
+                  <ul className="space-y-3 text-sm text-slate-700 leading-relaxed list-disc list-inside">
                     <li>Calendario impositivo y previsional</li>
                     <li>Liquidación de impuestos nacionales, provinciales y municipales</li>
                     <li>Confección de DDJJ de regímenes de retención y percepción nacionales y provinciales: SICORE y aplicativos de las distintas provincias</li>
                     <li>Confección de DDJJ informativas AFIP DGI</li>
                   </ul>
                 </div>
-                <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between space-y-6">
+                <div className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
                   <div>
-                    <h5 className="font-bold text-black text-base mb-2 tracking-tight">Outsourcing impositivo y previsional</h5>
-                    <p className="text-sm text-gray-600 leading-relaxed">Servicio de tercerización de liquidaciones impositivas y previsionales.</p>
+                    <h5 className="font-bold text-slate-900 text-base mb-2 tracking-tight">Outsourcing impositivo y previsional</h5>
+                    <p className="text-sm text-slate-600 leading-relaxed">Servicio de tercerización de liquidaciones impositivas y previsionales.</p>
                   </div>
-                  <a href="#contacto" className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.1em] uppercase px-6 py-3.5 rounded-xl text-center shadow hover:bg-red-700 transition-all">
+                  <a href="/contacto" className="btn-primary w-full rounded-xl px-6 py-3.5 text-xs uppercase tracking-[0.1em]">
                     Consultar por Outsourcing
                   </a>
                 </div>
@@ -276,7 +244,7 @@ export default function App() {
       </section>
 
       {/* FOREIGN COMPANIES HIGHLIGHT SECTION */}
-      <section id="extranjeros" className="py-24 bg-slate-900 text-white relative scroll-mt-20">
+      <section id="extranjeros" className="py-24 bg-[#082b50] text-white relative scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-4">
@@ -289,8 +257,8 @@ export default function App() {
               </p>
               <div className="pt-2">
                 <a 
-                  href="#contacto"
-                  className="bg-[#eb212e] text-white font-bold text-xs tracking-[0.12em] uppercase px-8 py-4 rounded-xl inline-flex items-center gap-2 hover:bg-red-700 transition-all shadow-lg"
+                  href="/contacto"
+                  className="btn-primary rounded-xl px-8 py-4 text-xs uppercase tracking-[0.12em]"
                 >
                   <MessageSquare className="w-4 h-4 fill-current" /> Consultar por Servicios Internacionales
                 </a>
@@ -318,33 +286,33 @@ export default function App() {
       </section>
 
       {/* ABOUT US SECTION WITH TEAM PHOTO */}
-      <section id="estudio" className="py-24 bg-[#ebecf0] scroll-mt-20">
+      <section id="estudio" className="py-24 bg-slate-100 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-100/60 px-3.5 py-1.5 rounded-full border border-blue-200 inline-block">
               Institucional
             </span>
-            <h3 className="text-2xl md:text-3xl font-normal tracking-tight text-black relative pb-6 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-[2px] after:bg-[#07709b]">
+            <h3 className="text-2xl md:text-3xl font-normal tracking-tight text-slate-900 relative pb-6 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-[2px] after:bg-[#07709b]">
               Estudio Martínez Contable
             </h3>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-8 text-gray-800">
-              <div className="bg-white/90 p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+            <div className="lg:col-span-6 space-y-8 text-slate-800">
+              <div className="bg-white/90 p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
                 <h4 className="font-bold text-[#07709b] uppercase text-xs tracking-[0.15em]">Nuestro objetivo</h4>
-                <p className="text-sm leading-relaxed text-gray-700">Hace ya algunos años que la normativa tributaria argentina es por demás compleja y está sujeta a continuos cambios, por ello cada vez adquiere mayor relevancia su cabal conocimiento y aplicación al incidir la carga fiscal directamente en el resultado de los negocios.</p>
+                <p className="text-sm leading-relaxed text-slate-700">Hace ya algunos años que la normativa tributaria argentina es por demás compleja y está sujeta a continuos cambios, por ello cada vez adquiere mayor relevancia su cabal conocimiento y aplicación al incidir la carga fiscal directamente en el resultado de los negocios.</p>
               </div>
 
-              <div className="bg-white/90 p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+              <div className="bg-white/90 p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
                 <h4 className="font-bold text-[#07709b] uppercase text-xs tracking-[0.15em]">Nuestro propósito</h4>
-                <p className="text-sm leading-relaxed text-gray-700">El propósito del estudio es brindar a las empresas un asesoramiento integral en materia impositiva, laboral y contable, a través de un equipo multidisciplinario de profesionales.</p>
+                <p className="text-sm leading-relaxed text-slate-700">El propósito del estudio es brindar a las empresas un asesoramiento integral en materia impositiva, laboral y contable, a través de un equipo multidisciplinario de profesionales.</p>
               </div>
 
-              <div className="bg-white/90 p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+              <div className="bg-white/90 p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
                 <h4 className="font-bold text-[#07709b] uppercase text-xs tracking-[0.15em]">Nuestro enfoque</h4>
-                <p className="text-sm leading-relaxed text-gray-700">Entendemos que cada empresa tiene una problemática y un modelo de negocios que requiere un paquete de servicios a la medida de sus necesidades.</p>
+                <p className="text-sm leading-relaxed text-slate-700">Entendemos que cada empresa tiene una problemática y un modelo de negocios que requiere un paquete de servicios a la medida de sus necesidades.</p>
               </div>
             </div>
 
@@ -373,8 +341,8 @@ export default function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center space-y-3">
             <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100 inline-block">Presencia en Mendoza</span>
-            <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-black">Nuestras oficinas</h3>
-            <p className="text-sm text-gray-600 max-w-2xl mx-auto">Elegí una oficina para consultar sus datos de contacto y ubicación.</p>
+            <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-slate-900">Nuestras oficinas</h3>
+            <p className="text-sm text-slate-600 max-w-2xl mx-auto">Elegí una oficina para consultar sus datos de contacto y ubicación.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Oficinas">
             {[
@@ -411,125 +379,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* CONTACT FORM SECTION */}
-      <section id="contacto" className="py-24 bg-slate-900 text-white scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-800/95 border border-slate-700 p-8 md:p-12 rounded-2xl shadow-2xl space-y-6">
-            <div className="text-center space-y-3">
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-emerald-400 bg-emerald-950/80 px-3.5 py-1.5 rounded-md border border-emerald-800 inline-block">Atención Directa</span>
-              <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight">Formulario de Contacto y Consulta</h3>
-              <p className="text-slate-300 text-sm max-w-lg mx-auto leading-relaxed">Completá tus datos para enviar una consulta al Estudio Martínez Contable.</p>
-            </div>
-
-            <form onSubmit={handleWhatsAppSubmit} className="space-y-5 pt-2">
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Nombre / Empresa</label>
-                  <input 
-                    id="contact-name"
-                    type="text" 
-                    required
-                    minLength={2}
-                    maxLength={100}
-                    autoComplete="name"
-                    placeholder="Ej. Juan Pérez"
-                    value={clientName}
-                    onChange={(e) => setClientName(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500 placeholder:text-slate-600"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="contact-phone" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Teléfono / WhatsApp</label>
-                  <input 
-                    id="contact-phone"
-                    type="tel" 
-                    required
-                    minLength={8}
-                    maxLength={20}
-                    pattern={CONTACT_PHONE_PATTERN}
-                    autoComplete="tel"
-                    placeholder="261..."
-                    value={clientPhone}
-                    onChange={(e) => setClientPhone(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500 placeholder:text-slate-600"
-                  />
-                </div>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="contact-client-type" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Perfil Fiscal</label>
-                  <select
-                    id="contact-client-type"
-                    value={clientType} 
-                    onChange={(e) => setClientType(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500"
-                  >
-                    <option value="Monotributista">Monotributista</option>
-                    <option value="Responsable Inscripto">Responsable Inscripto</option>
-                    <option value="PyME / Sociedad">PyME / Sociedad</option>
-                    <option value="Empresa del Exterior">Empresa del Exterior</option>
-                  </select>
-                </div>
-                <div className="flex flex-col justify-end">
-                  <label htmlFor="contact-office" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Oficina de referencia</label>
-                  <select id="contact-office" value={office} onChange={(e) => setOffice(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500">
-                    <option value="Oficina Centro">Oficina Centro</option>
-                    <option value="Oficina Las Heras">Oficina Las Heras</option>
-                    <option value="Oficina Luján de Cuyo">Oficina Luján de Cuyo</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="space-y-5">
-                <div>
-                  <label htmlFor="contact-service" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Servicio que necesitás</label>
-                  <select id="contact-service" value={serviceNeeded} onChange={(e) => setServiceNeeded(e.target.value)} className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500">
-                    <option value="Impuestos y asesoramiento tributario">Impuestos y asesoramiento tributario</option>
-                    <option value="Contabilidad, balances y auditorías">Contabilidad, balances y auditorías</option>
-                    <option value="Sueldos y cargas sociales">Sueldos y cargas sociales</option>
-                    <option value="Outsourcing impositivo y previsional">Outsourcing impositivo y previsional</option>
-                    <option value="Otro servicio">Otro servicio</option>
-                  </select>
-                </div>
-                <div>
-                <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Detalle de tu Consulta</label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  maxLength={1000}
-                  placeholder="¿Cómo podemos ayudarte con tu contabilidad o impuestos?"
-                  value={clientMessage}
-                  onChange={(e) => setClientMessage(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-white text-sm focus:outline-none focus:border-blue-500 resize-none placeholder:text-slate-600"
-                ></textarea>
-                <p className="text-xs text-slate-400 text-right">{clientMessage.length}/1000 caracteres</p>
-                </div>
-              </div>
-
-              <button 
-                type="submit"
-                className="w-full bg-[#eb212e] hover:bg-red-700 text-white font-bold py-4 rounded-xl text-xs tracking-[0.12em] uppercase transition-all flex items-center justify-center gap-2 shadow-lg"
-              >
-                <Send className="w-4 h-4" /> Enviar Consulta Directa por WhatsApp
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      {/* GOOGLE REVIEWS */}
-      <section id="resenas" className="py-16 bg-[#07709b] text-white scroll-mt-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
-          <h2 className="text-2xl sm:text-3xl font-semibold">Opiniones en Google</h2>
-          <div className="inline-flex flex-col items-center rounded-2xl bg-slate-900/20 border border-white/15 px-10 py-7">
-            <div className="text-3xl font-bold">5,0 <span className="text-amber-300 text-2xl">★★★★★</span></div>
-            <p className="mt-1 text-sm text-white/85">Calificación publicada · 5 reseñas</p>
-            <a href="https://www.google.com/maps/place/Estudio+Contable+Mart%C3%ADnez/@-32.8830232,-68.8588361,17z/data=!3m1!4b1!4m6!3m5!1s0x967e09c8b312e64f:0x88a063a60ef6a053!8m2!3d-32.8830232!4d-68.8588361!16s%2Fg%2F11l2p4kksq?hl=es-419" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#07709b] hover:bg-slate-100">Ver reseñas en Google</a>
-          </div>
-        </div>
-      </section>
-
       <SiteFooter />
 
       {/* VENCIMIENTOS ASIDE DRAWER OVERLAY */}
@@ -553,12 +402,12 @@ export default function App() {
                   </div>
                   <div>
                     <h3 className="font-bold text-base tracking-tight">Calendario impositivo y previsional</h3>
-                    <p className="text-xs text-gray-400">Consulta de vencimientos aplicables</p>
+                    <p className="text-xs text-slate-400">Consulta de vencimientos aplicables</p>
                   </div>
                 </div>
                 <button 
                   onClick={() => setVencimientosDrawerOpen(false)}
-                  className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-gray-800 transition-colors"
+                  className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
                   aria-label="Cerrar panel"
                 >
                   <X className="w-6 h-6" />
@@ -566,12 +415,12 @@ export default function App() {
               </div>
 
               {/* Drawer Content */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50">
+              <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50">
                 <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-900 leading-relaxed">
                   <strong>Información importante:</strong> Las fechas de vencimiento cambian según obligación, período y terminación de CUIT. Consultá los calendarios oficiales de ARCA y ATM Mendoza o contactá al estudio.
                 </div>
 
-                <div className="rounded-xl border border-gray-200 bg-white p-3 sm:p-4">
+                <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
                   <div
                     ref={vencimientosWidgetRef}
                     className="ca-embed min-h-40 w-full"
@@ -583,11 +432,11 @@ export default function App() {
               </div>
 
               {/* Drawer Footer */}
-              <div className="p-6 bg-white border-t border-gray-200 space-y-3">
+              <div className="p-6 bg-white border-t border-slate-200 space-y-3">
                 <a 
-                  href="#contacto"
+                  href="/contacto"
                   onClick={() => setVencimientosDrawerOpen(false)}
-                  className="w-full bg-[#eb212e] hover:bg-red-700 text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider text-center block shadow transition-all"
+                  className="btn-primary w-full rounded-xl py-3.5 text-xs uppercase tracking-wider"
                 >                  Consultar con un Contador
                 </a>
               </div>
@@ -597,21 +446,7 @@ export default function App() {
         </div>
       )}
 
-      {/* FLOATING WHATSAPP BUTTON */}
-      <div className="fixed bottom-6 right-6 z-40">
-        <a 
-          href="https://wa.link/y585i5"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-emerald-600 hover:bg-emerald-500 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-110 group relative"
-          aria-label="Chatear por WhatsApp"
-        >
-          <MessageSquare className="w-7 h-7 fill-current" />
-          <span className="absolute right-full mr-3 bg-black text-white text-xs font-medium px-3 py-1.5 rounded shadow whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-            ¡Chateá con un contador!
-          </span>
-        </a>
-      </div>
+
 
     </div>
   );

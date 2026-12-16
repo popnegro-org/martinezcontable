@@ -32,7 +32,8 @@ test('escribe HTML estático independiente para cada ruta de Vercel', async () =
   try {
     await writeFile(join(distDir, 'index.html'), template);
     const outputs = await generateRouteHtml(distDir);
-    assert.equal(outputs.length, 4);
+    assert.equal(outputs.length, 5);
+    assert.ok(routeMetadata.some((metadata) => metadata.route === 'contacto'));
     for (const metadata of routeMetadata) {
       const html = await readFile(join(distDir, metadata.route, 'index.html'), 'utf8');
       assert.ok(html.includes(`<title>${metadata.title}</title>`));

@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 const SITE_URL = 'https://martinezcontable.vercel.app';
 
 export const routeMetadata = [
+  { route: 'contacto', title: 'Contacto | Estudio Martínez Contable en Mendoza', description: 'Contactá al Estudio Martínez Contable. Elegí una oficina en Mendoza, Luján de Cuyo o Las Heras y enviá tu consulta por WhatsApp.' },
   { route: 'novedades-contables', title: 'Novedades contables | Estudio Martínez Contable', description: 'Publicaciones y novedades impositivas, contables y previsionales del Estudio Martínez Contable en Mendoza.' },
   { route: 'contadores-lujan', title: 'Contadores en Luján de Cuyo | Martínez Contable', description: 'Asesoramiento contable, impositivo y previsional para personas y empresas de Luján de Cuyo. Contactá al Estudio Martínez Contable.' },
   { route: 'estudio-contable-mendoza', title: 'Estudio Contable en Mendoza | Martínez Contable', description: 'Estudio contable en Mendoza para empresas, responsables inscriptos y monotributistas. Servicios tributarios, contables y laborales.' },

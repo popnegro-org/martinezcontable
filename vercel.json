@@ -8,6 +8,30 @@
     {
       "source": "/novedades-contables/",
       "destination": "/"
+    },
+    {
+      "source": "/contadores-lujan",
+      "destination": "/"
+    },
+    {
+      "source": "/contadores-lujan/",
+      "destination": "/"
+    },
+    {
+      "source": "/estudio-contable-mendoza",
+      "destination": "/"
+    },
+    {
+      "source": "/estudio-contable-mendoza/",
+      "destination": "/"
+    },
+    {
+      "source": "/servicios-contables-lasheras",
+      "destination": "/"
+    },
+    {
+      "source": "/servicios-contables-lasheras/",
+      "destination": "/"
     }
   ]
 }

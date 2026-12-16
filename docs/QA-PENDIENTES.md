@@ -72,3 +72,34 @@ No se consideran verificados los datos institucionales por el solo hecho de esta
 - [x] Carga asíncrona del script oficial `https://platform.x.com/widgets.js`.
 - [x] Se agregó acceso directo para seguir la cuenta y enlaces de navegación desktop/móvil.
 - [ ] Confirmar en Preview que la cuenta tiene publicaciones públicas y que X renderiza la timeline en desktop/móvil. Si el perfil no tiene publicaciones públicas o X bloquea scripts/consentimiento, se mostrará el enlace directo como alternativa.
+
+
+## Auditoría de consistencia global y rutas (16/12/2026)
+
+- [x] Auditoría de producción: el home y /novedades-contables cargaban, pero las tres landings locales devolvían 404 en solicitudes directas.
+- [x] Identificado que vercel.json solo reescribía /novedades-contables; se agregan rewrites para las tres páginas locales y variantes con slash final.
+- [x] Identificados tres sistemas distintos de navbar/footer entre Home, Novedades y landings locales. Se centralizan en src/components/SiteHeader.tsx y src/components/SiteFooter.tsx.
+- [x] Se unifica el navbar responsive con el logo institucional, los cuatro enlaces y CTA Consultar Ahora.
+- [x] Se unifica el footer institucional de tres columnas en todas las páginas.
+- [x] Se corrige canonical/og:url de la portada y se agrega metadata específica para Novedades.
+- [x] Se actualizan robots.txt y sitemap.xml para el dominio Vercel y las cinco rutas existentes.
+- [ ] QA post-deploy de las cinco rutas, viewport móvil y escritorio.
+- [ ] Validación visual autenticada de widgets externos de X y vencimientos.
+- [ ] Confirmación directa de Google Reviews (rating y cantidad).
+- [ ] Confirmación institucional pendiente de servicios fiscales y credenciales.
+
+### Evidencia de QA local de la candidata
+
+- [x] Clon limpio desde GitHub en commit dcd0d3c0b73f9d59b7086835d9e04d5bced77896; working tree inicial limpio.
+- [x] npm ci --no-audit --no-fund.
+- [x] npm run lint (alias de typecheck).
+- [x] npm run typecheck.
+- [x] npm test: 4/4 tests aprobados.
+- [x] npm run build: Vite completó sin errores.
+- [x] Playwright en preview local: las cinco rutas responden HTTP 200 y renderizan su H1.
+- [x] Playwright: navbar con logo compartido y footer global presentes en todas las rutas.
+- [x] Playwright: canonical correcto por ruta; sin errores JavaScript de página.
+- [x] Responsive probado a 320, 375, 768, 1024 y 1440 px en landing local; sin overflow horizontal.
+- [x] Menú móvil abre correctamente a 375 px.
+- [ ] Confirmar en Preview de Vercel que los rewrites funcionan en solicitudes directas (Vite preview no ejecuta la configuración de Vercel).
+- [ ] QA visual en deployment de Vercel y validación de los embeds externos.

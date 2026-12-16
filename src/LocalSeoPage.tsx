@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import SiteHeader from './components/SiteHeader';
+import SiteFooter from './components/SiteFooter';
 
 type PageKey = 'lujan' | 'mendoza' | 'las-heras';
 const pageContent: Record<PageKey, {title:string; description:string; eyebrow:string; intro:string; area:string; details:string[]; location:string}> = {
@@ -31,25 +33,6 @@ const pageContent: Record<PageKey, {title:string; description:string; eyebrow:st
   }
 };
 
-function SiteHeader() {
-  return <header className="border-b border-slate-200 bg-white">
-    <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
-      <a href="/" aria-label="Martínez Contable, inicio"><img src="/assets/images/brand.webp" alt="Martínez Contable" className="h-12 w-auto max-w-[190px] object-contain" /></a>
-      <nav aria-label="Navegación principal" className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 text-[11px] font-semibold text-slate-700 sm:gap-x-5 sm:text-sm">
-        <a href="/#servicios">Servicios</a><a href="/#estudio">Estudio</a><a href="/#sucursales">Oficinas</a><a href="/#preguntas-frecuentes">FAQs</a>
-        <a href="/#contacto" className="rounded-lg bg-[#07709b] px-4 py-3 text-white">Consultar Ahora</a>
-      </nav>
-    </div>
-  </header>;
-}
-function SiteFooter() {
-  return <footer className="bg-slate-950 py-12 text-white"><div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-3">
-    <div><img src="https://www.martinezcontable.com.ar/images/consejo-profesional-ciencias-economicas.webp" alt="Consejo Profesional de Ciencias Económicas" className="mb-4 h-14 w-auto max-w-[210px] rounded bg-white p-2 object-contain" /><p className="max-w-xs text-sm leading-6 text-slate-300">Estudio Martínez Contable · Mendoza.</p></div>
-    <div><h2 className="mb-3 text-sm font-bold uppercase">Navegación</h2><ul className="space-y-2 text-sm text-slate-300"><li><a href="/#servicios">Servicios</a></li><li><a href="/#estudio">Estudio</a></li><li><a href="/#sucursales">Oficinas</a></li><li><a href="/#preguntas-frecuentes">FAQs</a></li></ul></div>
-    <div><h2 className="mb-3 text-sm font-bold uppercase">Atención por zona</h2><ul className="space-y-2 text-sm text-slate-300"><li><a href="/estudio-contable-mendoza">Estudio contable en Mendoza</a></li><li><a href="/contadores-lujan">Contadores en Luján</a></li><li><a href="/servicios-contables-lasheras">Servicios contables en Las Heras</a></li><li><a href="/#contacto" className="font-bold text-white">Consultar Ahora</a></li></ul></div>
-    <p className="border-t border-white/10 pt-5 text-center text-xs text-slate-400 md:col-span-3">© {new Date().getFullYear()} Estudio Martínez Contable. Todos los derechos reservados.</p>
-  </div></footer>;
-}
 export default function LocalSeoPage({page}: {page: PageKey}) {
   const data = pageContent[page];
   useEffect(() => {
@@ -58,6 +41,8 @@ export default function LocalSeoPage({page}: {page: PageKey}) {
     if (description) description.content = data.description;
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonical) canonical.href = 'https://martinezcontable.vercel.app' + window.location.pathname;
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = 'https://martinezcontable.vercel.app' + window.location.pathname;
     const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
     if (ogTitle) ogTitle.content = data.title + ' | Martínez Contable';
     const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');

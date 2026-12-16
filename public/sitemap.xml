@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.martinezcontable.com.ar/</loc>
-  </url>
+  <url><loc>https://martinezcontable.vercel.app/</loc></url>
+  <url><loc>https://martinezcontable.vercel.app/novedades-contables</loc></url>
+  <url><loc>https://martinezcontable.vercel.app/estudio-contable-mendoza</loc></url>
+  <url><loc>https://martinezcontable.vercel.app/contadores-lujan</loc></url>
+  <url><loc>https://martinezcontable.vercel.app/servicios-contables-lasheras</loc></url>
 </urlset>

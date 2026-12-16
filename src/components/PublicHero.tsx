@@ -87,3 +87,4 @@ export default function PublicHero({
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border-[36px] border-white/[.035]" />
     </section>
   );
+}

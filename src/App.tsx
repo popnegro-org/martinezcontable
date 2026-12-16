@@ -84,6 +84,10 @@ export default function App() {
         description="Servicios impositivos, contables y laborales para personas, profesionales y empresas."
         actionLabel="Consultar Ahora"
         actionHref="#contacto"
+        secondaryActionLabel="Conocé nuestros servicios"
+        secondaryActionHref="#servicios"
+        imageSrc="/assets/images/estudio-martinez-centro.webp"
+        imageAlt="Sala de reuniones del estudio Martínez Contable en Mendoza"
       />
 
       {/* SERVICES SECTION */}

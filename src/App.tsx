@@ -8,6 +8,7 @@ import {
   Users,
   CheckCircle2,
   Globe,
+  MessageSquare,
   X,
   FileText,
   Calendar,

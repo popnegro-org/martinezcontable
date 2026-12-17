@@ -68,7 +68,7 @@ test('el sistema visual comparte tokens, alturas de hero y marca en el footer', 
   assert.ok(!footer.includes('consejo-profesional-ciencias-economicas.webp'), 'El sello del Consejo no debe reemplazar la marca del estudio');
   assert.ok(css.includes('--radius-card: 1rem') && css.includes('--shadow-card:'), 'Deben existir tokens compartidos de superficies');
   assert.ok(css.includes('.surface-card {') && css.includes('.section-eyebrow {'), 'Deben existir primitivas visuales compartidas');
-  assert.ok(header.includes('focus-visible:ring-[var(--brand-blue)]'), 'La navegación debe usar el token de foco');
+  assert.ok(header.includes('focus-visible:ring-[color:var(--brand-blue)]'), 'La navegación debe usar el token de foco');
 });
 
 test('los botones de los heroes interiores comparten el radio del sistema visual', () => {

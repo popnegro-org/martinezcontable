@@ -8,7 +8,7 @@
     "build": "npm run typecheck && npm test && vite build && node scripts/generate-route-html.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "npm run typecheck",
+    "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
@@ -24,12 +24,18 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.0.0",
     "@playwright/test": "^1.66.0",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^16.0.0",
     "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
+    "typescript-eslint": "^8.0.0",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2"
   }

@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, fix/p0-contact-form-quality-gates]
+    branches: [main, fix/p0-contact-form-quality-gates, chore/add-eslint-quality-gate]
 
 concurrency:
   group: quality-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}

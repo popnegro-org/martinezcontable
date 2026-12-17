@@ -17,10 +17,10 @@ export default function SiteHeader() {
           <img src="/assets/images/brand.webp" alt="Martínez Contable" className="h-12 w-auto max-w-[190px] object-contain" />
         </a>
         <nav aria-label="Navegación principal" className="hidden items-center gap-7 lg:flex">
-          {links.map(([label, href]) => <a key={label} href={href} className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#07709b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-blue)] focus-visible:ring-offset-4">{label}</a>)}
+          {links.map(([label, href]) => <a key={label} href={href} className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#07709b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-blue)] focus-visible:ring-offset-4">{label}</a>)}
           <a href="/contacto" className="btn-primary min-h-11 rounded-lg px-5 py-2.5">Consultar Ahora</a>
         </nav>
-        <button type="button" onClick={() => setMobileMenuOpen((open) => !open)} className="rounded-lg p-2 text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-blue)] lg:hidden" aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={mobileMenuOpen} aria-controls="mobile-primary-navigation">
+        <button type="button" onClick={() => setMobileMenuOpen((open) => !open)} className="rounded-lg p-2 text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-blue)] lg:hidden" aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={mobileMenuOpen} aria-controls="mobile-primary-navigation">
           {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>

@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-const publicRoutes = ['/', '/contacto', '/novedades-contables'];
+const publicRoutes = [
+  '/',
+  '/contacto',
+  '/novedades-contables',
+  '/estudio-contable-mendoza',
+  '/contadores-lujan',
+  '/servicios-contables-lasheras',
+];
 
 test.describe('public route smoke checks', () => {
   for (const route of publicRoutes) {
@@ -31,7 +38,6 @@ test('home page has no horizontal overflow at supported responsive widths', asyn
     expect(dimensions.body, `body overflow at ${width}px: ${JSON.stringify(dimensions)}`).toBeLessThanOrEqual(dimensions.viewport);
   }
 });
-
 
 test('desktop navbar and footer anchors navigate to visible Home sections', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -68,4 +74,23 @@ test('mobile navbar opens, follows anchor links and closes after selection', asy
   await expect(offices).toBeVisible();
   await expect.poll(async () => (await offices.boundingBox())?.y ?? Number.NEGATIVE_INFINITY).toBeGreaterThanOrEqual(78);
   await expect.poll(async () => (await offices.boundingBox())?.y ?? Number.POSITIVE_INFINITY).toBeLessThanOrEqual(88);
+});
+
+test('regional footer links navigate to local landing pages on the same origin', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+
+  const footer = page.getByRole('contentinfo');
+  const expectedRoutes = [
+    '/estudio-contable-mendoza',
+    '/contadores-lujan',
+    '/servicios-contables-lasheras',
+    '/contacto',
+  ];
+
+  for (const route of expectedRoutes) {
+    const link = footer.locator(`a[href="${route}"]`);
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute('href', route);
+  }
 });

@@ -323,9 +323,25 @@ export default function App() {
               </div>
             </article>
           </div>
-          <div className="mx-auto mt-10 max-w-4xl rounded-2xl border border-slate-200 bg-white px-6 py-7 text-center shadow-sm sm:px-10">
-            <h4 className="text-lg font-semibold text-[var(--brand-navy)]">Asesoramiento integral</h4>
-            <p className="mx-auto mt-2 max-w-3xl text-sm leading-7 text-slate-600">Cada empresa tiene una realidad propia. Trabajamos para ofrecer un acompañamiento acorde a su actividad y a sus necesidades contables, impositivas y laborales.</p>
+          <div className="mt-10 grid gap-5 md:grid-cols-3 md:gap-6">
+            <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+              <h4 className="text-xl font-semibold tracking-tight text-[var(--brand-navy)]">Nuestro objetivo</h4>
+              <p className="mt-4 text-sm leading-7 text-slate-600">
+                Hace ya algunos años que la normativa tributaria argentina es por demás compleja y está sujeta a continuos cambios, por ello cada vez adquiere mayor relevancia su cabal conocimiento y aplicación al incidir la carga fiscal directamente en el resultado de los negocios.
+              </p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+              <h4 className="text-xl font-semibold tracking-tight text-[var(--brand-navy)]">Nuestro propósito</h4>
+              <p className="mt-4 text-sm leading-7 text-slate-600">
+                El propósito del estudio es brindar a las empresas un asesoramiento integral en materia impositiva, laboral y contable, a través de un equipo multidisciplinario de profesionales.
+              </p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+              <h4 className="text-xl font-semibold tracking-tight text-[var(--brand-navy)]">Nuestro enfoque</h4>
+              <p className="mt-4 text-sm leading-7 text-slate-600">
+                Entendemos que cada empresa tiene una problemática y un modelo de negocios que requiere un paquete de servicios a la medida de sus necesidades.
+              </p>
+            </article>
           </div>
         </div>
       </section>

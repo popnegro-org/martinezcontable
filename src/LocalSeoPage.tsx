@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 import PublicHero from './components/PublicHero';
@@ -36,23 +35,6 @@ const pageContent: Record<PageKey, {title:string; description:string; eyebrow:st
 
 export default function LocalSeoPage({page}: {page: PageKey}) {
   const data = pageContent[page];
-  useEffect(() => {
-    document.title = data.title + ' | Martínez Contable';
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (description) description.content = data.description;
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) canonical.href = 'https://martinezcontable.vercel.app' + window.location.pathname;
-    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-    if (ogUrl) ogUrl.content = 'https://martinezcontable.vercel.app' + window.location.pathname;
-    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = data.title + ' | Martínez Contable';
-    const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
-    if (ogDescription) ogDescription.content = data.description;
-    const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.content = data.title + ' | Martínez Contable';
-    const twitterDescription = document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]');
-    if (twitterDescription) twitterDescription.content = data.description;
-  }, [data]);
   return <div className="min-h-screen bg-white font-sans text-slate-900 antialiased">
     <SiteHeader />
     <main>

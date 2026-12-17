@@ -30,22 +30,20 @@ export default function SiteFooter() {
           <div>
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Navegación</h2>
             <ul className="space-y-3 text-sm text-slate-300">
-              <li><a href="/#inicio" className="hover:text-white">Inicio</a></li>
               <li><a href="/#servicios" className="hover:text-white">Servicios</a></li>
               <li><a href="/#estudio" className="hover:text-white">Estudio</a></li>
               <li><a href="/#sucursales" className="hover:text-white">Oficinas</a></li>
               <li><a href="/#preguntas-frecuentes" className="hover:text-white">FAQs</a></li>
-              <li><a href="/novedades-contables" className="hover:text-white">Novedades</a></li>
-              <li><a href="/contacto" className="hover:text-white">Contacto</a></li>
+              <li><a href="/novedades-contables" className="hover:text-white">Novedades contables</a></li>
             </ul>
           </div>
           <div>
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Atención por zona</h2>
             <ul className="space-y-3 text-sm text-slate-300">
-              <li><a href="/estudio-contable-mendoza" className="hover:text-white">Estudio contable en Mendoza</a></li>
-              <li><a href="/contadores-lujan" className="hover:text-white">Contadores en Luján de Cuyo</a></li>
-              <li><a href="/servicios-contables-lasheras" className="hover:text-white">Servicios contables en Las Heras</a></li>
-              <li><a href="/contacto" className="font-semibold text-white hover:text-sky-300">Contacto</a></li>
+              <li><a href="https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/estudio-contable-mendoza" className="hover:text-white">Estudio contable en Mendoza</a></li>
+              <li><a href="https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/contadores-lujan" className="hover:text-white">Contadores en Luján de Cuyo</a></li>
+              <li><a href="https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/servicios-contables-lasheras" className="hover:text-white">Servicios contables en Las Heras</a></li>
+              <li><a href="https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/contacto" className="font-semibold text-white hover:text-sky-300">¿Necesitas un contador?</a></li>
             </ul>
           </div>
           <div>

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Clock3, MapPin, MessageSquare, Send } from 'lucide-react';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
@@ -18,24 +18,6 @@ export default function Contacto() {
   const [clientPhone, setClientPhone] = useState('');
   const [clientMessage, setClientMessage] = useState('');
   const [office, setOffice] = useState('Oficina Centro');
-
-  useEffect(() => {
-    const title = 'Contacto | Estudio Martínez Contable en Mendoza';
-    const description = 'Contactá al Estudio Martínez Contable. Elegí una oficina en Mendoza, Luján de Cuyo o Las Heras y enviá tu consulta por WhatsApp.';
-    document.title = title;
-    const setMeta = (selector: string, value: string) => {
-      const element = document.querySelector<HTMLMetaElement>(selector);
-      if (element) element.content = value;
-    };
-    setMeta('meta[name="description"]', description);
-    setMeta('meta[property="og:title"]', title);
-    setMeta('meta[property="og:description"]', description);
-    setMeta('meta[property="og:url"]', 'https://martinezcontable.vercel.app/contacto');
-    setMeta('meta[name="twitter:title"]', title);
-    setMeta('meta[name="twitter:description"]', description);
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) canonical.href = 'https://martinezcontable.vercel.app/contacto';
-  }, []);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

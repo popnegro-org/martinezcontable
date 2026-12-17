@@ -59,24 +59,6 @@ export default function NovedadesContables() {
   const vencimientosRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const title = 'Novedades contables | Estudio Martínez Contable';
-    const description = 'Publicaciones y novedades impositivas, contables y previsionales del Estudio Martínez Contable en Mendoza.';
-    document.title = title;
-    const setMeta = (selector: string, value: string) => {
-      const element = document.querySelector<HTMLMetaElement>(selector);
-      if (element) element.content = value;
-    };
-    setMeta('meta[name="description"]', description);
-    setMeta('meta[property="og:title"]', title);
-    setMeta('meta[property="og:description"]', description);
-    setMeta('meta[property="og:url"]', 'https://martinezcontable.vercel.app/novedades-contables');
-    setMeta('meta[name="twitter:title"]', title);
-    setMeta('meta[name="twitter:description"]', description);
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) canonical.href = 'https://martinezcontable.vercel.app/novedades-contables';
-  }, []);
-
-  useEffect(() => {
     const container = publicacionesRef.current;
     if (!container) return;
 

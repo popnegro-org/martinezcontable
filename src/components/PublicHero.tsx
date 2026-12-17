@@ -41,14 +41,14 @@ export default function PublicHero({
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={actionHref}
-                className="btn-primary min-h-14 rounded-full px-7"
+                className="btn-primary min-h-14 px-7"
               >
                 {actionLabel}
               </a>
               {secondaryActionLabel && secondaryActionHref && (
                 <a
                   href={secondaryActionHref}
-                  className="btn-secondary min-h-14 rounded-full border-white/60 bg-transparent px-7 text-white hover:bg-white/10"
+                  className="btn-secondary min-h-14 border-white/60 bg-transparent px-7 text-white hover:bg-white/10"
                 >
                   {secondaryActionLabel} <span aria-hidden="true" className="ml-2">→</span>
                 </a>
@@ -81,7 +81,7 @@ export default function PublicHero({
           </p>
           <h1 className="max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">{title}</h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">{description}</p>
-          <a href={actionHref} className="btn-primary mt-8 min-h-14 rounded-full px-7">{actionLabel}</a>
+          <a href={actionHref} className="btn-primary mt-8 min-h-14 px-7">{actionLabel}</a>
         </div>
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border-[36px] border-white/[.035]" />

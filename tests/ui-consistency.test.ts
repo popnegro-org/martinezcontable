@@ -109,7 +109,7 @@ test('el navbar presenta los seis enlaces solicitados y destaca Contacto', () =>
   assert.ok(header.includes("label === 'Contacto' ? 'block rounded-lg bg-[#00ad78]"), 'Contacto debe destacarse en móvil');
   assert.ok(header.includes('bg-white shadow-sm'), 'El header debe usar fondo blanco sólido');
   assert.ok(!header.includes('bg-white/95'), 'El header no debe usar transparencia');
-  assert.ok(header.includes('h-10 w-auto max-w-[160px] object-contain'), 'El logo debe conservar proporción y limitar su tamaño');
+  assert.ok(header.includes('h-11 w-auto max-w-[176px] object-contain sm:h-12 sm:max-w-[192px]'), 'El logo debe conservar proporción y limitar su tamaño');
 });
 
 test('los enlaces ancla del navbar y footer apuntan a secciones existentes en Home', () => {
@@ -141,4 +141,16 @@ test('el footer usa rutas internas canónicas para páginas locales', () => {
   assert.ok(!footer.includes('vercel.app'), 'Los enlaces internos no deben depender de un deployment de Preview');
   assert.ok(footer.includes('Novedades contables'));
   assert.ok(footer.includes('¿Necesitas un contador?'));
+});
+
+test('la sección de estudio presenta objetivo, propósito y enfoque en tres cards', () => {
+  const app = read('src/App.tsx');
+  for (const heading of ['Nuestro objetivo', 'Nuestro propósito', 'Nuestro enfoque']) {
+    assert.ok(app.includes(heading), 'Falta la card ' + heading);
+  }
+  assert.ok(!app.includes('Asesoramiento integral</h4>'), 'Debe eliminarse la card anterior de asesoramiento integral');
+  assert.ok(app.includes('mt-10 grid gap-5 md:grid-cols-3 md:gap-6'), 'Las tres cards deben organizarse en tres columnas desde md');
+  assert.ok(app.includes('la normativa tributaria argentina es por demás compleja'), 'Debe conservarse el contenido del objetivo');
+  assert.ok(app.includes('equipo multidisciplinario de profesionales'), 'Debe conservarse el contenido del propósito');
+  assert.ok(app.includes('paquete de servicios a la medida de sus necesidades'), 'Debe conservarse el contenido del enfoque');
 });

@@ -39,7 +39,7 @@ test('desktop navbar and footer anchors navigate to visible Home sections', asyn
 
   const header = page.getByRole('banner');
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Servicios' }).click();
-  await expect(page).toHaveURL(/\\/#servicios$/);
+  await expect(page).toHaveURL(/#servicios$/);
   const services = page.locator('#servicios');
   await expect(services).toBeVisible();
   const headerBox = await header.boundingBox();
@@ -47,7 +47,7 @@ test('desktop navbar and footer anchors navigate to visible Home sections', asyn
   expect(servicesBox?.y).toBeGreaterThanOrEqual((headerBox?.height ?? 80) - 2);
 
   await page.getByRole('contentinfo').getByRole('link', { name: 'FAQs' }).click();
-  await expect(page).toHaveURL(/\\/#preguntas-frecuentes$/);
+  await expect(page).toHaveURL(/#preguntas-frecuentes$/);
   const faq = page.locator('#preguntas-frecuentes');
   await expect(faq).toBeVisible();
   const faqBox = await faq.boundingBox();
@@ -62,7 +62,7 @@ test('mobile navbar opens, follows anchor links and closes after selection', asy
   const mobileNav = page.getByRole('navigation', { name: 'Navegación móvil' });
   await expect(mobileNav).toBeVisible();
   await mobileNav.getByRole('link', { name: 'Oficinas' }).click();
-  await expect(page).toHaveURL(/\\/#sucursales$/);
+  await expect(page).toHaveURL(/#sucursales$/);
   await expect(page.getByRole('navigation', { name: 'Navegación móvil' })).toHaveCount(0);
   await expect(page.locator('#sucursales')).toBeVisible();
 });

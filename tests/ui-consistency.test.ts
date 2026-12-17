@@ -70,3 +70,11 @@ test('el sistema visual comparte tokens, alturas de hero y marca en el footer', 
   assert.ok(css.includes('.surface-card {') && css.includes('.section-eyebrow {'), 'Deben existir primitivas visuales compartidas');
   assert.ok(header.includes('focus-visible:ring-[var(--brand-blue)]'), 'La navegación debe usar el token de foco');
 });
+
+test('los botones de los heroes interiores comparten el radio del sistema visual', () => {
+  const hero = read('src/components/PublicHero.tsx');
+  const css = read('src/index.css');
+  assert.ok(!hero.includes('btn-primary min-h-14 rounded-full'), 'El CTA principal no debe forzar forma ovalada');
+  assert.ok(!hero.includes('btn-secondary min-h-14 rounded-full'), 'El CTA secundario no debe forzar forma ovalada');
+  assert.ok(css.includes('border-radius: var(--radius-control)'), 'Los botones deben heredar el radio de control compartido');
+});

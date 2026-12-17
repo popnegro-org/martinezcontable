@@ -33,7 +33,7 @@ test('genera metadata, canonical y JSON-LD únicos para cada ruta pública', () 
     assert.ok(html.includes('name="twitter:title" content="' + metadata.title + '"'));
     const jsonLd = html.match(/<script id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(jsonLd);
-    const graph = JSON.parse(jsonLd[1]);
+    const graph: { '@context': string; '@graph': Array<{ '@type'?: string; url?: string; name?: string }> } = JSON.parse(jsonLd[1]);
     assert.equal(graph['@context'], 'https://schema.org');
     assert.ok(graph['@graph'].some((item) => item['@type'] === 'AccountingService'));
     const page = graph['@graph'].find((item) => item['@type'] === 'WebPage');

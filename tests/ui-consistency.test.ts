@@ -78,3 +78,19 @@ test('los botones de los heroes interiores comparten el radio del sistema visual
   assert.ok(!hero.includes('btn-secondary min-h-14 rounded-full'), 'El CTA secundario no debe forzar forma ovalada');
   assert.ok(css.includes('border-radius: var(--radius-control)'), 'Los botones deben heredar el radio de control compartido');
 });
+
+test('el diseño responsive evita desbordes en el drawer y los datos de oficinas', () => {
+  const app = read('src/App.tsx');
+  assert.ok(app.includes('w-[calc(100vw-2.5rem)]'), 'El drawer debe reservar el espacio del backdrop en móviles estrechos');
+  assert.ok(app.includes('flex min-w-0 flex-wrap gap-x-3 gap-y-1'), 'Los datos de oficinas deben poder envolver sin desbordar');
+  assert.ok(app.includes('[overflow-wrap:anywhere]'), 'Las direcciones largas deben poder partirse en pantallas angostas');
+});
+
+test('los componentes públicos usan layouts fluidos en móvil y columnas progresivas', () => {
+  const contact = read('src/Contacto.tsx');
+  const news = read('src/NovedadesContables.tsx');
+  const local = read('src/LocalSeoPage.tsx');
+  assert.ok(contact.includes('grid gap-10 px-4 sm:px-6 lg:px-8 lg:grid-cols-'), 'Contacto debe pasar de una columna a dos en escritorio');
+  assert.ok(news.includes('min-w-0') && news.includes('lg:grid-cols-'), 'Novedades debe permitir que el contenido se contraiga antes de dos columnas');
+  assert.ok(local.includes('md:grid-cols-'), 'Las páginas locales deben apilar contenido antes del breakpoint md');
+});

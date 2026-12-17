@@ -367,9 +367,9 @@ export default function App() {
                   <h4 className="mt-2 text-xl font-bold text-slate-900">{item.name}</h4>
                 </div>
                 <div className="space-y-4 text-sm text-slate-700">
-                  <p className="flex gap-3"><span className="font-semibold text-[#07709b]">Dirección</span><span>{item.address}</span></p>
-                  <p className="flex gap-3"><span className="font-semibold text-[#07709b]">Teléfono</span><a className="hover:underline" href={`tel:${item.tel}`}>{item.phone}</a></p>
-                  <p className="flex gap-3"><span className="font-semibold text-[#07709b]">Horario</span><span>{item.hours}</span></p>
+                  <p className="flex min-w-0 flex-wrap gap-x-3 gap-y-1"><span className="shrink-0 font-semibold text-[#07709b]">Dirección</span><span className="min-w-0 [overflow-wrap:anywhere]">{item.address}</span></p>
+                  <p className="flex min-w-0 flex-wrap gap-x-3 gap-y-1"><span className="shrink-0 font-semibold text-[#07709b]">Teléfono</span><a className="min-w-0 [overflow-wrap:anywhere] hover:underline" href={`tel:${item.tel}`}>{item.phone}</a></p>
+                  <p className="flex min-w-0 flex-wrap gap-x-3 gap-y-1"><span className="shrink-0 font-semibold text-[#07709b]">Horario</span><span className="min-w-0">{item.hours}</span></p>
                 </div>
                 <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}`} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg bg-[#07709b] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#05587c]">Cómo llegar</a>
               </div>
@@ -391,8 +391,8 @@ export default function App() {
           ></div>
 
           {/* Aside Panel */}
-          <aside className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-            <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col">
+          <aside className="absolute inset-y-0 right-0 flex max-w-full pl-10">
+            <div className="flex w-[calc(100vw-2.5rem)] max-w-md flex-col bg-white shadow-2xl sm:w-screen">
               
               {/* Drawer Header */}
               <div className="bg-[#26272c] text-white p-6 flex items-center justify-between border-b border-gray-800">

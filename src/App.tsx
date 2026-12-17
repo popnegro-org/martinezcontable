@@ -285,54 +285,48 @@ export default function App() {
         </div>
       </section>
 
-      {/* ABOUT US SECTION WITH TEAM PHOTO */}
-      <section id="estudio" className="py-24 bg-slate-100 scroll-mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#07709b] bg-blue-100/60 px-3.5 py-1.5 rounded-full border border-blue-200 inline-block">
-              Institucional
-            </span>
-            <h3 className="text-2xl md:text-3xl font-normal tracking-tight text-slate-900 relative pb-6 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-[60px] after:h-[2px] after:bg-[#07709b]">
-              Estudio Martínez Contable
+      {/* PROFESSIONALS */}
+      <section id="estudio" className="scroll-mt-20 bg-slate-100 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+            <span className="section-eyebrow">El estudio</span>
+            <h3 className="mt-5 text-3xl font-semibold tracking-tight text-[var(--brand-navy)] sm:text-4xl">
+              Profesionales que acompañan el crecimiento de tu empresa
             </h3>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">
+              Un equipo con mirada estratégica y compromiso profesional para brindar asesoramiento contable, impositivo y laboral.
+            </p>
           </div>
-
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-8 text-slate-800">
-              <div className="bg-white/90 p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-                <h4 className="font-bold text-[#07709b] uppercase text-xs tracking-[0.15em]">Nuestro objetivo</h4>
-                <p className="text-sm leading-relaxed text-slate-700">Hace ya algunos años que la normativa tributaria argentina es por demás compleja y está sujeta a continuos cambios, por ello cada vez adquiere mayor relevancia su cabal conocimiento y aplicación al incidir la carga fiscal directamente en el resultado de los negocios.</p>
-              </div>
-
-              <div className="bg-white/90 p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-                <h4 className="font-bold text-[#07709b] uppercase text-xs tracking-[0.15em]">Nuestro propósito</h4>
-                <p className="text-sm leading-relaxed text-slate-700">El propósito del estudio es brindar a las empresas un asesoramiento integral en materia impositiva, laboral y contable, a través de un equipo multidisciplinario de profesionales.</p>
-              </div>
-
-              <div className="bg-white/90 p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-                <h4 className="font-bold text-[#07709b] uppercase text-xs tracking-[0.15em]">Nuestro enfoque</h4>
-                <p className="text-sm leading-relaxed text-slate-700">Entendemos que cada empresa tiene una problemática y un modelo de negocios que requiere un paquete de servicios a la medida de sus necesidades.</p>
-              </div>
-            </div>
-
-            {/* Right Column: Professional Team Photo */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-                <img 
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200" 
-                  alt="Imagen ilustrativa de un entorno de trabajo profesional" 
-                  className="w-full h-[460px] object-cover hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 text-white">
-                  <span className="text-xs uppercase tracking-[0.2em] font-bold text-blue-400 mb-1">Enfoque multidisciplinario</span>
-                  <h4 className="text-xl font-bold tracking-tight mb-2">Asesoramiento integral</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">Asesoramiento en materia impositiva, laboral y contable.</p>
+          <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+            <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg">
+              <div className="grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr]">
+                <div className="aspect-[4/5] overflow-hidden bg-slate-200 sm:aspect-auto md:aspect-[4/3] lg:aspect-[4/5]">
+                  <img src="/assets/images/marcelo-martinez.webp" alt="Marcelo Martínez, profesional del Estudio Martínez Contable" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />
+                </div>
+                <div className="flex flex-col justify-center p-6 sm:p-7 lg:p-8">
+                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-green)]">Estudio Martínez Contable</span>
+                  <h4 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--brand-navy)]">Marcelo Martínez</h4>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">Asesoramiento profesional y acompañamiento a empresas en materia contable, impositiva y laboral.</p>
                 </div>
               </div>
-            </div>
+            </article>
+            <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg">
+              <div className="grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr]">
+                <div className="aspect-[4/5] overflow-hidden bg-slate-200 sm:aspect-auto md:aspect-[4/3] lg:aspect-[4/5]">
+                  <img src="/assets/images/martin-martinez.webp" alt="Martín Martínez, profesional del Estudio Martínez Contable" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />
+                </div>
+                <div className="flex flex-col justify-center p-6 sm:p-7 lg:p-8">
+                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-green)]">Estudio Martínez Contable</span>
+                  <h4 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--brand-navy)]">Martín Martínez</h4>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">Trabajo cercano y orientación profesional para acompañar las necesidades de cada organización.</p>
+                </div>
+              </div>
+            </article>
           </div>
-
+          <div className="mx-auto mt-10 max-w-4xl rounded-2xl border border-slate-200 bg-white px-6 py-7 text-center shadow-sm sm:px-10">
+            <h4 className="text-lg font-semibold text-[var(--brand-navy)]">Asesoramiento integral</h4>
+            <p className="mx-auto mt-2 max-w-3xl text-sm leading-7 text-slate-600">Cada empresa tiene una realidad propia. Trabajamos para ofrecer un acompañamiento acorde a su actividad y a sus necesidades contables, impositivas y laborales.</p>
+          </div>
         </div>
       </section>
 

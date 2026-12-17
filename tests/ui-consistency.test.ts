@@ -67,7 +67,9 @@ test('el sistema visual comparte tokens, alturas de hero y marca en el footer', 
   assert.ok(footer.includes('h-16 w-auto max-w-[260px] object-contain object-left'), 'El sello CPCE debe ampliarse manteniendo proporción, límites y sin recorte');
   assert.ok(footer.includes('alt="Consejo Profesional de Ciencias Económicas de Mendoza"'), 'El sello debe tener texto alternativo descriptivo');
   assert.ok(footer.includes('Estudio Martínez Contable Mendoza'), 'El footer debe conservar la denominación institucional solicitada');
-  assert.ok(footer.includes('className="self-start sm:self-auto"'), 'Powered by SmartWeb debe alinearse a la izquierda en móvil y conservar la alineación de escritorio');
+  assert.ok(footer.includes('flex flex-col items-start justify-between gap-2 pt-7 text-xs text-slate-400 sm:flex-row sm:items-center sm:gap-3'), 'El cierre del footer debe apilarse y alinearse a la izquierda en móvil, y volver a una fila alineada al centro en escritorio');
+  assert.ok(footer.includes('className="max-w-full"'), 'El copyright debe poder ocupar el ancho disponible y envolver en móvil');
+  assert.ok(footer.includes('className="self-end sm:self-auto"'), 'Powered by SmartWeb debe quedar a la derecha en móvil y recuperar el flujo de escritorio');
   assert.ok(css.includes('--radius-card: 1rem') && css.includes('--shadow-card:'), 'Deben existir tokens compartidos de superficies');
   assert.ok(css.includes('.surface-card {') && css.includes('.section-eyebrow {'), 'Deben existir primitivas visuales compartidas');
   assert.ok(header.includes('focus-visible:ring-[color:var(--brand-blue)]'), 'La navegación debe usar el token de foco');

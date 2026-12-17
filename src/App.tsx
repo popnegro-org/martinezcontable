@@ -392,7 +392,7 @@ export default function App() {
 
           {/* Aside Panel */}
           <aside className="absolute inset-y-0 right-0 flex max-w-full pl-10">
-            <div className="flex w-[calc(100vw-2.5rem)] max-w-md flex-col bg-white shadow-2xl sm:w-screen">
+            <div className="flex w-[calc(100vw-2.5rem)] max-w-md flex-col bg-white shadow-2xl">
               
               {/* Drawer Header */}
               <div className="bg-[#26272c] text-white p-6 flex items-center justify-between border-b border-gray-800">

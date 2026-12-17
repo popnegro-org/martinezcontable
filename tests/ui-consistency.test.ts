@@ -109,7 +109,7 @@ test('el navbar presenta los seis enlaces solicitados y destaca Contacto', () =>
   assert.ok(header.includes("label === 'Contacto' ? 'block rounded-lg bg-[#00ad78]"), 'Contacto debe destacarse en móvil');
   assert.ok(header.includes('bg-white shadow-sm'), 'El header debe usar fondo blanco sólido');
   assert.ok(!header.includes('bg-white/95'), 'El header no debe usar transparencia');
-  assert.ok(header.includes('h-10 w-auto max-w-[160px] object-contain'), 'El logo debe conservar proporción y limitar su tamaño');
+  assert.ok(header.includes('h-11 w-auto max-w-[176px] object-contain sm:h-12 sm:max-w-[192px]'), 'El logo debe conservar proporción y limitar su tamaño');
 });
 
 test('los enlaces ancla del navbar y footer apuntan a secciones existentes en Home', () => {

@@ -57,7 +57,7 @@ export default function SiteFooter() {
         </div>
         <div className="flex flex-col items-start justify-between gap-2 pt-7 text-xs text-slate-400 sm:flex-row sm:items-center sm:gap-3">
           <p className="max-w-full">© 2026 Estudio Martínez Contable. Todos los derechos reservados.</p>
-          <span className="self-end sm:self-auto">
+          <span className="self-start sm:self-auto">
             <a href="https://wa.me/5492616706710" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]">
               Powered by SmartWeb
             </a>

@@ -116,3 +116,23 @@ test('study section displays both professional portraits with loaded image asset
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
   }
 });
+
+test('study section presents the three institutional cards in responsive columns', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#estudio');
+
+  const section = page.locator('#estudio');
+  const headings = ['Nuestro objetivo', 'Nuestro propósito', 'Nuestro enfoque'];
+  const cards = headings.map((heading) => section.locator('article').filter({ has: page.getByRole('heading', { name: heading }) }));
+  for (const card of cards) await expect(card).toBeVisible();
+
+  const desktopPositions = await Promise.all(cards.map(async (card) => (await card.boundingBox())?.x ?? -1));
+  expect(desktopPositions[0]).toBeLessThan(desktopPositions[1]);
+  expect(desktopPositions[1]).toBeLessThan(desktopPositions[2]);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.reload();
+  const mobilePositions = await Promise.all(cards.map(async (card) => (await card.boundingBox())?.y ?? -1));
+  expect(mobilePositions[0]).toBeLessThan(mobilePositions[1]);
+  expect(mobilePositions[1]).toBeLessThan(mobilePositions[2]);
+});

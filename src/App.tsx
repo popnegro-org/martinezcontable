@@ -385,10 +385,12 @@ export default function App() {
       {vencimientosDrawerOpen && (
         <div className="fixed inset-0 z-50 overflow-hidden">
           {/* Backdrop */}
-          <div 
+          <button
+            type="button"
+            aria-label="Cerrar panel de vencimientos"
             onClick={() => setVencimientosDrawerOpen(false)}
             className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
-          ></div>
+          />
 
           {/* Aside Panel */}
           <aside className="absolute inset-y-0 right-0 flex max-w-full pl-10">

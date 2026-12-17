@@ -117,7 +117,7 @@ test('los enlaces ancla del navbar y footer apuntan a secciones existentes en Ho
   const header = read('src/components/SiteHeader.tsx');
   const footer = read('src/components/SiteFooter.tsx');
   for (const id of ['inicio', 'servicios', 'estudio', 'sucursales', 'preguntas-frecuentes']) {
-    assert.ok(app.includes(`id=\"${id}\"`), `No existe la sección #${id} en Home`);
+    assert.ok(app.includes(`id="${id}"`), `No existe la sección #${id} en Home`);
     assert.ok(header.includes(`/#${id}`), `El navbar no enlaza a #${id}`);
     if (id !== 'inicio') assert.ok(footer.includes(`/#${id}`), `El footer no enlaza a #${id}`);
   }
@@ -136,7 +136,7 @@ test('el footer usa rutas internas canónicas para páginas locales', () => {
     '/servicios-contables-lasheras',
     '/contacto',
   ]) {
-    assert.ok(footer.includes(`href=\"${href}\"`), `Falta el destino ${href}`);
+    assert.ok(footer.includes(`href="${href}"`), `Falta el destino ${href}`);
   }
   assert.ok(!footer.includes('vercel.app'), 'Los enlaces internos no deben depender de un deployment de Preview');
   assert.ok(footer.includes('Novedades contables'));

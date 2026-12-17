@@ -94,3 +94,25 @@ test('regional footer links navigate to local landing pages on the same origin',
     await expect(link).toHaveAttribute('href', route);
   }
 });
+
+test('study section displays both professional portraits with loaded image assets', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#estudio');
+
+  const section = page.locator('#estudio');
+  await expect(section).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Marcelo Martínez' })).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Martín Martínez' })).toBeVisible();
+
+  const portraits = [
+    { alt: 'Marcelo Martínez, profesional del Estudio Martínez Contable', src: '/assets/images/marcelo-martinez.webp' },
+    { alt: 'Martín Martínez, profesional del Estudio Martínez Contable', src: '/assets/images/martin-martinez.webp' },
+  ];
+
+  for (const portrait of portraits) {
+    const image = section.locator(`img[src="${portrait.src}"]`);
+    await expect(image).toHaveAttribute('alt', portrait.alt);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+  }
+});

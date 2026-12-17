@@ -1,21 +1,21 @@
 name: Temporary ESLint lockfile bootstrap
 
 on:
-  push:
-    branches:
-      - chore/add-eslint-quality-gate
-
-permissions:
-  contents: write
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
 
 jobs:
   update-lockfile:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'chore/add-eslint-quality-gate'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout candidate branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.head_ref }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -33,4 +33,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package-lock.json
           git commit -m "chore: update lockfile for ESLint"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"

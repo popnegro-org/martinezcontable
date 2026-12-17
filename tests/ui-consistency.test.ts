@@ -63,9 +63,9 @@ test('el sistema visual comparte tokens, alturas de hero y marca en el footer', 
   const css = read('src/index.css');
   assert.ok(hero.includes('min-h-[500px]') && hero.includes('lg:min-h-[540px]'), 'Las variantes del hero deben compartir una altura base');
   assert.ok(hero.includes('bg-[var(--brand-green)]'), 'El acento del hero debe usar el token verde');
-  assert.ok(footer.includes('src="/assets/images/brand.webp"'), 'El footer debe reutilizar el logo institucional');
-  assert.ok(footer.includes('alt="Martínez Contable"'), 'El logo debe tener texto alternativo institucional');
-  assert.ok(!footer.includes('consejo-profesional-ciencias-economicas.webp'), 'El sello del Consejo no debe reemplazar la marca del estudio');
+  assert.ok(footer.includes('src="/assets/images/cpce.webp"'), 'El footer debe mostrar el sello CPCE solicitado');
+  assert.ok(footer.includes('alt="Consejo Profesional de Ciencias Económicas de Mendoza"'), 'El sello debe tener texto alternativo descriptivo');
+  assert.ok(footer.includes('Estudio Martínez Contable Mendoza'), 'El footer debe conservar la denominación institucional solicitada');
   assert.ok(css.includes('--radius-card: 1rem') && css.includes('--shadow-card:'), 'Deben existir tokens compartidos de superficies');
   assert.ok(css.includes('.surface-card {') && css.includes('.section-eyebrow {'), 'Deben existir primitivas visuales compartidas');
   assert.ok(header.includes('focus-visible:ring-[color:var(--brand-blue)]'), 'La navegación debe usar el token de foco');
@@ -93,4 +93,18 @@ test('los componentes públicos usan layouts fluidos en móvil y columnas progre
   assert.ok(contact.includes('grid max-w-7xl gap-10 px-4 sm:px-6 lg:px-8 lg:grid-cols-'), 'Contacto debe pasar de una columna a dos en escritorio');
   assert.ok(news.includes('min-w-0') && news.includes('lg:grid-cols-'), 'Novedades debe permitir que el contenido se contraiga antes de dos columnas');
   assert.ok(local.includes('md:grid-cols-'), 'Las páginas locales deben apilar contenido antes del breakpoint md');
+});
+
+test('el navbar presenta los siete enlaces en el orden solicitado', () => {
+  const header = read('src/components/SiteHeader.tsx');
+  const labels = ['Inicio', 'Servicios', 'Estudio', 'Oficinas', 'FAQs', 'Novedades', 'Contacto'];
+  let previousIndex = -1;
+  for (const label of labels) {
+    const index = header.indexOf(`['${label}'`);
+    assert.ok(index > previousIndex, `El enlace ${label} falta o está fuera de orden`);
+    previousIndex = index;
+  }
+  assert.ok(header.includes('bg-white shadow-sm'), 'El header debe usar fondo blanco sólido');
+  assert.ok(!header.includes('bg-white/95'), 'El header no debe usar transparencia');
+  assert.ok(header.includes('h-10 w-auto max-w-[160px] object-contain'), 'El logo debe conservar proporción y limitar su tamaño');
 });

@@ -123,11 +123,22 @@ test('los enlaces ancla del navbar y footer apuntan a secciones existentes en Ho
   }
 });
 
-test('el footer organiza navegación y atención por zona con destinos definidos', () => {
+test('el footer usa rutas internas canónicas para páginas locales', () => {
   const footer = read('src/components/SiteFooter.tsx');
-  for (const href of ['/#servicios', '/#estudio', '/#sucursales', '/#preguntas-frecuentes', '/novedades-contables', 'https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/estudio-contable-mendoza', 'https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/contadores-lujan', 'https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/servicios-contables-lasheras', 'https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/contacto']) {
+  for (const href of [
+    '/#servicios',
+    '/#estudio',
+    '/#sucursales',
+    '/#preguntas-frecuentes',
+    '/novedades-contables',
+    '/estudio-contable-mendoza',
+    '/contadores-lujan',
+    '/servicios-contables-lasheras',
+    '/contacto',
+  ]) {
     assert.ok(footer.includes(`href=\"${href}\"`), `Falta el destino ${href}`);
   }
+  assert.ok(!footer.includes('vercel.app'), 'Los enlaces internos no deben depender de un deployment de Preview');
   assert.ok(footer.includes('Novedades contables'));
   assert.ok(footer.includes('¿Necesitas un contador?'));
 });

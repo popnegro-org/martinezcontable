@@ -15,7 +15,7 @@ export default function SiteFooter() {
         <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-2 xl:grid-cols-4">
           <div className="space-y-4">
             <a href="/#inicio" className="inline-flex p-3" aria-label="Consejo Profesional de Ciencias Económicas de Mendoza">
-              <img src="/assets/images/cpce.webp" alt="Consejo Profesional de Ciencias Económicas de Mendoza" loading="lazy" className="h-12 w-auto max-w-[220px] object-contain object-left" />
+              <img src="/assets/images/cpce.webp" alt="Consejo Profesional de Ciencias Económicas de Mendoza" loading="lazy" className="h-16 w-auto max-w-[260px] object-contain object-left" />
             </a>
             <p className="max-w-xs text-sm leading-6 text-slate-300">Estudio Martínez Contable Mendoza</p>
             <div className="flex items-center gap-2" aria-label="Redes sociales">
@@ -57,7 +57,7 @@ export default function SiteFooter() {
         </div>
         <div className="flex flex-col items-center justify-between gap-3 pt-7 text-xs text-slate-400 sm:flex-row">
           <p>© 2026 Estudio Martínez Contable. Todos los derechos reservados.</p>
-          <span>
+          <span className="self-start sm:self-auto">
             <a href="https://wa.me/5492616706710" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]">
               Powered by SmartWeb
             </a>

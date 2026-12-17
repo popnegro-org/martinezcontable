@@ -95,16 +95,39 @@ test('los componentes públicos usan layouts fluidos en móvil y columnas progre
   assert.ok(local.includes('md:grid-cols-'), 'Las páginas locales deben apilar contenido antes del breakpoint md');
 });
 
-test('el navbar presenta los siete enlaces en el orden solicitado', () => {
+test('el navbar presenta los seis enlaces solicitados y destaca Contacto', () => {
   const header = read('src/components/SiteHeader.tsx');
-  const labels = ['Inicio', 'Servicios', 'Estudio', 'Oficinas', 'FAQs', 'Novedades', 'Contacto'];
+  const labels = ['Inicio', 'Servicios', 'Estudio', 'Oficinas', 'FAQs', 'Contacto'];
   let previousIndex = -1;
   for (const label of labels) {
     const index = header.indexOf(`['${label}'`);
     assert.ok(index > previousIndex, `El enlace ${label} falta o está fuera de orden`);
     previousIndex = index;
   }
+  assert.ok(!header.includes("['Novedades'"), 'Novedades no debe figurar en el navbar');
+  assert.ok(header.includes("label === 'Contacto' ? 'whitespace-nowrap rounded-lg bg-[#00ad78]"), 'Contacto debe destacarse en escritorio');
+  assert.ok(header.includes("label === 'Contacto' ? 'block rounded-lg bg-[#00ad78]"), 'Contacto debe destacarse en móvil');
   assert.ok(header.includes('bg-white shadow-sm'), 'El header debe usar fondo blanco sólido');
   assert.ok(!header.includes('bg-white/95'), 'El header no debe usar transparencia');
   assert.ok(header.includes('h-10 w-auto max-w-[160px] object-contain'), 'El logo debe conservar proporción y limitar su tamaño');
+});
+
+test('los enlaces ancla del navbar y footer apuntan a secciones existentes en Home', () => {
+  const app = read('src/App.tsx');
+  const header = read('src/components/SiteHeader.tsx');
+  const footer = read('src/components/SiteFooter.tsx');
+  for (const id of ['inicio', 'servicios', 'estudio', 'sucursales', 'preguntas-frecuentes']) {
+    assert.ok(app.includes(`id=\"${id}\"`), `No existe la sección #${id} en Home`);
+    assert.ok(header.includes(`/#${id}`), `El navbar no enlaza a #${id}`);
+    if (id !== 'inicio') assert.ok(footer.includes(`/#${id}`), `El footer no enlaza a #${id}`);
+  }
+});
+
+test('el footer organiza navegación y atención por zona con destinos definidos', () => {
+  const footer = read('src/components/SiteFooter.tsx');
+  for (const href of ['/#servicios', '/#estudio', '/#sucursales', '/#preguntas-frecuentes', '/novedades-contables', 'https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/estudio-contable-mendoza', 'https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/contadores-lujan', 'https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/servicios-contables-lasheras', 'https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/contacto']) {
+    assert.ok(footer.includes(`href=\"${href}\"`), `Falta el destino ${href}`);
+  }
+  assert.ok(footer.includes('Novedades contables'));
+  assert.ok(footer.includes('¿Necesitas un contador?'));
 });

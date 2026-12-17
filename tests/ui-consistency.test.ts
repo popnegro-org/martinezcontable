@@ -142,3 +142,15 @@ test('el footer usa rutas internas canónicas para páginas locales', () => {
   assert.ok(footer.includes('Novedades contables'));
   assert.ok(footer.includes('¿Necesitas un contador?'));
 });
+
+test('la sección de estudio presenta objetivo, propósito y enfoque en tres cards', () => {
+  const app = read('src/App.tsx');
+  for (const heading of ['Nuestro objetivo', 'Nuestro propósito', 'Nuestro enfoque']) {
+    assert.ok(app.includes(heading), 'Falta la card ' + heading);
+  }
+  assert.ok(!app.includes('Asesoramiento integral</h4>'), 'Debe eliminarse la card anterior de asesoramiento integral');
+  assert.ok(app.includes('mt-10 grid gap-5 md:grid-cols-3 md:gap-6'), 'Las tres cards deben organizarse en tres columnas desde md');
+  assert.ok(app.includes('la normativa tributaria argentina es por demás compleja'), 'Debe conservarse el contenido del objetivo');
+  assert.ok(app.includes('equipo multidisciplinario de profesionales'), 'Debe conservarse el contenido del propósito');
+  assert.ok(app.includes('paquete de servicios a la medida de sus necesidades'), 'Debe conservarse el contenido del enfoque');
+});

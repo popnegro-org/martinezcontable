@@ -14,27 +14,15 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-2 xl:grid-cols-4">
           <div className="space-y-4">
-            <a href="/#inicio" className="inline-flex p-3" aria-label="Martínez Contable, inicio">
-              <img src="/assets/images/brand.webp" alt="Martínez Contable" loading="lazy" className="h-12 w-auto max-w-[190px] object-contain" />
+            <a href="/#inicio" className="inline-flex p-3" aria-label="Consejo Profesional de Ciencias Económicas de Mendoza">
+              <img src="/assets/images/cpce.webp" alt="Consejo Profesional de Ciencias Económicas de Mendoza" loading="lazy" className="h-12 w-auto max-w-[220px] object-contain object-left" />
             </a>
-            <p className="max-w-xs text-sm leading-6 text-slate-300">Estudio Martínez Contable. Asesoramiento contable, tributario y previsional en Mendoza.</p>
+            <p className="max-w-xs text-sm leading-6 text-slate-300">Estudio Martínez Contable Mendoza</p>
             <div className="flex items-center gap-2" aria-label="Redes sociales">
-              <a
-                href="https://x.com/martcontable"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Martínez Contable en X"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]"
-              >
+              <a href="https://x.com/martcontable" target="_blank" rel="noopener noreferrer" aria-label="Martínez Contable en X" className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]">
                 <XIcon />
               </a>
-              <a
-                href="https://www.linkedin.com/in/marcelo-alejandro-martinez-cruz/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Martínez Contable en LinkedIn"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]"
-              >
+              <a href="https://www.linkedin.com/in/marcelo-alejandro-martinez-cruz/" target="_blank" rel="noopener noreferrer" aria-label="Martínez Contable en LinkedIn" className="inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]">
                 <Linkedin className="h-5 w-5" aria-hidden="true" />
               </a>
             </div>
@@ -42,11 +30,13 @@ export default function SiteFooter() {
           <div>
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Navegación</h2>
             <ul className="space-y-3 text-sm text-slate-300">
+              <li><a href="/#inicio" className="hover:text-white">Inicio</a></li>
               <li><a href="/#servicios" className="hover:text-white">Servicios</a></li>
               <li><a href="/#estudio" className="hover:text-white">Estudio</a></li>
               <li><a href="/#sucursales" className="hover:text-white">Oficinas</a></li>
-              <li><a href="/#preguntas-frecuentes" className="hover:text-white">Preguntas frecuentes</a></li>
-              <li><a href="/novedades-contables" className="hover:text-white">Novedades contables</a></li>
+              <li><a href="/#preguntas-frecuentes" className="hover:text-white">FAQs</a></li>
+              <li><a href="/novedades-contables" className="hover:text-white">Novedades</a></li>
+              <li><a href="/contacto" className="hover:text-white">Contacto</a></li>
             </ul>
           </div>
           <div>
@@ -60,13 +50,7 @@ export default function SiteFooter() {
           </div>
           <div>
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Opiniones en Google</h2>
-            <a
-              href="https://www.google.com/maps/place/Estudio+Contable+Mart%C3%ADnez/@-32.8830232,-68.8588361,17z/data=!3m1!4b1!4m6!3m5!1s0x967e09c8b312e64f:0x88a063a60ef6a053!8m2!3d-32.8830232!4d-68.8588361!16s%2Fg%2F11l2p4kksq?hl=es-419"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex flex-col items-start rounded-xl border border-white/15 bg-white/5 px-5 py-4 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              aria-label="Ver calificación 5,0 estrellas y 5 reseñas en Google"
-            >
+            <a href="https://www.google.com/maps/place/Estudio+Contable+Mart%C3%ADnez/@-32.8830232,-68.8588361,17z/data=!3m1!4b1!4m6!3m5!1s0x967e09c8b312e64f:0x88a063a60ef6a053!8m2!3d-32.8830232!4d-68.8588361!16s%2Fg%2F11l2p4kksq?hl=es-419" target="_blank" rel="noopener noreferrer" className="inline-flex flex-col items-start rounded-xl border border-white/15 bg-white/5 px-5 py-4 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" aria-label="Ver calificación 5,0 estrellas y 5 reseñas en Google">
               <span className="text-2xl font-bold text-white">5,0 <span className="text-amber-300" aria-label="5 estrellas">★★★★★</span></span>
               <span className="mt-1 text-xs text-slate-300">Calificación publicada · 5 reseñas</span>
               <span className="mt-4 text-sm font-semibold text-white underline underline-offset-4">Ver reseñas en Google</span>
@@ -76,12 +60,7 @@ export default function SiteFooter() {
         <div className="flex flex-col items-center justify-between gap-3 pt-7 text-xs text-slate-400 sm:flex-row">
           <p>© 2026 Estudio Martínez Contable. Todos los derechos reservados.</p>
           <span>
-            <a
-              href="https://wa.me/5492616706710"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]"
-            >
+            <a href="https://wa.me/5492616706710" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ad78] focus-visible:ring-offset-2 focus-visible:ring-offset-[#082b50]">
               Powered by SmartWeb
             </a>
           </span>

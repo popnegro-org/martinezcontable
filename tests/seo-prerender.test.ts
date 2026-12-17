@@ -37,6 +37,7 @@ test('genera metadata, canonical y JSON-LD únicos para cada ruta pública', () 
     assert.equal(graph['@context'], 'https://schema.org');
     assert.ok(graph['@graph'].some((item) => item['@type'] === 'AccountingService'));
     const page = graph['@graph'].find((item) => item['@type'] === 'WebPage');
+    assert.ok(page, 'Debe existir un WebPage específico para cada ruta');
     assert.equal(page.url, expectedUrl);
     assert.equal(page.name, metadata.title);
   }

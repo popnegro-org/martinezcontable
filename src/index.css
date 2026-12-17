@@ -1,28 +1,38 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --brand-navy: #082b50;
   --brand-blue: #07709b;
   --brand-green: #00ad78;
   --brand-green-hover: #009968;
+  --surface-page: #ffffff;
   --surface-muted: #f8fafc;
+  --surface-card: #ffffff;
   --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
   --text-primary: #0f172a;
   --text-muted: #475569;
+  --text-inverse: #ffffff;
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+  --shadow-card: 0 1px 3px rgb(15 23 42 / 0.08), 0 1px 2px rgb(15 23 42 / 0.04);
+  --content-width: 80rem;
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
   body {
     font-family: 'Montserrat', sans-serif;
     letter-spacing: -0.01em;
     color: var(--text-primary);
-    background: #fff;
+    background: var(--surface-page);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 3px;
   }
 }
-
 
 @layer components {
   .btn-primary {
@@ -31,10 +41,10 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 3rem;
-    border-radius: 0.75rem;
+    border-radius: var(--radius-control);
     background: var(--brand-green);
     padding: 0.75rem 1.5rem;
-    color: #fff;
+    color: var(--text-inverse);
     font-size: 0.875rem;
     font-weight: 700;
     line-height: 1.25rem;
@@ -52,8 +62,8 @@
     gap: 0.5rem;
     min-height: 3rem;
     border: 1px solid var(--border-subtle);
-    border-radius: 0.75rem;
-    background: #fff;
+    border-radius: var(--radius-control);
+    background: var(--surface-card);
     padding: 0.75rem 1.5rem;
     color: var(--brand-navy);
     font-size: 0.875rem;
@@ -61,11 +71,35 @@
     text-align: center;
     transition: background-color 160ms ease, border-color 160ms ease;
   }
-  .btn-secondary:hover { background: var(--surface-muted); border-color: #cbd5e1; }
+  .btn-secondary:hover { background: var(--surface-muted); border-color: var(--border-strong); }
   .btn-secondary:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
+  .surface-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-card);
+  }
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgb(7 112 155 / 0.14);
+    border-radius: 9999px;
+    background: #eff6ff;
+    padding: 0.375rem 0.875rem;
+    color: var(--brand-blue);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.25rem;
+    text-transform: uppercase;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

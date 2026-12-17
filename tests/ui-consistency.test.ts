@@ -55,3 +55,42 @@ test('el footer muestra redes sociales oficiales y crédito SmartWeb', () => {
   assert.ok(footer.includes('Powered by SmartWeb'));
   assert.ok(footer.includes('rel="noopener noreferrer"'));
 });
+
+test('el sistema visual comparte tokens, alturas de hero y marca en el footer', () => {
+  const hero = read('src/components/PublicHero.tsx');
+  const footer = read('src/components/SiteFooter.tsx');
+  const header = read('src/components/SiteHeader.tsx');
+  const css = read('src/index.css');
+  assert.ok(hero.includes('min-h-[500px]') && hero.includes('lg:min-h-[540px]'), 'Las variantes del hero deben compartir una altura base');
+  assert.ok(hero.includes('bg-[var(--brand-green)]'), 'El acento del hero debe usar el token verde');
+  assert.ok(footer.includes('src="/assets/images/brand.webp"'), 'El footer debe reutilizar el logo institucional');
+  assert.ok(footer.includes('alt="Martínez Contable"'), 'El logo debe tener texto alternativo institucional');
+  assert.ok(!footer.includes('consejo-profesional-ciencias-economicas.webp'), 'El sello del Consejo no debe reemplazar la marca del estudio');
+  assert.ok(css.includes('--radius-card: 1rem') && css.includes('--shadow-card:'), 'Deben existir tokens compartidos de superficies');
+  assert.ok(css.includes('.surface-card {') && css.includes('.section-eyebrow {'), 'Deben existir primitivas visuales compartidas');
+  assert.ok(header.includes('focus-visible:ring-[color:var(--brand-blue)]'), 'La navegación debe usar el token de foco');
+});
+
+test('los botones de los heroes interiores comparten el radio del sistema visual', () => {
+  const hero = read('src/components/PublicHero.tsx');
+  const css = read('src/index.css');
+  assert.ok(!hero.includes('btn-primary min-h-14 rounded-full'), 'El CTA principal no debe forzar forma ovalada');
+  assert.ok(!hero.includes('btn-secondary min-h-14 rounded-full'), 'El CTA secundario no debe forzar forma ovalada');
+  assert.ok(css.includes('border-radius: var(--radius-control)'), 'Los botones deben heredar el radio de control compartido');
+});
+
+test('el diseño responsive evita desbordes en el drawer y los datos de oficinas', () => {
+  const app = read('src/App.tsx');
+  assert.ok(app.includes('w-[calc(100vw-2.5rem)]'), 'El drawer debe reservar el espacio del backdrop en móviles estrechos');
+  assert.ok(app.includes('flex min-w-0 flex-wrap gap-x-3 gap-y-1'), 'Los datos de oficinas deben poder envolver sin desbordar');
+  assert.ok(app.includes('[overflow-wrap:anywhere]'), 'Las direcciones largas deben poder partirse en pantallas angostas');
+});
+
+test('los componentes públicos usan layouts fluidos en móvil y columnas progresivas', () => {
+  const contact = read('src/Contacto.tsx');
+  const news = read('src/NovedadesContables.tsx');
+  const local = read('src/LocalSeoPage.tsx');
+  assert.ok(contact.includes('grid max-w-7xl gap-10 px-4 sm:px-6 lg:px-8 lg:grid-cols-'), 'Contacto debe pasar de una columna a dos en escritorio');
+  assert.ok(news.includes('min-w-0') && news.includes('lg:grid-cols-'), 'Novedades debe permitir que el contenido se contraiga antes de dos columnas');
+  assert.ok(local.includes('md:grid-cols-'), 'Las páginas locales deben apilar contenido antes del breakpoint md');
+});

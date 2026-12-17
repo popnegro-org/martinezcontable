@@ -40,10 +40,10 @@ export default function SiteFooter() {
           <div>
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">Atención por zona</h2>
             <ul className="space-y-3 text-sm text-slate-300">
-              <li><a href="https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/estudio-contable-mendoza" className="hover:text-white">Estudio contable en Mendoza</a></li>
-              <li><a href="https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/contadores-lujan" className="hover:text-white">Contadores en Luján de Cuyo</a></li>
-              <li><a href="https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/servicios-contables-lasheras" className="hover:text-white">Servicios contables en Las Heras</a></li>
-              <li><a href="https://martinezcontable-igicebiu2-popnegros-projects.vercel.app/contacto" className="font-semibold text-white hover:text-sky-300">¿Necesitas un contador?</a></li>
+              <li><a href="/estudio-contable-mendoza" className="hover:text-white">Estudio contable en Mendoza</a></li>
+              <li><a href="/contadores-lujan" className="hover:text-white">Contadores en Luján de Cuyo</a></li>
+              <li><a href="/servicios-contables-lasheras" className="hover:text-white">Servicios contables en Las Heras</a></li>
+              <li><a href="/contacto" className="font-semibold text-white hover:text-sky-300">¿Necesitas un contador?</a></li>
             </ul>
           </div>
           <div>

@@ -299,7 +299,7 @@ export default function App() {
           </div>
           <div className="grid gap-6 md:grid-cols-2 md:gap-8">
             <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg">
-              <div className="grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr]">
+              <div className="grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
                 <div className="aspect-[4/5] overflow-hidden bg-slate-200 sm:aspect-auto md:aspect-[4/3] lg:aspect-[4/5]">
                   <img src="/assets/images/marcelo-martinez.webp" alt="Marcelo Martínez, profesional del Estudio Martínez Contable" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />
                 </div>
@@ -311,7 +311,7 @@ export default function App() {
               </div>
             </article>
             <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg">
-              <div className="grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr]">
+              <div className="grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
                 <div className="aspect-[4/5] overflow-hidden bg-slate-200 sm:aspect-auto md:aspect-[4/3] lg:aspect-[4/5]">
                   <img src="/assets/images/martin-martinez.webp" alt="Martín Martínez, profesional del Estudio Martínez Contable" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />
                 </div>

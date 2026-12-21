@@ -304,9 +304,9 @@ export default function App() {
                   <img src="/assets/images/marcelo-martinez.webp" alt="Marcelo Martínez, profesional del Estudio Martínez Contable" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />
                 </div>
                 <div className="flex flex-col justify-center p-6 sm:p-7 lg:p-8">
-                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-green)]">Estudio Martínez Contable</span>
+                  <span className="text-xs font-bold tracking-normal text-[var(--brand-green)]">ecmartinez2013@gmail.com</span>
                   <h4 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--brand-navy)]">Marcelo Martínez</h4>
-                  <p className="mt-4 text-sm leading-7 text-slate-600">Asesoramiento profesional y acompañamiento a empresas en materia contable, impositiva y laboral.</p>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">Contador público nacional, mediador, pos grado en sociedades posgrado en evaluación de proyectos de inversión.</p>
                 </div>
               </div>
             </article>
@@ -316,9 +316,9 @@ export default function App() {
                   <img src="/assets/images/martin-martinez.webp" alt="Martín Martínez, profesional del Estudio Martínez Contable" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />
                 </div>
                 <div className="flex flex-col justify-center p-6 sm:p-7 lg:p-8">
-                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--brand-green)]">Estudio Martínez Contable</span>
+                  <span className="text-xs font-bold tracking-normal text-[var(--brand-green)]">ecmartinez2013@gmail.com</span>
                   <h4 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--brand-navy)]">Martín Martínez</h4>
-                  <p className="mt-4 text-sm leading-7 text-slate-600">Trabajo cercano y orientación profesional para acompañar las necesidades de cada organización.</p>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">Contador público nacional.</p>
                 </div>
               </div>
             </article>
